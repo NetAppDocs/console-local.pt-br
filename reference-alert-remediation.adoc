@@ -14,7 +14,30 @@ summary: Informações de referência sobre ações corretivas disponíveis na i
 
 
 [role="lead"]
-Use esta referência para entender as ações de correção disponíveis em *Corrigir* na implantação local do NetApp Console. Para cada ação, a tabela descreve o que a ação faz e o alerta relacionado. Revise os detalhes da ação na caixa de diálogo de confirmação antes de executá-la. Esta referência descreve as ações no fluxo de trabalho de Alertas; ela não identifica quais ações o assistente do Console pode sugerir.
+Verifique o que cada ação de correção em *Revisar e corrigir* faz e qual alerta ela resolve para que você execute a correção correta na implantação local do NetApp Console. Revise os detalhes da ação na caixa de diálogo de confirmação antes de executá-la.
+
+
+
+[[grouping-and-bulk-remediation]]
+== Agrupamento e remediação em massa
+
+Quando a mesma ação corretiva se aplica a vários objetos, a implantação local do NetApp Console agrupa esses alertas para que você possa revisar e aplicar a ação a alguns ou a todos eles em *Revisar e corrigir*, em vez de fazer isso um de cada vez. Esse fluxo de trabalho agrupado, com capacidade para aplicação em lote, altera a forma como você aplica uma ação a vários objetos, mas não altera o que a ação em si faz. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts["Aprenda como aplicar a correção em massa a alertas agrupados"].
+
+Você também pode descartar uma sugestão de correção em vez de executá-la.
+
+
+
+[[what-to-expect-when-you-run-an-action]]
+== O que esperar ao executar uma ação
+
+* *Revisar e corrigir* aparece somente quando uma ação se aplica ao objeto afetado. Dois alertas do mesmo tipo podem ser diferentes. Por exemplo, uma ação pode não ser oferecida para um volume de proteção de dados, um volume de compartilhamento de carga, um volume FlexCache ou um sistema ASA r2.
+* A caixa de diálogo de confirmação exibe os valores atuais do sistema no momento em que você a abre.
+* Quando a ação é concluída com sucesso, o alerta é fechado.
+* Quando a ação falha, o alerta permanece aberto e a mensagem de erro do ONTAP é exibida. Uma ação com várias etapas é interrompida na primeira etapa com falha, e as etapas já executadas não são revertidas.
+* Não é possível desfazer uma ação depois de ela ter sido executada.
+
+
+A tabela a seguir descreve cada ação corretiva individual.
 
 
 
@@ -26,10 +49,22 @@ Use esta referência para entender as ações de correção disponíveis em *Cor
 | Ação corretiva | Nome do alerta | Descrição do alerta | Área de impacto | Resumo da remediação 
 
 
-| *Ativar o crescimento automático do volume* | Volume cheio | O volume está com pouco espaço disponível e está quase atingindo sua capacidade máxima. | Capacidade | Aumenta automaticamente o tamanho de um volume (até um limite configurado) para reduzir o risco de ficar sem espaço. 
+| *Ativar aumento automático* | Violação da porcentagem usada do volume | A utilização da capacidade do volume excede o limite de 90%; risco de falhas de gravação. | Capacidade | Ativa o crescimento automático, até 120% do tamanho atual. 
 
 
-| *Redimensionar volume* | Volume cheio | O volume está com pouco espaço disponível e está quase atingindo sua capacidade máxima. | Capacidade | Aumenta o tamanho de um volume para proporcionar mais espaço imediatamente. 
+| *Redimensionar volume* | Violação da porcentagem usada do volume | A utilização da capacidade do volume excede o limite de 90%; risco de falhas de gravação. | Capacidade | Aumenta o volume para um novo tamanho que você informa. 
+
+
+| *Redimensionar o volume por porcentagem* | Violação da porcentagem usada do volume | A utilização da capacidade do volume excede o limite de 90%; risco de falhas de gravação. | Capacidade | Aumenta cada volume selecionado em uma porcentagem que você insere. 
+
+
+| *Aumentar o máximo do dimensionamento automático* | Volume se aproximando da capacidade máxima de dimensionamento automático | O volume está se aproximando de seu tamanho máximo definido automaticamente. | Capacidade | Aumenta o tamanho máximo usado para o crescimento automático. Você insere o novo valor máximo. 
+
+
+| *Aumentar a contagem de inodes* | Contagem de inodes do volume quase esgotada | O volume está se aproximando do número máximo de arquivos. | Capacidade | Aumenta o número máximo de arquivos em cerca de 2% do número atual. 
+
+
+| *Aumentar a contagem de inodes* | Contagem de inodes do volume crítica | O volume quase atingiu o número máximo de arquivos. | Capacidade | Aumenta o número máximo de arquivos em cerca de 2% do número atual. 
 
 
 | *Colocar volume online* | Volume off-line | O volume está off-line e não está fornecendo dados. | Disponibilidade | Coloca um volume off-line online para que ele possa retomar o fornecimento de dados. 
@@ -47,17 +82,50 @@ Use esta referência para entender as ações de correção disponíveis em *Cor
 | *Colocar o namespace NVMe online* | O namespace NVMe está off-line | O namespace NVMe está off-line e o acesso do host está indisponível. | Disponibilidade | Coloca um namespace NVMe off-line em funcionamento para restaurar o acesso do host. 
 
 
-| *Ativar LIF entre clusters* | LIF entre clusters inativa | Uma LIF entre clusters está inativa e a comunicação entre clusters pode ser afetada. | Conectividade | Ativa uma LIF entre clusters para restaurar a conectividade entre clusters usada para replicação. 
+| *Habilitar failover de armazenamento* | Failover de armazenamento desativado | O failover de armazenamento está desativado no nó. | Disponibilidade | Habilita o failover de armazenamento no nó. 
+
+
+| *Ativar LIF entre clusters* | Armazenamento de objetos LIF entre clusters inativo | O cliente de armazenamento de objetos não consegue encontrar uma LIF operacional para se comunicar com o servidor de armazenamento de objetos. | Conectividade | Ativa uma LIF entre clusters para que o cliente de armazenamento de objetos possa alcançar o servidor de armazenamento de objetos. 
 
 
 | *Reativar o MetroCluster AUSO* | MetroCluster switchover automática não planejada desativada | O switchover não planejado automático está desativado neste cluster. | Disponibilidade | Reativa o switchover automático não planejado (AUSO) para que a proteção do MetroCluster funcione conforme o esperado. 
 
 
-| *Configurar a rede do Service Processor* | O Service Processor não está configurado | A rede do Service Processor (SP) não está configurada. | Gerenciabilidade | Configura as definições de rede do SP para permitir o acesso de gerenciamento fora da banda. 
+| *Configurar a rede do Service Processor* | Processador de serviço não configurado | A rede do Service Processor (SP) não está configurada. | Gerenciabilidade | Configura a rede do Service Processor (SP) para que você possa gerenciar o nó fora de banda. Você insere o endereço IP, a máscara de rede e o gateway. 
+
+
+| *Ativar registro de auditoria do SVM* | Registro de auditoria do SVM desativado | O registro de auditoria está desativado na SVM. | Gerenciabilidade | Habilita o registro de auditoria na SVM. 
 
 
 | *Atribuir discos não atribuídos* | Discos não atribuídos detectados | Existem discos não atribuídos e a capacidade disponível pode não estar sendo utilizada. Atribua os discos a um nó para que possam ser usados para storage. | Disponibilidade | Atribui discos atualmente não atribuídos a um nó para que possam ser usados para storage. 
 
 
-| *Recuperação do espaço do volume raiz* | Espaço do volume raiz do nó baixo | O espaço disponível no volume raiz do nó é baixo e pode afetar o funcionamento normal do sistema. | Saúde do sistema | Libera espaço no volume raiz do nó excluindo o maior snapshot ou o maior arquivo de despejo de memória. As exclusões são permanentes. 
+| *Excluir o snapshot mais antigo* | Espaço do volume raiz do nó baixo | O espaço disponível no volume raiz do nó é baixo e pode afetar o funcionamento normal do sistema. | Saúde do sistema | Exclui o snapshot mais antigo no volume raiz do nó. A exclusão é permanente. 
+
+
+| *Excluir despejo de memória* | Espaço do volume raiz do nó baixo | O espaço disponível no volume raiz do nó é baixo e pode afetar o funcionamento normal do sistema. | Saúde do sistema | Exclui o maior despejo de memória do nó. A exclusão é permanente. 
+
+
+| *Ativar o AutoSupport seguro* | Transporte do AutoSupport inseguro | O AutoSupport não está usando HTTPS. | Segurança | Define o transporte do AutoSupport como HTTPS. 
+
+
+| *Desativar Telnet* | Telnet habilitado | O Telnet está habilitado. | Segurança | Desativa o Telnet. 
+
+
+| *Desativar cifras SSH inseguras* | Configurações SSH inseguras | O SVM permite cifras SSH inseguras. | Segurança | Remove as cifras CBC `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, e `3des-cbc` da configuração SSH da SVM. 
+
+
+| *Desativar RSH* | RSH ativado | O RSH está ativado. | Segurança | Desativa o RSH. 
+
+
+| *Definir banner de login* | O banner de login não está configurado | O cluster ou uma SVM não possui banner de login. | Segurança | Define o banner de login com uma mensagem que você insere. A mensagem pode ter até 512 caracteres. 
+
+
+| *Ativar aumento automático* | '<class>' desvio da classe de armazenamento: crescimento automático desativado | Este alerta ocorre quando um volume criado a partir da classe de armazenamento '<class>' tem uma configuração de crescimento que difere da recomendação da política. | Capacidade | Restaura o modo de crescimento do dimensionamento automático para que o volume corresponda à sua classe de armazenamento. 
+
+
+| *Ativar aumento automático* | <class> Desvio de dimensionamento automático de LUN detectado | O volume subjacente que hospeda este LUN está com o autosize_mode alterado em relação ao valor esperado 'grow'. | Capacidade | Restaura o modo de crescimento do dimensionamento automático no volume que hospeda a LUN, para que o volume corresponda à sua classe de armazenamento. 
+
+
+| *Recuperar política do Snapshot* | Desvio da política do Snapshot | A política do Snapshot do volume não corresponde mais à vinculação exigida pela sua classe de armazenamento predefinida. | Proteção de dados | Reaplica a política do Snapshot que estava em vigor antes da alteração, quando essa política for conhecida. Aplica-se a uma classe de armazenamento definida pelo sistema. 
 |===

@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: Aprenda como os rótulos na implantação local do NetApp Console permitem que você associe contexto de negócios, como site, ambiente e aplicativo, a objetos de storage. 
+---
+= Saiba mais sobre rótulos na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Um rótulo é um par chave-valor, por exemplo `Site=Bangalore`, `Environment=Production`, ou `Application=ERP`, que você associa a um sistema, SVM, volume ou LUN para registrar o contexto de negócios por trás desse storage. Os rótulos são gerenciados centralmente em *Administração* e compartilhados em toda a sua organização, fornecendo à implantação local do NetApp Console e às pessoas que a utilizam um vocabulário compartilhado para responder a perguntas que os detalhes da infraestrutura por si só não conseguem responder, como qual aplicativo um volume suporta, a qual site ele pertence ou quem é o proprietário.
+
+
+
+[[what-labels-solve]]
+== O que os rótulos resolvem
+
+Sem rótulos, as informações sobre a qual aplicativo, site, ambiente ou proprietário um objeto de storage pertence geralmente ficam fora do Console local deployment, em convenções de nomenclatura, planilhas ou conhecimento institucional. Os rótulos tornam esse contexto parte do próprio objeto de storage, o que significa que ele fica disponível onde quer que você trabalhe no Console local deployment:
+
+* *Os objetos de armazenamento carregam seu próprio contexto.* Ao descobrir um sistema ou criar um volume ou LUN, você pode aplicar rótulos como `Application=ERP` ou `Environment=Dev` nele como parte desse fluxo de trabalho.
+* *As regras de rotulagem aplicam esse contexto em escala.* Em vez de rotular recursos um de cada vez, você pode definir condições, como o intervalo de IP de um sistema ou os protocolos permitidos de uma SVM, para que os recursos correspondentes sejam rotulados automaticamente, com exceções quando necessário.
+
+
+
+
+[[how-labels-work]]
+== Como funcionam os rótulos
+
+Os rótulos na implantação local do Console são construídos a partir de alguns conceitos relacionados:
+
+* *Catálogo de rótulos*: o vocabulário de chaves de rótulo disponíveis em sua implantação. Cada chave possui um conjunto definido de valores. Você não pode editar ou excluir uma chave ou um valor enquanto ele estiver em uso por uma regra de rotulagem, uma atribuição de objeto ou um filtro; remova essas dependências primeiro.
+* *Regras de rotulagem*: regras automatizadas que aplicam um rótulo a recursos de um determinado tipo (sistema, SVM, volume ou LUN) com base em condições específicas para esse tipo de recurso, por exemplo, nome do sistema ou endereço IP para sistemas, ou protocolos permitidos e sistema pai para SVMs. Uma regra pode ser executada uma única vez ou de forma contínua, e você pode visualizar quais recursos uma regra afetará antes de salvá-la.
+* *Herança*: uma configuração opcional em uma regra de rotulagem, chamada *Aplicar a objetos filhos*, que copia o rótulo da regra do objeto correspondente para seus objetos filhos, por exemplo, de um sistema para as SVMs, os volumes e as LUNs abaixo dele. A herança ocorre apenas por meio de uma regra; os rótulos que você aplica manualmente, durante a descoberta ou durante o provisionamento, permanecem nesse objeto específico. Um objeto filho pode substituir um valor herdado pelo próprio valor, e o valor do objeto filho tem precedência. link:task-labels-manage.html["Aprenda como criar uma regra de rotulagem"].
+* *Labels API*: uma API para criar, ler, atualizar e consultar rótulos, usada por outros recursos de implantação local do Console e integrações para ler e gravar rótulos.
+
+
+Você define e gerencia o catálogo de rótulos e as regras de rotulagem em *Administration*. A função Label admin é responsável por essa configuração, é atribuída somente no nível da organização e pode aplicar rótulos a recursos de storage. A função Label user pode aplicar rótulos existentes a recursos de storage, mas não pode criar nem gerenciar rótulos ou regras de rotulagem. Ela pode ser atribuída no nível da organização, da pasta ou da frota para definir quais recursos de storage ela pode rotular. O Organization admin atribui as funções Label admin e Label user aos membros, mas não obtém direitos de catálogo nem de aplicação de rótulos apenas por ter a função Organization admin. link:reference-iam-labels-roles.html["Saiba mais sobre as funções de acesso a rótulos"].
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== Onde os rótulos aparecem na implantação local do Console
+
+Depois que você define e aplica os rótulos, várias áreas da implantação local do Console usam esses rótulos:
+
+* *Inventário*: Visualize os rótulos de um recurso, incluindo os rótulos aplicados durante a descoberta ou o provisionamento, e adicione ou remova rótulos manuais de um recurso dentro do escopo.
+* *Descoberta e provisionamento de sistemas*: aplique rótulos a um sistema recém-descoberto ou a um volume ou LUN recém-criado como uma etapa opcional.
+
+
+Você aplica rótulos à implantação local do Console por meio da interface do usuário ou da API de Rótulos. A implantação local do Console não grava rótulos de volta no ONTAP, Unified Manager ou em outros sistemas de origem.

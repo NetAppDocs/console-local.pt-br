@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-folders-fleets.html 
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness 
-summary: Adicione pastas e frotas para corresponder à estrutura da sua empresa. Depois de criar pastas e frotas, você pode associar recursos a elas e gerenciar o acesso dos membros a essas frotas. 
+summary: Adicione pastas e frotas para corresponder à estrutura da sua empresa, associe recursos a elas e gerencie o acesso dos membros a essas frotas. 
 ---
 = Adicione pastas e frotas à sua organização de implantação local do NetApp Console
 :hardbreaks:
@@ -78,10 +78,7 @@ Você pode adicionar recursos e atribuir acesso a membros ao criar uma frota ou 
 . Na página *Organização*, selecione *Adicionar pasta ou frota*.
 . Selecione *Pasta* ou *Frota*.
 . Em *Nome e localização*: insira um nome e escolha uma localização para a pasta ou frota.
-
-
-[[associate-resource-folder]]
-. Opcional: expanda a seção *Recursos* para associar recursos à frota ou pasta.
+. [[associate-resource-folder]](Opcional) Expanda a seção *Recursos* para associar recursos à frota ou pasta.
 +
 .. Marque a caixa de seleção ao lado do recurso que você deseja associar e selecione *Associar à frota*. Se você ainda não adicionou sistemas à implantação local do Console, pode fazer isso mais tarde.
 +
@@ -90,7 +87,7 @@ NOTE: Os membros não podem acessar os recursos em uma pasta até que esses recu
 
 
 
-. Opcional: expanda a seção *Acesso* para atribuir acesso aos membros. Selecione *Adicionar um membro* para atribuir acesso e uma função. Por padrão, o usuário que cria a frota tem acesso a ela.
+. (Opcional) Expanda a seção *Acesso* para atribuir acesso aos membros. Selecione *Adicionar um membro* para atribuir acesso e uma função. Por padrão, o usuário que cria a frota tem acesso a ela.
 +
 link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 

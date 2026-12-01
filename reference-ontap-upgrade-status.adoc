@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: Referência para os valores de status exibidos para atualizações do ONTAP em andamento e no histórico de atualizações na implantação local do NetApp Console. 
+---
+= Valores de status de upgrade do ONTAP na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Analise os valores de status exibidos para as atualizações do ONTAP nas guias "Atualização em andamento" e "Histórico de atualizações".
+
+
+
+[[upgrade-in-progress-status-values]]
+== Valores de status de atualização em andamento
+
+[cols="25,75"]
+|===
+| Status | Descrição 
+
+
+| Baixando imagem | A imagem de atualização do ONTAP está sendo baixada ou preparada no sistema. 
+
+
+| Instalando o ONTAP | A atualização do ONTAP está sendo aplicada ao sistema. 
+
+
+| Verificações prévias suspensas | A atualização fica pausada durante as verificações de pré-atualização. Analise o problema antes de retomar. 
+
+
+| Pós-verificações pausadas | A atualização foi pausada durante as verificações pós-atualização. Analise o problema antes de retomar. 
+|===
+
+
+[[upgrade-history-status-values]]
+== Valores de status do histórico de atualizações
+
+[cols="25,75"]
+|===
+| Status | Descrição 
+
+
+| Concluído | A atualização foi concluída com sucesso. 
+
+
+| Falha ao carregar a imagem | Não foi possível fazer upload da imagem de atualização nem prepará-la no sistema. 
+
+
+| A pré-verificação falhou | Uma verificação prévia à atualização falhou antes que a atualização pudesse prosseguir. 
+
+
+| Falha na atualização do ONTAP | A atualização do ONTAP em si não foi concluída com sucesso. 
+
+
+| A pós-verificação falhou | Uma verificação pós-atualização falhou após a conclusão da atualização do ONTAP. 
+|===
+.Informações relacionadas
+* link:concept-ontap-upgrades.html["Saiba mais sobre as atualizações do ONTAP"]
+* link:task-ontap-upgrades-monitor.html["Monitore a prontidão e o status da atualização do ONTAP"]
+

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-manage-storage.html 
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local 
-summary: Saiba como o gerenciamento de frota e o gerenciamento de storage funcionam na implantação local do NetApp Console, incluindo hierarquia, controle de acesso, padrões e métodos de provisionamento. 
+summary: Aprenda como o gerenciamento de frota e o gerenciamento de storage funcionam na implantação local do NetApp Console, incluindo hierarquia, controle de acesso, padrões e provisionamento. 
 ---
 = Saiba mais sobre gerenciamento de frotas na implantação local do NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Saiba como o gerenciamento de frota e o gerenciamento de storage funcio
 
 
 [role="lead"]
-O gerenciamento de frota no NetApp Console em implantação local é a prática de organizar sistemas de storage em grupos lógicos para que você possa aplicar políticas consistentes, controlar o acesso e monitorar a integridade em clusters relacionados. Em vez de gerenciar cada cluster de forma independente, o gerenciamento de frota permite que você trate sua frota como um pool comum de recursos para apoiar seus objetivos de storage.
+Organize sistemas de storage em frotas na implantação local do NetApp Console para que você possa aplicar políticas consistentes, controlar o acesso e monitorar a integridade em clusters relacionados, em vez de gerenciar cada cluster de forma independente.
 
 À medida que seu ambiente de storage cresce, gerenciar clusters individuais torna-se impraticável. O gerenciamento de frota resolve esse problema, oferecendo uma maneira estruturada de agrupar sistemas relacionados, delegar responsabilidades e garantir que todos os clusters operem sob os mesmos padrões.
 
@@ -81,11 +81,11 @@ A implantação local do NetApp Console fornece monitoramento de integridade e d
 [[how-storage-management-works]]
 == Como o gerenciamento de storage funciona
 
-O gerenciamento de storage é a prática de definir padrões de storage, aplicá-los de forma consistente e operar as cargas de trabalho para que permaneçam alinhadas ao longo do tempo. Na implantação local do NetApp Console, esses padrões são expressos como políticas de classe de storage e classes de storage, com escopo definido para frotas e aplicados por meio de fluxos de trabalho de provisionamento regidos por RBAC e registro de auditoria.
+O gerenciamento de storage é a prática de definir padrões de storage, aplicá-los de forma consistente e operar as cargas de trabalho para que permaneçam alinhadas ao longo do tempo. Na implantação local do Console, esses padrões são expressos como políticas de classe de storage e classes de storage, e você os aplica ao provisionar um volume ou LUN, ou ao associar uma classe a um volume já existente. O provisionamento permanece dentro das frotas às quais você tem acesso e é regido por RBAC e registro de auditoria.
 
 O deployment local do Console conecta quatro conceitos em um único fluxo de trabalho:
 
-* *Frotas* definem o escopo em que você gerencia o storage. Uma frota agrupa sistemas para que você possa controlar o acesso, aplicar padrões de forma consistente e gerenciar recursos como uma unidade.
+* *Frotas* definem o escopo em que você gerencia o storage. Uma frota agrupa sistemas para que você possa controlar o acesso e gerenciar esses sistemas como uma unidade.
 * *As políticas de classe de armazenamento* definem padrões como blocos de construção reutilizáveis (desempenho, capacidade, segurança, proteção de dados).
 * *Classes de armazenamento* expressam a intenção da carga de trabalho. Uma classe de armazenamento é um modelo nomeado montado a partir de uma ou mais políticas.
 * *Fluxos de trabalho de provisionamento* criam armazenamento dentro de limites definidos. Diferentes fluxos de trabalho tomam decisões de configuração de maneiras distintas, mas todos podem impor classes de armazenamento e permanecer regidos por RBAC e registro de auditoria.
@@ -99,8 +99,10 @@ O deployment local do Console conecta quatro conceitos em um único fluxo de tra
 A implantação local do NetApp Console oferece suporte a três abordagens de provisionamento, todas regidas por RBAC, registro de auditoria e padrões de classe de armazenamento:
 
 * *Provisionamento manual* - Você seleciona o sistema de destino e especifica os detalhes de configuração diretamente. Use esta opção quando você precisar de controle explícito sobre a seleção e configuração do sistema.
+
+
 * *Provisionamento automatizado* - Você fornece as informações da carga de trabalho e, opcionalmente, seleciona uma classe de armazenamento. A implantação local no Console recomenda o posicionamento mais adequado e aplica configurações baseadas em classe para reduzir decisões manuais.
-* *Provisionamento assistido por IA (agente)* - você descreve o que precisa em linguagem natural. A implantação local no NetApp Console propõe um plano limitado por RBAC e classes de armazenamento, e só faz o provisionamento depois que você revisa e aprova.
+* *Provisionamento assistido por IA (agentic)*: você descreve o que precisa em linguagem natural. A implantação local do Console propõe um plano restrito por RBAC e classes de storage e, em seguida, faz o provisionamento. Você escolhe se deseja aprovar o plano primeiro ou deixar o assistente prosseguir sem perguntar.
 
 
 

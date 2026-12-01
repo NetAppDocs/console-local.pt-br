@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: Utilize o provisionamento assistido por IA para solicitar storage, revisar um plano proposto e aprovar a alteração na implantação local do NetApp Console. 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: Use o provisionamento assistido por IA para solicitar armazenamento e escolha se deseja revisar o plano ou deixá-lo ser executado na implantação local do NetApp Console. 
 ---
 = Provisione armazenamento com fluxos de trabalho assistidos por IA (agentes) na implantação local do NetApp Console
 :hardbreaks:
@@ -33,14 +33,22 @@ Prepare as frotas, os sistemas, as classes de storage e o acesso ao LLM para que
 
 * Certifique-se de que a integração do LLM esteja configurada e habilitada para sua implantação local do NetApp Console.
 * Garanta que a frota alvo contenha os sistemas de storage descobertos.
-* Garanta que as classes de armazenamento estejam configuradas e associadas à frota para que o assistente possa propor planos alinhados às classes.
+* Certifique-se de que as classes de armazenamento estejam configuradas para que o assistente possa propor planos alinhados às classes.
 
+
+Escolha se deseja revisar o plano antes que o assistente crie o volume, LUN ou compartilhamento. Quando *Gerenciar armazenamento* estiver definido como *Perguntar*, aprove o plano. Quando *Gerenciar armazenamento* estiver definido como *Permitir*, o assistente provisionará a carga de trabalho sem perguntar. link:task-console-asst-use.html#console-assistant-capabilities["Aprenda a escolher quando o assistente do Console perguntará antes de agir"].
 
 .Passos
 . Abra o assistente do NetApp Console.
 . Descreva o que você precisa em linguagem simples (por exemplo, protocolo, tamanho, ambiente, objetivo de desempenho e frota alvo, se aplicável).
-. Analise o plano proposto, incluindo: a frota selecionada e o posicionamento do sistema alvo, se aplicável. A classe de storage selecionada ou recomendada. As principais configurações que serão aplicadas, como comportamento da capacidade, programação de proteção, requisitos de segurança e intenção relacionada à QoS, se exibida.
-. Confirme ou ajuste o plano. Se o plano selecionar uma classe ou localização inesperada, especifique a classe, frota ou restrições desejadas e gere um novo plano.
-. Aprove a execução para provisionar a carga de trabalho.
+. Quando o assistente apresentar um plano, revise-o, incluindo:
++
+** A frota selecionada e o posicionamento do sistema alvo, se aplicável.
+** A classe de storage selecionada ou recomendada.
+** As principais configurações que serão aplicadas, como comportamento da capacidade, programação de proteção, requisitos de segurança e intenção relacionada à QoS, se exibida.
+
+
+. Se o plano selecionar uma classe ou localização inesperada, especifique a classe, frota ou restrições desejadas e gere um novo plano.
+. Se o assistente solicitar aprovação, aprove o plano.
 . Verifique o recurso criado no inventário de storage e confirme se ele está associado à classe de storage pretendida para o monitoramento contínuo de desvios.
 

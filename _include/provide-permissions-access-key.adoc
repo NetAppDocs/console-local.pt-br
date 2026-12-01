@@ -2,14 +2,14 @@
 :allow-uri-read: 
 
 
+.Passos
 . Selecione *Administração > Credenciais*.
-. Selecione *Credenciais da organização*.
-. Selecione *Adicionar credenciais* e siga os passos do assistente.
-+
-.. *Localização das credenciais*: selecione *Amazon Web Services > Agente.
-.. *Definir credenciais*: Insira uma chave de acesso e uma chave secreta da AWS.
-.. *Assinatura do Marketplace*: associe uma assinatura do Marketplace a estas credenciais, assinando agora ou selecionando uma assinatura existente.
-.. *Revisar*: confirme os detalhes das novas credenciais e selecione *Adicionar*.
+. Selecione *Credenciais da nuvem*.
+. Selecione *Adicionar credenciais*.
+. Selecione *Amazon Web Services* e a implantação local do Console como o local da credencial.
+. Insira um nome de credencial, um ID de chave de acesso e uma chave de acesso secreta.
+. Analise as informações e selecione *Add*.
 
 
-
+.Resultado
+A implantação local no console armazena as credenciais. Ela não exibe a chave de acesso secreta depois que você adiciona as credenciais.

@@ -29,7 +29,7 @@ O mesmo alerta do EMS pode aparecer como Crítico, Aviso ou Informação, depend
 * *Outros*: Passado como está
 
 
-O mapeamento dinâmico permite que uma única regra de alerta emita diferentes níveis de severidade dependendo do contexto de execução do evento do EMS.
+O mapeamento dinâmico permite que um único monitor de alertas emita diferentes níveis de severidade dependendo do contexto de tempo de execução do evento do EMS.
 
 As seções abaixo agrupam os alertas por categoria de impacto e classificam cada tabela em ordem alfabética pelo nome do alerta.
 

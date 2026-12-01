@@ -14,7 +14,7 @@ summary: Saiba como a implantação local do NetApp Console se integra aos prove
 
 
 [role="lead"]
-NetApp Console implantação local se conecta a um large language model (LLM) para gerenciamento de storage assistido por IA. Após a configuração, você pode usar linguagem natural para obter orientações sobre storage, análises, provisionamento e operações suportadas.
+Decida se deseja conectar um modelo de linguagem grande (LLM) à implantação local do NetApp Console para que os usuários possam solicitar orientações sobre storage, análises, provisionamento e operações compatíveis em linguagem simples.
 
 
 NOTE: Esta documentação sobre como conectar um LLM ao assistente do Console para habilitar recursos de IA é fornecida como uma prévia da tecnologia. Com esta oferta de prévia, NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da Disponibilidade Geral.
@@ -30,10 +30,9 @@ A implantação local no NetApp Console envia solicitações LLM somente para o 
 
 Ao ativar a integração com o LLM, a implantação local do Console fornece esses recursos por meio do assistente do Console:
 
-* *Provisionamento de storage* Descreva os requisitos da carga de trabalho em linguagem simples. A implantação local no NetApp Console recomenda e executa um plano de provisionamento com base nas suas classes de storage.
+* *Provisionamento de storage* Descreva os requisitos da carga de trabalho em linguagem simples. A implantação local do Console recomenda um plano com base nas suas classes de storage. Você escolhe se deseja revisar o volume antes de ele ser criado ou se deseja deixar a alteração ser executada.
 * *Métricas e análises* Faça perguntas sobre capacidade de storage, desempenho e outras métricas compatíveis no estado atual da sua frota. Esta funcionalidade é somente leitura.
-* *Resposta ao alerta* Peça para a implantação local do NetApp Console investigar um alerta ativo. Ela analisa o problema e sugere ou executa uma ação compatível com base nas permissões atribuídas.
-* *Gerenciamento do ONTAP* Peça ao assistente para visualizar ou executar operações de gerenciamento suportadas em sistemas ONTAP registrados. As operações de gravação requerem revisão e confirmação.
+* *Gerenciamento do ONTAP* Peça ao assistente para visualizar ou executar operações de gerenciamento suportadas em sistemas ONTAP registrados.
 * *Pesquisa e orientação* Faça perguntas sobre seu ambiente de storage ou administração do ONTAP. A implantação local do NetApp Console retorna respostas contextuais da documentação e do estado atual da frota.
 
 
@@ -45,7 +44,7 @@ Ao ativar a integração com o LLM, a implantação local do Console fornece ess
 Os usuários escolhem um modo de acesso ao assistente com base no resultado que desejam:
 
 * Modo *somente leitura* para orientação e investigação sem fazer alterações na infraestrutura.
-* Modo *leitura/gravação* para execução guiada. A implantação local no console exibe a ação proposta, solicita confirmação e, em seguida, executa a alteração.
+* Modo *leitura-gravação* quando o assistente deve ser capaz de alterar o storage. A aprovação depende do nível de autonomia para cada funcionalidade.
 
 
 
@@ -58,7 +57,7 @@ A implantação local do Console controla as ações do assistente do Console po
 * Os controles de acesso baseados em funções limitam o que cada usuário pode ver e fazer.
 * As políticas de storage restringem o provisionamento e as ações relacionadas.
 * O assistente utiliza o escopo do usuário conectado ao acessar frotas, sistemas e recursos de storage.
-* O assistente do NetApp Console requer confirmação antes de executar ações que alteram o storage.
+* O nível de autonomia de cada funcionalidade controla se o assistente solicita aprovação antes de uma alteração no storage. Quando *Manage storage* está definido como *Allow*, uma gravação prossegue sem aprovação. link:task-console-asst-use.html#console-assistant-capabilities["Aprenda a escolher quando o assistente do Console perguntará antes de agir"].
 
 
 

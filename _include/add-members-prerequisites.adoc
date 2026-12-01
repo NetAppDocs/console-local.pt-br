@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Antes de adicionar membros, configure um servidor de e-mail, pois a implantação local do Console envia convites por meio dele. Para adicionar usuários ou grupos de diretório, integre também seu serviço de diretório. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Aprenda como configurar um servidor de e-mail"]. link:task-iam-active-directory-integrate.html["Aprenda como integrar com o seu serviço de diretório"].

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: Comece a usar dashboards na implantação local do NetApp Console, revisando a página inicial e os dashboards predefinidos, criando dashboards personalizados e mantendo-os atualizados. 
+summary: Analise a página inicial e os painéis predefinidos, crie painéis personalizados e mantenha-os atualizados na implantação local do NetApp Console. 
 ---
 = Comece a usar dashboards na implantação local do NetApp Console
 :hardbreaks:

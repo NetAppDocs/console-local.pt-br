@@ -152,6 +152,9 @@ O tipo de gráfico afeta a rapidez com que você consegue interpretar tendência
 
 Os modelos de desempenho se concentram em sinais de latência, taxa de transferência e utilização que indicam a pressão da carga de trabalho.
 
+
+NOTE: Se você migrou do Active IQ Unified Manager, alguns gráficos mostram seu histórico importado. link:reference-aiqum-metrics-mapping.html["Saiba quais gráficos mostram o histórico importado e qual histórico não é transferido."]
+
 [cols="25,20,55"]
 |===
 | Modelo | Tipo de gráfico | Descrição 

@@ -27,5 +27,5 @@ O provisionamento automatizado normalmente seleciona a melhor localização entr
 == Antes de começar
 
 * Garanta que pelo menos um ONTAP cluster seja detectado na frota de destino.
-* Se você deseja resultados orientados por classe, certifique-se de que a storage class exista e esteja associada à fleet.
+* Se você deseja resultados orientados por classes, certifique-se de que a classe de armazenamento exista.
 

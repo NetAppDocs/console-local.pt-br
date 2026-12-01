@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: task-install-console-local-ova.html 
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment 
+summary: Instale a implantação local do NetApp Console no VMware vCenter implantando o OVA a partir de um sistema local ou biblioteca de conteúdo. 
+---
+= Instale a implantação local do NetApp Console a partir de um OVA no VMware vCenter
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Implante o NetApp Console local no VMware vCenter para manter as operações de gerenciamento de armazenamento dentro da infraestrutura da sua organização.
+
+Faça o download do arquivo OVA ou copie o URL dele no site de suporte da NetApp.
+
+
+
+[[prepare-to-install-netapp-console-local-deployment]]
+== Prepare-se para instalar o NetApp Console na implantação local
+
+Antes da instalação, confirme se o host da máquina virtual atende aos requisitos e se a implantação local do NetApp Console pode acessar as redes necessárias. Para usar serviços de dados da NetApp, como NetApp Backup and Recovery, crie credenciais do provedor de nuvem para a implantação local do NetApp Console.
+
+
+
+[[choose-a-deployment-size-for-netapp-console-local-deployment]]
+=== Escolha um tamanho de implantação para a implantação local do NetApp Console
+
+Escolha um tamanho de implementação com base em quantos sistemas ONTAP, StorageGRID e E-Series você planeja gerenciar.
+
+O host deve ter as vCPUs reservadas e a memória do tamanho que você escolher. Você pode mudar para um tamanho maior mais tarde, mas não pode mudar para um tamanho menor. link:task-console-local-increase-vm-size.html["Aprenda como aumentar o tamanho da VM"].
+
+[cols="1,1,1,2"]
+|===
+| Tamanho da implantação | VCPUs reservadas | Memória reservada | Sistemas que você pode gerenciar 
+
+
+| Pequeno | 12 | 48 GB | Até cerca de 10 sistemas 
+
+
+| Médio | 16 | 64 GB | Cerca de 10 a 40 sistemas 
+
+
+| Grande (Pré-visualização) | 24 | 80 GB | Cerca de 40 a 80 sistemas 
+|===
+A capacidade real depende do tamanho do sistema e da carga de trabalho. Entre em contato com seu representante de contas da NetApp para obter orientações sobre dimensionamento.
+
+
+NOTE: O Large é fornecido como uma prévia tecnológica. Com esta oferta de prévia, a NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da Disponibilidade Geral.
+
+
+
+[[review-vmware-host-requirements-for-netapp-console-local-deployment]]
+=== Analise os requisitos do host VMware para a implantação local do NetApp Console
+
+Confirme se o host atende aos requisitos antes de implantar a implantação local do NetApp Console.
+
+Além das vCPUs e da memória reservadas para o tamanho da sua implantação, o host deve atender aos seguintes requisitos:
+
+* CPU: o número de vCPUs necessário para o tamanho da sua implementação (reservado)
+* RAM: a memória para o tamanho da sua implantação (reservada)
+* Espaço em disco: 900 GB (provisionamento espesso recomendado)
+* vSphere 7.0u3 ou superior, com versão de hardware virtual 19 ou superior
+
+
+[NOTE]
+====
+* A CPU e a memória são reservadas no host ESXi quando a VM é ligada, não apenas alocadas. Certifique-se de que o host de destino tenha pelo menos as vCPUs e a memória do tamanho da sua implementação disponíveis como capacidade reservada. As reservas de VM existentes no host reduzem a capacidade disponível.
+* O datastore deve atender ao desempenho mínimo de gravação em disco: latência de gravação fsync p99 ≤ 20 ms e IOPS de gravação aleatória 4K ≥ 200. Latência acima de 50 ms ou IOPS abaixo de 30 causam falha na implantação.
+* O IPv6 não é suportado. É necessário um endereço IPv4 estático.
+* Instale o NetApp Console em uma implantação local em um ambiente vCenter, em vez de diretamente em um host ESXi.
+
+
+====
+
+
+[[set-up-network-access-for-netapp-console-local-deployment]]
+=== Configure o acesso à rede para a implantação local do NetApp Console
+
+Confirme se sua rede não está usando os intervalos de endereços padrão para comunicação interna.
+
+Por padrão, a implantação local do NetApp Console usa os intervalos 10.42.0.0/16 e 10.43.0.0/16 para suas redes internas de pods e serviços. Antes de implantar, certifique-se de que esses intervalos não estejam atribuídos a outras VMs, escopos DHCP, registros DNS ou pools de VIP de balanceadores de carga nas VLANs que a implantação local do Console usa. Se estiverem, implante a implantação local do Console e, em seguida, altere os CIDRs das redes de pods e serviços. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Aprenda como alterar os CIDRs do pod e da rede de serviços"].
+
+Se o seu ambiente aplicar uma política de firewall externa na VM, consulte link:reference-ports-on-prem.html#allowed-inbound-ports["portas de entrada permitidas para a implantação local do NetApp Console"].
+
+
+
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== Instale a implantação local do NetApp Console no VMware vCenter
+
+Implante o OVA pré-configurado em seu ambiente VMware vCenter.
+
+
+
+[[download-the-netapp-console-local-deployment-ova]]
+=== Baixe o OVA de implantação local do NetApp Console
+
+. Faça o download do software de implantação local do Console a partir do https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp site de suporte"^].
+
+
+
+
+[[deploy-the-netapp-console-local-deployment-ova-in-vmware-vcenter]]
+=== Implante o OVA de implantação local do NetApp Console no VMware vCenter
+
+Faça login no VMware vCenter para implantar a implementação local do NetApp Console.
+
+.Passos
+. Faça o upload do certificado autoassinado para seus certificados confiáveis, caso seu ambiente exija. Você pode substituir este certificado após a instalação.
+. Implante o OVA a partir de um sistema local ou da biblioteca de conteúdo.
++
+[cols="1,3"]
+|===
+| Fonte | Passos 
+
+
+| Sistema local  a| 
+.. Clique com o botão direito do mouse e selecione *Deploy OVF template...*.
+.. Insira a URL do OVA ou navegue até o local dele e, em seguida, selecione *Next*.
+
+
+
+
+| Biblioteca de conteúdo  a| 
+.. Acesse sua biblioteca de conteúdo e selecione o Console OVA.
+.. Selecione *Ações > Nova VM a partir deste modelo*.
+
+
+|===
+. Conclua o assistente Deploy OVF Template.
+. Selecione um nome e uma pasta para a VM e, em seguida, selecione *Avançar*.
+. Selecione um recurso de computação e depois selecione *Avançar*.
+. Analise os detalhes do modelo e selecione *Avançar*.
+. Aceite o contrato de licença e, em seguida, selecione *Avançar*.
+. Em *Configuração*, selecione o tamanho da implantação para o seu ambiente e, em seguida, selecione *Avançar*.
+. Escolha um proxy explícito, um proxy transparente ou nenhum proxy.
+. Selecione um datastore que atenda aos requisitos do host e, em seguida, selecione *Avançar*.
+. Selecione uma rede IPv4 com acesso de saída aos endpoints necessários e, em seguida, selecione *Avançar*.
+. Na janela *Personalizar modelo*, preencha os seguintes campos:
++
+** *Configuração de Máquina Virtual*
++
+*** *Senha de manutenção*: defina a senha do usuário que pode acessar o console de manutenção da implantação local do  `maint`NetApp Console.
+*** *Servidores NTP*: especifique um ou mais servidores NTP para sincronização de tempo. link:reference-ports-on-prem.html#required-outbound-ntp-port["Saiba mais sobre a porta NTP de saída necessária"].
+*** *Nome do host*: insira o nome do host da VM sem o domínio de pesquisa. Por exemplo, insira `console10` para o FQDN `console10.searchdomain.company.com`.
+*** *DNS primário*: especifique o servidor DNS primário para resolução de nomes.
+*** *DNS secundário*: especifique o servidor DNS secundário para resolução de nomes.
+*** *Domínios de pesquisa*: especifique o domínio de pesquisa usado para resolver o nome de host. Por exemplo, insira `searchdomain.company.com` para o FQDN `console10.searchdomain.company.com`.
+*** *Endereço IPv4*: insira o endereço IP associado ao nome do host.
+*** *Máscara de sub-rede IPv4*: insira a máscara de sub-rede para o endereço IPv4.
+*** *Endereço do gateway IPv4*: insira o gateway para o endereço IPv4.
+
+
+
+
+. Selecione *Next*.
+. Revise a página *Pronto para concluir* e, em seguida, selecione *Concluir*.
++
+A barra de tarefas do vSphere exibe o progresso da implantação.
+
+. Ligue a máquina virtual.
+
+
+
+
+[[replace-the-self-signed-certificate-with-a-ca-signed-https-certificate]]
+== Substitua o certificado autoassinado por um certificado HTTPS assinado por uma Autoridade Certificadora (CA)
+
+Substitua o certificado autoassinado padrão por um certificado HTTPS assinado por CA para atender aos requisitos de segurança da sua organização.
+
+link:task-install-ca-cert.html["Aprenda como instalar um certificado HTTPS assinado por uma Autoridade Certificadora (CA)"].

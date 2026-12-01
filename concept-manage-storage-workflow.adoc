@@ -52,19 +52,14 @@ Administrador da organização: garanta que os sistemas de storage sejam detecta
 * Utilize modelos consistentes para garantir que as cargas de trabalho sejam provisionadas de acordo com seus padrões.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quatro"]Associe classes de armazenamento a frotas
-[role="quick-margin-list"]
-* Associe as classes de armazenamento às frotas onde elas se aplicam.
-* Defina o escopo das classes para as frotas corretas para que as opções corretas apareçam durante o provisionamento.
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Cinco"]Provisionar volumes ou LUNs
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quatro"]Provisionar volumes ou LUNs
 [role="quick-margin-list"]
 * Provisione volumes ou LUNs usando o método que corresponde ao seu modelo operacional.
 * Escolha o fluxo de trabalho que melhor se adapta à forma como suas equipes solicitam, aprovam e entregam storage.
+* Você também pode associar uma classe de armazenamento a um volume já existente e remover essa associação posteriormente.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["Seis"]Monitore as cargas de trabalho e corrija os desvios
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Cinco"]Monitore as cargas de trabalho e corrija os desvios
 [role="quick-margin-list"]
 * Monitore as cargas de trabalho para detectar desvios das políticas definidas.
 * Corrija as configurações não conformes para restaurar o alinhamento com a política.

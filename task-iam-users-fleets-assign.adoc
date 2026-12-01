@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: Audite ou altere as atribuições de acesso de membros para pastas e conjuntos de armazenamento na implantação local do NetApp Console. 
+summary: Revise ou altere quais membros têm acesso a uma pasta ou frota na implantação local do NetApp Console. 
 ---
 = Visualize ou altere as atribuições de acesso à frota na NetApp Console implantação local
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: Audite ou altere as atribuições de acesso de membros para pastas e co
 
 
 [role="lead"]
-Audite ou altere as atribuições de acesso de membros para pastas e frotas de armazenamento na implantação local do NetApp Console. Os administradores de pastas e frotas geralmente trabalham a partir dessa visualização, pois ela mostra apenas os escopos que eles administram.
+Revise ou altere quais membros têm acesso a uma pasta ou frota na implantação local do NetApp Console.
+
+Os administradores de pastas e frotas geralmente trabalham a partir dessa visualização, pois ela mostra apenas os escopos que eles administram.
 
 .Funções de acesso necessárias
 Superadministrador, administrador da organização ou administrador de pasta ou frota. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
@@ -62,7 +64,7 @@ Para adicionar um novo membro e atribuir sua primeira função, use a tarefa de 
 ** *Alterar a função de um membro*: Para qualquer membro com uma função diferente de Organization admin, selecione a função atual e escolha uma nova função. A alteração se aplica somente a este escopo; funções herdadas de um escopo superior não aparecem aqui.
 ** *Remover acesso de membro neste escopo*: Para um membro que tenha uma função definida diretamente nesta pasta ou frota, remova a função para revogar o acesso dele neste escopo. Isso não remove o membro da sua organização nem afeta as funções que ele possui em outros escopos.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Remover um membro da sua organização"].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Excluir um membro da sua organização"].
 
 
 

@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: reference-inventory-health-protection-columns.html 
+keywords: inventory, health view, protection view, columns, SnapMirror, SMB security, NFS shares, column picker, netapp console local 
+summary: Referência para as guias e colunas de objetos disponíveis nas visualizações de inventário de integridade e proteção na implantação local do NetApp Console. 
+---
+= Colunas de inventário de integridade e proteção na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Verifique quais abas de objeto estão disponíveis nas visualizações de inventário *Health* e *Protection*, e quais colunas aparecem por padrão ou estão disponíveis no seletor de colunas.
+
+A coluna *Nome* de cada aba (ou *Caminho de montagem* em compartilhamentos NFS) está bloqueada e sempre visível. Outras colunas podem ser ativadas ou desativadas usando o seletor de colunas. As colunas padrão são exibidas automaticamente; as colunas disponíveis estão desativadas por padrão, mas podem ser ativadas.
+
+
+
+[[tab-availability-by-view]]
+== Disponibilidade de abas por visualização
+
+[cols="30,20,20"]
+|===
+| Aba Objeto | Saúde | Proteção 
+
+
+| Sistemas | Habilitado | Habilitado 
+
+
+| SVMs | Habilitado | Habilitado 
+
+
+| Volumes | Habilitado | Habilitado 
+
+
+| LUNs | Habilitado | Esmaecido 
+
+
+| Nós | Habilitado | Esmaecido 
+
+
+| Camadas locais | Habilitado | Esmaecido 
+
+
+| Compartilhamentos SMB | Habilitado | Esmaecido 
+
+
+| Compartilhamentos NFS | Habilitado | Esmaecido 
+
+
+| Interfaces | Habilitado | Esmaecido 
+
+
+| Portas | Habilitado | Esmaecido 
+
+
+| Qtrees | Esmaecido | Esmaecido 
+
+
+| Espaços de nomes NVMe | Esmaecido | Esmaecido 
+|===
+Uma aba esmaecida não faz parte da experiência dessa visualização.
+
+
+
+[[health-view-columns]]
+== Colunas da visualização de integridade
+
+[cols="20,45,35"]
+|===
+| Aba | Colunas padrão | Colunas disponíveis 
+
+
+| Sistemas | Estado do cluster, contagem de discos com falha, contagem de shelves com defeito, portas inativas, pares HA degradados, alertas críticos ativos, última sondagem bem-sucedida | Número de nós, versão, endereço IP 
+
+
+| SVMs | Estado do SVM, subtipo, estado operacional e administrativo, alertas críticos ativos, sistema |  
+
+
+| Volumes | Estado do volume, junção montada, integridade do FlexGroup, alertas críticos ativos, VM de armazenamento, sistema |  
+
+
+| LUNs | Estado do LUN, estado do mapeamento, contagem de iniciadores, alertas críticos ativos, volume, VM de armazenamento, sistema | Caminho da LUN, nó 
+
+
+| Nós | Estado do nó, estado de alta disponibilidade (HA), discos com falha (de propriedade), portas inativas, alarmes de sensores, alertas críticos ativos, sistema | Número de série, versão do SO, modelo/família 
+
+
+| Camadas locais | Estado do agregado, estado do grupo RAID, discos com falha contribuintes, nó proprietário, alertas críticos ativos |  
+
+
+| Compartilhamentos SMB | Estado do compartilhamento, caminho de montagem ativo, estado do volume pai, alertas críticos ativos, volume, VM de armazenamento, sistema | Caminho 
+
+
+| Compartilhamentos NFS | Estado do compartilhamento, acessibilidade de montagem, política de exportação, volume pai, máquina virtual de armazenamento, sistema, alertas críticos ativos |  
+
+
+| Interfaces | Estado da LIF, localização, localização inicial, estado de posicionamento, função, VM de armazenamento, sistema |  
+
+
+| Portas | Tipo, FC WWPN, status da porta, função, sistema, nó |  
+|===
+
+NOTE: A seção "Saúde" não inclui o estado de ressincronização do Plex nas camadas locais nem uma coluna de número de série do cluster em Sistemas. Use a coluna "Número de série" na guia "Nós" para identificação do suporte de hardware. A seção "Saúde" não inclui as colunas "Segurança SMB" nem "Segurança NFS"; essas colunas estão disponíveis apenas na visualização "Segurança".
+
+
+
+[[protection-view-columns]]
+== Colunas da visualização de proteção
+
+[cols="20,45,35"]
+|===
+| Aba | Colunas padrão | Colunas disponíveis 
+
+
+| Sistemas | Contagem de relacionamentos, cobertura de proteção %, pior integridade do relacionamento, MetroCluster protegido |  
+
+
+| SVMs | Protegido por SVM-DR, contagem de volumes protegidos, cobertura de proteção %, sistema |  
+
+
+| Volumes | Protegido, estado do SnapMirror, tempo de atraso, volume de destino, compatível com RPO, VM de armazenamento, sistema | SnapMirror tipo 
+|===
+A guia Volumes exibe uma linha por volume. Quando um volume tem várias SnapMirror relações, as colunas de proteção refletem o pior status entre essas relações. Revise os detalhes de cada relação no System Manager.
+
+Um volume está protegido quando tem uma relação do SnapMirror, uma programação de cópia Snapshot ativada ou ambos.
+
+
+
+[[smb-security-columns]]
+== Colunas de segurança SMB
+
+As colunas de segurança SMB estão disponíveis apenas na visualização *Segurança*, guia *Compartilhamentos SMB*:
+
+[cols="45,55"]
+|===
+| Colunas padrão | Colunas disponíveis 
+
+
+| Contagem de ACL, estilo de segurança, política de exportação, caminho, volume, VM de armazenamento, sistema | Diretório inicial, criptografia, enumeração baseada em acesso, status do oplock 
+|===
+A contagem de ACLs reflete o número de entradas de controle de acesso configuradas no compartilhamento, com uma linha por compartilhamento SMB. Consulte a lista completa de entradas de controle de acesso, incluindo permissões de usuário e grupo, no System Manager.
+
+
+
+[[nfs-shares-columns-by-view]]
+== Colunas de compartilhamentos NFS por visualização
+
+[cols="25,25,50"]
+|===
+| Visualizar | Guia Compartilhamentos NFS | Notas 
+
+
+| Capacidade | Habilitado | Caminho de montagem, volume pai, máquina virtual de armazenamento, sistema, política de exportação, estado do compartilhamento, capacidade de dados disponível, capacidade total de dados. Disponível: acessibilidade de montagem, caminho de junção. 
+
+
+| Segurança | Habilitado | Colunas de segurança do NFS: índice da regra de exportação, correspondência do cliente, acesso somente leitura/leitura e gravação, protocolos de acesso, estilo de segurança, permissões UNIX, política de exportação. Disponível: volume pai, máquina virtual de armazenamento, sistema. 
+
+
+| Saúde | Habilitado | Somente informações operacionais e de alcançabilidade. Consulte as colunas da visualização de integridade. 
+
+
+| Desempenho | Esmaecido |  
+
+
+| Proteção | Esmaecido |  
+
+
+| Todas as dimensões | Habilitado | Mostra a união das colunas Capacidade, Saúde e Segurança para compartilhamentos NFS. 
+|===
+As colunas de segurança do NFS, como o índice da regra de exportação e as permissões UNIX, aparecem apenas na visualização de Segurança. A visualização de Integridade para Compartilhamentos NFS exibe apenas informações operacionais e de alcançabilidade.

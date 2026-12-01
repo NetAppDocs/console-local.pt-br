@@ -1,0 +1,185 @@
+---
+sidebar: sidebar 
+permalink: reference-storagegrid-alerts.html 
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local 
+summary: Referência para os alertas do StorageGRID monitorados na implantação local do NetApp Console, organizados por categoria de impacto. 
+---
+= Referência de alertas do StorageGRID na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esta referência lista os alertas do StorageGRID que a implantação local do NetApp Console monitora para condições essenciais de integridade, organizados por área de impacto.
+
+As seções abaixo agrupam os alertas por área de impacto e classificam cada tabela em ordem alfabética pelo nome do alerta.
+
+
+
+[[capacity-alerts]]
+== Alertas de capacidade
+
+Esses alertas indicam que o StorageGRID está com pouco espaço de storage, memória do nó ou cota.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Dispositivo de backup de cache do appliance com capacidade insuficiente | Aviso | A capacidade do dispositivo de backup em cache é insuficiente. 
+
+
+| Baixa capacidade de disco para log de auditoria | Crítico | O espaço disponível para os logs de auditoria é baixo. Se essa condição não for resolvida, as operações S3 poderão falhar. 
+
+
+| Pouca memória disponível no nó | Crítico | A quantidade de RAM disponível em um nó é baixa. 
+
+
+| Pouco espaço livre para pool de storage | Aviso | O espaço disponível para armazenar dados de objetos no Storage Node é baixo. 
+
+
+| Pouca memória instalada no nó | Crítico | A quantidade de memória instalada em um nó é baixa. 
+
+
+| Armazenamento de metadados baixo | Crítico | O espaço disponível para armazenar metadados de objetos é baixo. 
+
+
+| Baixa capacidade de disco para métricas | Crítico | O espaço disponível para o banco de dados de métricas está baixo. 
+
+
+| Baixo storage de objetos | Aviso | O espaço disponível para armazenar dados de objetos é baixo. 
+
+
+| Baixa capacidade do disco raiz | Crítico | O espaço disponível no disco raiz é baixo. 
+
+
+| Baixa capacidade de dados do sistema | Crítico | O espaço disponível em /var/local é baixo. Se essa condição não for resolvida, as operações S3 poderão falhar. 
+
+
+| A capacidade de solicitações pendentes dos Platform Services está baixa. | Crítico | O número de solicitações pendentes nos Serviços da Plataforma está se aproximando da capacidade. 
+
+
+| Alta utilização da quota do locatário | Crítico | Uma alta porcentagem do espaço de cota está sendo utilizada. Essa regra está desativada por padrão porque pode gerar muitas notificações. 
+|===
+
+
+[[performance-alerts]]
+== Alertas de desempenho
+
+Esses alertas indicam que um serviço ou disco do StorageGRID está sobrecarregado, ou que a taxa de varredura do ILM ou a contagem de conexões TCP está fora do intervalo esperado.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Compactações de Cassandra sobrecarregadas | Aviso | O processo de compactação do Cassandra está sobrecarregado. 
+
+
+| Serviço de chunks com alta contagem de goroutines | Aviso | O serviço de fragmentação apresenta um número excepcionalmente alto de goroutines, o que pode indicar um deadlock ou vazamento de recursos. 
+
+
+| A entrada/saída de disco está muito lenta | Crítico | A E/S de disco muito lenta pode estar impactando o desempenho do grid. 
+
+
+| Taxa de varredura de ILM baixa | Crítico | A taxa de varredura do ILM está definida para menos de 100 objetos/segundo. 
+
+
+| Uso da conexão TCP | Crítico | O número de conexões TCP neste nó está se aproximando do número máximo que pode ser rastreado. 
+|===
+
+
+[[security-alerts]]
+== Alertas de segurança
+
+Esses alertas indicam que um certificado, uma chave ou uma configuração de acesso no StorageGRID precisa de atenção.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Expiração do certificado CA do proxy de administração | Crítico | Um ou mais certificados no pacote de CA do servidor proxy administrativo estão prestes a expirar. 
+
+
+| Erro de inicialização segura UEFI do dispositivo | Crítico | Um dispositivo não foi inicializado com segurança. 
+
+
+| Expiração do certificado do cliente | Crítico | Um ou mais certificados de cliente estão prestes a expirar. 
+
+
+| Expiração do certificado global do servidor S3 | Crítico | O certificado global do servidor S3 está prestes a expirar. 
+
+
+| Expiração do certificado de federação da grid | Crítico | Um ou mais certificados de federação de grid estão prestes a expirar. 
+
+
+| Expiração do certificado do endpoint do balanceador de carga | Crítico | Um ou mais certificados de endpoint do balanceador de carga estão prestes a expirar. 
+
+
+| Expiração do certificado do servidor para a interface de gerenciamento | Crítico | O certificado do servidor usado para a interface de gerenciamento está prestes a expirar. 
+
+
+| Expiração do certificado CA do syslog externo | Crítico | O certificado da autoridade certificadora (CA) usado para assinar o certificado do servidor syslog externo está prestes a expirar. 
+
+
+| Expiração do certificado do cliente syslog externo | Crítico | O certificado do cliente para um servidor syslog externo está prestes a expirar. 
+
+
+| Expiração do certificado do servidor syslog externo | Crítico | O certificado do servidor apresentado pelo servidor syslog externo está prestes a expirar. 
+
+
+| Falha na configuração do firewall | Crítico | Falha ao aplicar a configuração do firewall. 
+
+
+| Expiração da certificação da entidade final do IAM Roles Anywhere | Crítico | O certificado da entidade final do IAM Roles Anywhere está prestes a expirar. 
+
+
+| Falha na sincronização da federação de identidades | Aviso | Não foi possível sincronizar grupos e usuários federados da fonte de identidade. 
+
+
+| Falha na sincronização da federação de identidades para um tenant | Aviso | Não foi possível sincronizar grupos e usuários federados da fonte de identidade configurada por um tenant. 
+
+
+| Expiração do certificado KMS CA | Crítico | O certificado da autoridade certificadora (CA) usado para assinar o certificado do servidor de gerenciamento de chaves (KMS) está prestes a expirar. 
+
+
+| Expiração do certificado do cliente KMS | Crítico | O certificado do cliente para um servidor de gerenciamento de chaves está prestes a expirar. 
+
+
+| Falha ao carregar a configuração do KMS | Crítico | A configuração do servidor de gerenciamento de chaves existe, mas falhou ao carregar. 
+
+
+| Erro de conectividade KMS | Crítico | Um nó do appliance não conseguiu se conectar ao servidor de gerenciamento de chaves do seu site. 
+
+
+| Nome da chave de criptografia KMS não encontrado | Crítico | O servidor de gerenciamento de chaves configurado não possui uma chave de criptografia que corresponda ao nome fornecido. 
+
+
+| Falha na rotação da chave de criptografia KMS | Crítico | Todos os volumes do dispositivo foram descriptografados com sucesso, mas um ou mais volumes não puderam ser rotacionados para a chave mais recente. 
+
+
+| KMS não está configurado | Crítico | Não existe um servidor de gerenciamento de chaves para este site. 
+
+
+| A chave KMS não conseguiu descriptografar um volume do appliance. | Crítico | Um ou mais volumes em um appliance com criptografia de nó ativada não puderam ser descriptografados com a chave KMS atual. 
+
+
+| Expiração do certificado do servidor KMS | Crítico | O certificado do servidor usado pelo servidor de gerenciamento de chaves (KMS) está prestes a expirar. 
+
+
+| É necessário reiniciar para desativar FIPS | Aviso | A política de segurança não exige o modo FIPS, mas os módulos FIPS estão em uso. 
+
+
+| É necessário reiniciar para ativar FIPS | Aviso | A política de segurança exige o modo FIPS, mas os módulos FIPS não estão em uso. 
+
+
+| Acesso externo SSH ativado | Aviso | O acesso externo via SSH está habilitado há mais de 24 horas. 
+
+
+| Login SSH ou via console detectado | Aviso | Nas últimas 24 horas, um usuário fez login com o Console Web ou SSH. 
+|===

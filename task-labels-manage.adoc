@@ -1,0 +1,196 @@
+---
+sidebar: sidebar 
+permalink: task-labels-manage.html 
+keywords: labels, label catalog, labeling rules, netapp console local 
+summary: Crie e gerencie o catálogo de rótulos e as regras de rotulagem na implantação local do NetApp Console. 
+---
+= Gerencie rótulos na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Gerencie rótulos na implantação local do NetApp Console para anexar contexto de negócios, como local, ambiente e aplicativo, a sistemas, SVMs, volumes e LUNs. Você pode definir as chaves e os valores disponíveis na sua organização e automatizar como os rótulos são aplicados usando regras de rotulagem.
+
+
+
+[[before-you-begin]]
+== Antes de começar
+
+* Além da sua função de acesso atual, certifique-se de que você tenha a função Label admin ou Label user atribuída para aplicar rótulos. A função Label admin também é necessária para criar ou gerenciar o catálogo de rótulos e as regras de rotulagem. link:reference-iam-labels-roles.html["Saiba mais sobre as funções de acesso a rótulos"].
+* Descubra pelo menos um sistema ONTAP para que haja recursos para rotular.
+
+
+
+
+[[manage-the-label-catalog]]
+== Gerenciar o catálogo de etiquetas
+
+O catálogo de rótulos define quais chaves estão disponíveis para uso em toda a sua organização. Cada chave possui seu próprio conjunto de valores.
+
+
+
+[[create-a-label]]
+=== Criar uma etiqueta
+
+Defina uma chave de rótulo e seus valores para que sua equipe possa descrever recursos de storage em termos comerciais consistentes.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Catálogo de etiquetas*.
+. Selecione *Criar etiqueta*.
+. Na caixa de diálogo *Criar rótulo*, insira o seguinte:
++
+** *Nome da chave*: insira um nome exclusivo para a chave do rótulo, por exemplo `Environment`.
+** *Descrição*: (opcional) Insira uma descrição da chave do rótulo.
+** *Valores*: selecione ou insira um ou mais valores para esta chave, por exemplo `Dev`, `Test`, e `Production`.
+
+
+. Selecione *Criar*.
+
+
+
+
+[[edit-or-delete-a-label]]
+=== Editar ou excluir um rótulo
+
+Mantenha seu catálogo de etiquetas atualizado, alterando valores ou desativando etiquetas que sua organização não utiliza mais.
+
+Você pode editar ou excluir um rótulo, desde que ele não esteja sendo usado por uma regra de rotulagem ou associado a um recurso de storage. Editar um rótulo também permite adicionar ou remover valores individuais para esse rótulo.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Catálogo de etiquetas*.
+. Para o rótulo que você deseja atualizar, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"], e, em seguida, selecione *Editar* ou *Excluir*.
++
+** Selecionar *Editar* abre a caixa de diálogo *Editar rótulo*, onde você pode atualizar a descrição ou a lista de valores (adicionar novos valores ou remover valores que não são mais necessários). O nome da chave não pode ser alterado depois que o rótulo for criado.
+** Selecionar *Excluir* remove todo o rótulo, incluindo todos os seus valores.
+
+
+. Confirme suas alterações.
++
+
+NOTE: Não é possível excluir um rótulo que seja referenciado por uma regra de rotulagem ou que esteja atualmente associado a um recurso de storage. Remova primeiro a referência da regra ou do recurso e, em seguida, exclua o rótulo. Também não é possível remover um valor individual enquanto uma regra de rotulagem o utiliza, nem remover o último valor restante de um rótulo; nesse caso, exclua o rótulo. Os nomes das chaves não diferenciam maiúsculas de minúsculas; portanto, não é possível criar um novo rótulo que difira de um existente apenas pela diferença entre maiúsculas e minúsculas.
+
+
+
+
+
+[[download-the-label-catalog]]
+=== Baixe o catálogo de etiquetas
+
+Salve uma cópia das chaves e dos valores dos seus rótulos para que você possa analisá-los fora da implantação local do Console.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Catálogo de etiquetas*.
+. (Opcional) Pesquise as linhas que deseja incluir.
+. (Opcional) Abra a lista de colunas à direita do cabeçalho da tabela, selecione as colunas que deseja incluir e selecione *Aplicar*.
+. Selecione o ícone de download.
++
+O arquivo CSV contém as linhas e colunas mostradas na tabela.
+
+
+
+
+
+[[manage-labeling-rules]]
+== Gerenciar regras de rotulagem
+
+Uma regra de rotulagem aplica automaticamente um rótulo a recursos de um determinado tipo (sistema, SVM, volume ou LUN) que correspondam às condições definidas por você. Cada tipo de recurso possui seu próprio conjunto de condições de correspondência, por exemplo:
+
+* *Sistemas*: tipo de sistema, sistema, endereço IP e versão do sistema.
+* *SVMs*: nome, sistema e protocolos permitidos.
+* *Volumes*: nome, capacidade total de dados, VM de storage, sistema e camada local.
+* *LUNs*: tipo de sistema pai, nome, capacidade total e sistema.
+
+
+Você pode adicionar várias condições a uma regra para restringir seu escopo, por exemplo, uma regra que corresponda a sistemas em que *System type* seja *On-premises ONTAP* para rotular todos os seus sistemas ONTAP locais. Você também pode excluir recursos específicos da regra usando exceções, mesmo que esses recursos correspondam às condições da regra.
+
+
+
+[[create-a-labeling-rule]]
+=== Criar uma regra de rotulagem
+
+Aplique um rótulo automaticamente a todos os recursos que correspondam às suas condições, para que você não precise rotular os recursos um por um.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Regras*.
+. Selecione *Criar regra*.
+. Digite o seguinte:
++
+** *Nome da regra*: insira um nome exclusivo para a regra.
+** *Recursos de storage*: selecione o tipo de recurso ao qual esta regra se destina (sistema, SVM, volume ou LUN).
+** *Aplicar a objetos filhos*: (opcional) aplique também o rótulo desta regra aos recursos abaixo do recurso correspondente. Para um sistema, isso se propaga para suas SVMs, seus volumes e os LUNs desses volumes (para ONTAP) ou diretamente para seus LUNs (para E-Series). Um sistema StorageGRID não possui filhos rotuláveis, portanto, essa configuração não tem efeito para o StorageGRID. Essa configuração não está disponível para uma regra em um LUN, já que um LUN é sempre o final da hierarquia.
+** *Frequência da regra*: selecione *Executar automaticamente* para aplicar o rótulo a todos os recursos correspondentes agora e a quaisquer recursos que correspondam no futuro, ou *Executar uma vez* para aplicar o rótulo apenas aos recursos que correspondem naquele momento. Uma regra *Executar uma vez* para de aplicar rótulos após a sua execução, até que você a execute novamente.
+** *Condições*: adicione uma ou mais condições, específicas para o tipo de recurso, que um recurso deve atender para que a regra se aplique.
+** *Rótulo a aplicar*: selecione a chave e o valor do rótulo aos quais esta regra se aplica aos recursos correspondentes, por exemplo `Site=RTP`.
+** *Exceções*: (opcional) exclua recursos específicos da regra, mesmo que correspondam às condições, usando o mesmo tipo de condições.
+
+
+. Selecione *Testar regra* para visualizar quais recursos serão afetados pela regra, juntamente com o novo rótulo e quaisquer rótulos já atribuídos a esses recursos.
+. Selecione *Criar*.
+
+
+
+
+[[manage-an-existing-labeling-rule]]
+=== Gerenciar uma regra de rotulagem existente
+
+Mantenha precisos os rótulos aos quais uma regra se aplica à medida que seu ambiente muda, ajustando, pausando ou removendo a regra.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Regras*.
+. Para a regra que você deseja atualizar, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"] e, em seguida, selecione uma das seguintes opções:
++
+** *Editar* ou *Excluir*.
+** *Ativar* ou *Desativar*: desativar uma regra *Executar automaticamente* impede que ela aplique novos rótulos, mas os rótulos já atribuídos permanecem inalterados.
+** *Executar novamente*: disponível para regras de *Executar uma vez*. Reaplica a regra aos recursos que atualmente correspondem às suas condições.
+
+
+. Confirme suas alterações.
++
+
+NOTE: Você não pode alterar o tipo de recurso nem a configuração *Aplicar a objetos filhos* de uma regra depois de criá-la. Para alterar qualquer um deles, exclua a regra e crie uma nova com as configurações desejadas. Excluir uma regra remove os rótulos que ela aplicou, incluindo os que aplicou a objetos filhos. Editar o nome, as condições, as exceções ou o rótulo de uma regra a executa novamente: os recursos que não correspondem mais perdem o rótulo dessa regra, e os novos recursos correspondentes o recebem. Os rótulos aplicados por outras regras ou manualmente não são afetados.
+
+
+
+
+
+[[download-labeling-rules]]
+=== Baixe as regras de rotulagem
+
+Salve uma cópia das suas regras de etiquetagem para que você possa revisar quais etiquetas são aplicadas automaticamente.
+
+.Passos
+. Selecione *Administração > Rótulos*.
+. Selecione *Regras*.
+. (Opcional) Pesquise as linhas que deseja incluir.
+. (Opcional) Abra a lista de colunas à direita do cabeçalho da tabela, selecione as colunas que deseja incluir e selecione *Aplicar*.
+. Selecione o ícone de download.
++
+O arquivo CSV contém as linhas e colunas mostradas na tabela.
+
+
+
+
+
+[[manage-labels-from-inventory]]
+== Gerenciar rótulos no inventário
+
+Mantenha os rótulos de um recurso precisos, adicionando, atualizando ou removendo-os diretamente da sua visualização de inventário.
+
+Você pode adicionar, atualizar ou remover etiquetas diretamente de *Inventory*, sem sair da página. Isso funciona independentemente de o recurso já ter etiquetas, ter sido integrado antes de as etiquetas existirem ou ainda não ter nenhuma etiqueta. Você só pode adicionar, atualizar ou remover etiquetas aplicadas manualmente. Uma etiqueta aplicada por uma regra de etiquetagem fica visível, mas bloqueada, e só pode ser removida editando ou excluindo essa regra. Se você não tiver a função Label admin ou Label user, mas puder abrir o recurso, ainda poderá ver a coluna de etiquetas, usar o filtro de etiquetas e ler seus chips de etiqueta, mas não poderá adicioná-las, atualizá-las nem removê-las.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Inventário*.
+. Encontre o sistema, SVM, volume ou LUN que você deseja rotular.
+. Selecione os rótulos para esse recurso e, em seguida, adicione, atualize ou remova chaves e valores de rótulo conforme necessário.
+

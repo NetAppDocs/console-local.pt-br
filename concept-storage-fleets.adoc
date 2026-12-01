@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-storage-fleets.html 
-keywords: storage fleets, fleet management, storage organization, folders, ONTAP, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
-summary: Uma frota de storage agrupa os sistemas de storage que você gerencia juntos na implantação local do NetApp Console. Use pastas para agrupar frotas relacionadas. Você pode aplicar políticas, conceder acesso e monitorar a integridade no escopo necessário. 
+keywords: storage fleets, fleet management, storage organization, folders, ONTAP, StorageGRID, E-Series, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
+summary: Uma frota agrupa os clusters ONTAP, as grades StorageGRID e os arrays E-Series que você gerencia em conjunto na implantação local do NetApp Console. Agrupe as frotas em pastas. 
 ---
 = Saiba mais sobre frotas de armazenamento na implantação local do NetApp Console
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: Uma frota de storage agrupa os sistemas de storage que você gerencia j
 
 
 [role="lead"]
-Uma frota de storage agrupa os sistemas de storage que você gerencia juntos na implantação local do NetApp Console. Use pastas para agrupar frotas relacionadas. Você pode aplicar políticas, conceder acesso e monitorar a integridade no escopo necessário.
+Uma frota de storage agrupa os sistemas de storage que você gerencia em conjunto na implantação local do NetApp Console. Uma frota pode incluir clusters do ONTAP, grades do StorageGRID e arrays do E-Series. Use pastas para agrupar frotas relacionadas. Você pode aplicar políticas, conceder acesso e monitorar a integridade no escopo necessário.
 
 
 
 [[why-fleets-matter]]
 == Por que as frotas são importantes
 
-À medida que os ambientes de storage crescem, gerenciar clusters individuais de forma isolada torna-se impraticável. Os Fleets oferecem uma maneira estruturada de agrupar sistemas de storage relacionados, permitindo que você aja sobre eles como uma unidade. Em vez de configurar políticas ou controles de acesso cluster por cluster, você os aplica uma única vez no nível do Fleet. Isso reduz o trabalho administrativo repetitivo e garante que todos os clusters em um Fleet operem sob os mesmos padrões.
+À medida que os ambientes de armazenamento crescem, gerenciar sistemas de armazenamento individuais de forma isolada se torna impraticável. As frotas oferecem uma maneira estruturada de agrupar sistemas de armazenamento relacionados para que você possa agir sobre eles como uma unidade. Você concede acesso uma vez no nível da frota, em vez de sistema por sistema.
 
 
 
@@ -46,9 +46,9 @@ NOTE: As pastas são uma ferramenta organizacional e não são visíveis para me
 A forma como você organiza suas frotas depende do seu modelo operacional. As abordagens comuns incluem:
 
 * *Por ambiente* Crie frotas separadas para cargas de trabalho de produção, desenvolvimento e teste. Isso mantém o storage de produção sujeito a políticas de desempenho e capacidade mais rigorosas, enquanto permite mais flexibilidade em ambientes inferiores.
-* *Por unidade de negócio* Agrupe clusters que atendem a um departamento específico—finanças, engenharia ou RH—em uma frota dedicada. Você pode então atribuir as responsabilidades de gerenciamento de storage aos membros da equipe dentro dessa unidade de negócio, sem expor outras frotas a eles.
-* *Por localização ou data center* Quando os clusters estão distribuídos em vários locais, a organização por localização permite que você monitore a integridade em nível de site, aplique políticas de tiering específicas da região e acompanhe o consumo de capacidade por site.
-* *Por camada de aplicativos* Agrupe clusters que hospedam uma classe específica de carga de trabalho — bancos de dados, compartilhamentos de arquivos ou máquinas virtuais — para que você possa aplicar uma classe de armazenamento otimizada para o perfil de desempenho dessa carga de trabalho em toda a frota.
+* *Por unidade de negócio* Agrupe os sistemas de armazenamento que atendem a um departamento específico, finanças, engenharia ou RH, em uma frota dedicada. Dessa forma, você pode atribuir responsabilidades de gerenciamento de storage aos membros da equipe dessa unidade de negócio, sem expor outras frotas a eles.
+* *Por localização ou data center* Quando os sistemas de storage estão distribuídos em vários locais, a organização por localização permite monitorar a integridade no nível do site, aplicar políticas de tiering específicas da região e acompanhar o consumo de capacidade por site.
+* *Por camada de aplicativos* Agrupe sistemas de storage que hospedam uma classe específica de carga de trabalho, bancos de dados, compartilhamentos de arquivos ou máquinas virtuais, para que você possa provisionar essas cargas de trabalho com uma classe de storage otimizada para esse perfil de desempenho.
 
 
 
@@ -59,7 +59,7 @@ TIP: Utilize pastas para adicionar mais um nível de organização. Por exemplo,
 [[how-fleets-connect-to-storage-classes]]
 == Como as frotas se conectam às classes de storage
 
-Ao associar uma classe de armazenamento a uma frota, a implantação local do Console aplica as políticas dessa classe a todo provisionamento de storage dentro da frota. As cargas de trabalho provisionadas dentro da frota herdam automaticamente as regras de desempenho, capacidade e hierarquização definidas na classe de armazenamento, sem exigir que os administradores selecionem ou verifiquem as configurações de política no momento do provisionamento. Isso torna as frotas a principal maneira de impor um comportamento de storage consistente em clusters que servem a um propósito comum.
+Você seleciona uma frota ao provisionar um volume ou LUN. Se selecionar uma classe de armazenamento, a implantação local do Console classifica os sistemas dessa frota de acordo com o quão bem eles correspondem à classe e aplica as políticas da classe à nova carga de trabalho.
 
 
 
@@ -72,4 +72,4 @@ Pastas e frotas servem como limites para o acesso do usuário:
 * Ao atribuir uma função no nível da *frota*, o membro tem acesso apenas aos sistemas de storage dentro dessa frota.
 
 
-Isso permite que você delegue o gerenciamento de storage a membros da equipe ou proprietários de aplicativos sem conceder a eles visibilidade de partes não relacionadas da sua infraestrutura. A implantação local do NetApp Console fornece monitoramento de integridade e desempenho em nível de frota, para que você possa visualizar o status de todos os clusters em uma frota a partir de uma única tela, identificar problemas precocemente e agir antes que eles afetem as cargas de trabalho.
+Isso permite delegar o gerenciamento de storage a membros da equipe ou proprietários de aplicativos sem conceder a eles visibilidade sobre partes não relacionadas da sua infraestrutura. A implantação local do Console fornece monitoramento de integridade e desempenho em nível de frota, para que você possa ver o status de todos os sistemas de storage em uma frota em uma única visualização, identificar problemas antecipadamente e agir antes que eles afetem as cargas de trabalho.

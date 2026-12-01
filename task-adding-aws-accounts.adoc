@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: Crie e gerencie as credenciais da AWS na implantação local do NetApp Console para que o NetApp Backup and Recovery possa usar destinos de backup do Amazon S3. 
+---
+= Crie e gerencie credenciais da AWS para backup e recuperação em uma implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Adicione e mantenha as credenciais da AWS na implantação local do NetApp Console para que o NetApp Backup and Recovery possa acessar seus buckets autorizados do Amazon S3.
+
+.Funções de acesso necessárias
+Superadministrador, administrador da organização ou administrador de pasta ou frota. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== Crie um usuário e uma chave de acesso do AWS IAM
+
+Crie um usuário IAM e uma chave de acesso com as permissões necessárias para que a implantação local do Console possa gerenciar os recursos autorizados do Backup and Recovery na AWS.
+
+.Passos
+. Crie um usuário IAM. Consulte  https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["Crie um usuário do IAM em sua conta da AWS"^].
+. Crie uma política IAM gerenciada pelo cliente que permita o link:reference-permissions-aws.html["Permissões da AWS para o NetApp Backup and Recovery"].
++
+Consulte  https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["Criar políticas de IAM"^].
+
+. Anexe a política gerenciada pelo cliente ao usuário do IAM. Consulte  https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["Adicionar permissões de identidade IAM"^].
+. Crie uma chave de acesso para o usuário do IAM. Consulte  https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["Gerenciar chaves de acesso de usuários do IAM"^].
+. Armazene o ID da chave de acesso e a chave de acesso secreta em um local seguro. A AWS exibe a chave de acesso secreta somente quando você cria a chave.
+
+
+Novas credenciais da AWS podem levar alguns minutos para ficarem disponíveis.
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== Adicione credenciais da AWS à implantação local do NetApp Console
+
+Armazene as credenciais da AWS na implantação local do Console para que o Backup and Recovery possa descobrir e gerenciar destinos de backup autorizados do Amazon S3.
+
+.Antes de começar
+* Permita que a VM de implantação local do Console acesse a rede `sts.us-east-1.amazonaws.com` por HTTPS (TCP 443). A implantação local do Console usa isso para verificar a chave de acesso. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Saiba mais sobre os domínios de saída necessários para as credenciais da AWS e do Azure"].
+* Use credenciais para a nuvem pública da AWS. A implantação local do Console não oferece suporte a nuvens governamentais, como a AWS GovCloud (US).
+
+
+.Passos
+. Selecione *Administração > Credenciais*.
+. Selecione *Credenciais da nuvem*.
+. Selecione *Adicionar credenciais*.
+. Selecione *Amazon Web Services* e a implantação local do Console como o local da credencial.
+. Insira um nome de credencial, um ID de chave de acesso e uma chave de acesso secreta.
+. Analise as informações e selecione *Add*.
+
+
+.Resultado
+A implantação local no console armazena as credenciais. Ela não exibe a chave de acesso secreta depois que você adiciona as credenciais.
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== Use credenciais da AWS com um destino de backup do Amazon S3
+
+Conecte o Backup and Recovery aos buckets autorizados do Amazon S3 para que você possa usá-los como destinos de backup externos.
+
+.Antes de começar
+* Descubra pelo menos uma carga de trabalho em NetApp Backup and Recovery.
+* Revise as permissões do S3 que o Backup and Recovery exige para o cluster do ONTAP. Consulte https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["Configure as permissões do S3 para o NetApp Backup and Recovery"^].
+
+
+Descubra o destino de backup no NetApp Backup and Recovery e escolha as credenciais da AWS que você armazenou na implantação local do Console. O Backup and Recovery descobre os buckets do Amazon S3 que as credenciais estão autorizadas a acessar e os disponibiliza como destinos de backup. Para ver as etapas, consulte https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Descubra um destino de backup no NetApp Backup and Recovery"^].
+
+
+
+[[update-stored-aws-credentials]]
+== Atualizar credenciais da AWS armazenadas
+
+Substitua a chave de acesso armazenada depois de rotacioná-la na AWS para que o Backup and Recovery continue acessando seus destinos de backup do Amazon S3.
+
+A implantação local do Console exige que você substitua o conjunto completo de credenciais.
+
+.Passos
+. Selecione *Administração > Credenciais > Credenciais da nuvem*.
+. Para as credenciais da AWS, selecione o menu de ações e, em seguida, selecione *Edit Credentials*.
+. Insira o nome da credencial, o ID da chave de acesso e a chave de acesso secreta.
+. Selecione *Aplicar*.
+
+
+
+
+[[delete-stored-aws-credentials]]
+== Excluir credenciais armazenadas da AWS
+
+Remova um conjunto de credenciais que você não usa mais para que o Backup and Recovery pare de oferecê-lo para acesso ao destino de backup.
+
+Antes de excluir as credenciais, altere qualquer destino de backup que as utilize para outro conjunto de credenciais. Consulte  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Alterar credenciais de um destino de backup no NetApp Backup and Recovery"^].
+
+.Passos
+. Selecione *Administração > Credenciais > Credenciais da nuvem*.
+. Para as credenciais da AWS, selecione o menu de ações e em seguida selecione *Excluir credenciais*.
+. Confirme a exclusão.
+

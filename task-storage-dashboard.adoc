@@ -18,7 +18,7 @@ Use o painel da página inicial na implantação local do NetApp Console como se
 
 O painel da página inicial é automaticamente configurado para exibir apenas as frotas e os sistemas que você está autorizado a visualizar. Você também pode adicionar um painel personalizado à página inicial para monitoramento específico da sua função.
 
-Use os cartões como um fluxo de trabalho de triagem em camadas. Comece com *Saúde da frota* e *Alertas* para encontrar pontos críticos de risco. Use *Status de saúde do sistema* e *Remediações recomendadas* para identificar os recursos afetados. Use *Uso de capacidade*, *Latência*, *Taxa de transferência* e *IOPS* para investigar as causas principais.
+Use os cartões como um fluxo de trabalho de triagem em camadas. Comece com *Fleet health* e *Alerts* para encontrar pontos críticos de risco. Use *Remediable alert groups* para identificar os recursos afetados. Use *Capacity usage*, *Latency*, *Throughput* e *IOPS* para investigar as causas raiz.
 
 
 
@@ -29,10 +29,10 @@ O cartão *Saúde da Frota* exibe um resumo de alto nível do status das cinco p
 
 
 
-[[recommended-remediations]]
-== Remediações recomendadas
+[[remediable-alert-groups]]
+== Grupos de alerta passíveis de correção
 
-O cartão *Remediações recomendadas* lista problemas ativos e ações sugeridas. O cartão prioriza as remediações com base na pressão sobre a capacidade, recursos offline e riscos relacionados à proteção.
+A lista *Grupos de alertas corrigíveis* mostra os grupos de alertas que você pode corrigir. Expanda um grupo para ler sua descrição e selecione *Revisar e corrigir*. Selecione *Visualizar* para abrir a lista completa de *Alertas corrigíveis*.
 
 
 
@@ -82,13 +82,6 @@ O cartão *IOPS* exibe as taxas de operação de entrada/saída ao longo do temp
 == Cartão do dashboard (exemplo de cartão de métrica)
 
 A área inferior do *Dashboard* pode conter um dashboard personalizado selecionado por você, como a latência média para um escopo de produção selecionado. Use esses cards para monitoramento direcionado por equipe, carga de trabalho ou objetivo.
-
-
-
-[[system-health-status]]
-== Estado de saúde do sistema
-
-O cartão *Estado de integridade do sistema* lista os sistemas individuais com seu estado de integridade atual. Use este cartão para identificar rapidamente sistemas com problemas e correlacionar as alterações de estado com alertas e sinais de desempenho.
 
 
 

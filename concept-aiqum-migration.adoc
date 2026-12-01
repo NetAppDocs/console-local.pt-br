@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: Decida quais recursos do Active IQ Unified Manager serão transferidos para a implantação local do NetApp Console e planeje o que a migração não importa. 
+---
+= Planeje sua migração do Active IQ Unified Manager para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Decida quais recursos transferir do Active IQ Unified Manager (Unified Manager) para a implantação local do NetApp Console e planeje os itens que a migração não importa.
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Requisitos e limites para uma migração do Unified Manager
+
+* Um usuário com a função de Super admin ou Console operations admin pode executar uma migração. link:task-aiqum-migrate-console.html#before-you-begin["Aprenda como conseguir a função de que você precisa"].
+* A implantação do console local oferece suporte à migração do Unified Manager 9.13 ou posterior e à migração de clusters que executam o ONTAP 9.12 ou posterior.
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Recursos que você pode migrar do Active IQ Unified Manager
+
+O assistente de migração detecta os seguintes recursos do Unified Manager e permite que você escolha quais importar:
+
+[cols="1,3"]
+|===
+| Recurso | Como a implantação local do Console o importa 
+
+
+| Clusters | A implantação local no console adiciona os clusters que você seleciona a uma frota chamada *Unified Manager Fleet*. Você fornece as credenciais de administrador do ONTAP para cada cluster. 
+
+
+| Usuários locais | A implantação local no console importa os usuários que você seleciona e atribui uma função a cada usuário. 
+
+
+| Usuários remotos | A implantação local no console importa os usuários selecionados e atribui uma função a cada um. Usuários remotos fazem login no servidor de diretório. 
+
+
+| Servidor de diretório | Você pode optar por migrar o servidor de diretório do Unified Manager ou por não migrar nenhum. A implantação local do console usa o servidor de diretório para o login remoto do usuário. A implantação local do console migra apenas um servidor Active Directory habilitado. 
+
+
+| Servidor de e-mail | Você pode optar por usar o servidor de e-mail já configurado na implantação local do Console ou migrar o servidor de e-mail do Unified Manager. A implantação local do Console usa o servidor de e-mail para convidar usuários locais e enviar notificações. 
+
+
+| Níveis de serviço de desempenho | A implantação do console local importa cada nível de serviço de desempenho personalizado que você seleciona como uma política de desempenho e cria uma classe de armazenamento para cada política importada. 
+|===
+Após a migração ser concluída com sucesso, você também poderá importar 90 dias de dados históricos.
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Dependências de recursos em uma migração do Unified Manager
+
+Alguns recursos dependem de outros recursos:
+
+* *Usuários locais*: a implantação local do Console os importa somente se o Unified Manager ou a implantação local do Console tiver um servidor de e-mail.
+* *Usuários remotos*: a implantação local do Console os importa somente nestes casos:
++
+** A implantação local do console não tem servidor de diretório, e você migra o servidor de diretório do Unified Manager.
+** A implantação local do console já possui um servidor Active Directory com as mesmas configurações do servidor de diretório do Unified Manager. A implantação local do console compara o DN base e o endereço IP para confirmar a correspondência.
+
+
+* *Servidor de diretório*: se a implantação local do Console já tiver um servidor de diretório, o assistente desabilitará a opção de migrar o servidor de diretório do Unified Manager.
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Recursos que a implantação local do Console não importa do Unified Manager
+
+A implantação local no console não importa todos os recursos descobertos. O assistente mostra se cada recurso está pronto para importação e explica por que não está.
+
+* *Níveis de serviço de desempenho definidos pelo sistema*: a implantação local do Console já inclui políticas de desempenho definidas pelo sistema. Para cada nível, ele cria uma classe de armazenamento, caso ainda não exista, e associa suas cargas de trabalho a ela.
+* *Níveis de serviço de desempenho personalizados que correspondem a uma política de desempenho de implantação local do Console existente*: a implantação local do Console não importa duplicados.
+* *Níveis de serviço de desempenho que definem o pico de IOPS por espaço alocado*: a implantação local do Console não importa esses níveis.
+* *Usuários que a implantação local do Console não consegue importar*:
++
+** Usuários do banco de dados, usuários bloqueados, o usuário de manutenção e grupos remotos.
+** Um usuário que já existe na implantação local do Console com o mesmo endereço de e-mail.
+** Um usuário remoto quando nenhum servidor de diretório estiver disponível no Unified Manager ou após a migração.
+** Um usuário local quando nenhum servidor de e-mail estiver disponível após a migração.
+
+
+* *Servidores de diretório OpenLDAP*: a implantação local do Console migra apenas o Active Directory.
+* *Outras configurações do Unified Manager*: a implantação local do console migra apenas clusters, usuários, o servidor de diretório, o servidor de e-mail e os níveis de serviço de desempenho. Ela não migra outras configurações, como configurações de alerta, limites e rótulos.
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== Funções de implantação do console local para usuários importados do Unified Manager
+
+A implantação local no console atribui a cada usuário importado uma função com base na função do usuário no Unified Manager:
+
+[cols="1,1,1"]
+|===
+| Função no Unified Manager | Função na implantação local do Console | Escopo 
+
+
+| Administrador de Aplicativos | Superadministrador | Organização 
+
+
+| Administrador de storage | Administrador de storage | Frota 
+
+
+| Operador | Visualizador de storage | Frota 
+|===
+Para funções com escopo de frota, a implantação local do Console atribui a função para o *Unified Manager Fleet*. A implantação local do Console não migra grupos de usuários.
+
+A implantação local do console atribui a função de Superadministrador a todos os Administradores de Aplicativos. Se sua organização segue as práticas de privilégio mínimo, revise as atribuições importadas e atribua a cada usuário uma função mais específica, caso ele não precise de acesso administrativo completo. link:reference-iam-platform-roles.html#super-admin-roles["Saiba mais sobre as permissões de superadministrador"].
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Status da migração e próximas ações em uma migração do Unified Manager
+
+O assistente de migração tem três etapas: *Discover*, *Review and validate resources* e *Migrate*. A validação e a migração são executadas em segundo plano e podem levar vários minutos. Você pode sair do assistente e acompanhar o progresso na página *Migrate Active IQ Unified Manager*.
+
+A tabela *Migração* mostra o status de cada execução e a próxima ação que você pode tomar:
+
+[cols="1,3"]
+|===
+| Status | Próxima ação 
+
+
+| *Falha na validação* | Selecione *Corrigir erros*, corrija os erros e valide novamente. 
+
+
+| *Migrando* | Aguarde a conclusão da migração. Você não precisa fazer nada. 
+
+
+| *Migrado* | Opcionalmente selecione *Importar histórico* para importar 90 dias de dados históricos. 
+
+
+| *Parcialmente migrado*, com status de Histórico *Falha* | Selecione *Import history* para tentar importar novamente. 
+
+
+| *Falha* | Selecione a ação pendente, *Migrar*, para tentar novamente apenas os recursos com falha. 
+|===
+Se a descoberta falhar e você sair do assistente, selecione *Redescobrir* para a execução.
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Dados históricos que você pode importar do Unified Manager
+
+Após uma migração bem-sucedida, você pode importar 90 dias de histórico de capacidade e desempenho para os clusters que migrou, para que os gráficos na implantação local do Console mostrem tendências de antes da migração.
+
+Você não importa esses dados diretamente do assistente. Você baixa uma ferramenta de exportação da implantação local do Console, executa-a no host do Unified Manager e faz upload do arquivo que ela cria.
+
+Considere o seguinte antes de importar dados históricos:
+
+* A implantação local do console importa dados apenas dos 90 dias anteriores. Para o histórico de capacidade, importa um ponto de dados por dia nos 30 dias mais recentes e um ponto de dados por semana nos 60 dias restantes. Para o histórico de desempenho, importa amostras de 5 minutos nos 30 dias mais recentes e agregações horárias nos 60 dias restantes.
+* Se o Unified Manager não tiver registros para um período, os gráficos na implantação local do Console mostrarão uma lacuna. A implantação local do Console não preenche as lacunas com o valor zero.
+
+
+link:reference-aiqum-metrics-mapping.html["Aprenda quais gráficos mostram o histórico importado e o que não é transferido"].
+
+link:task-aiqum-migrate-console.html["Aprenda como migrar do Unified Manager para uma implantação local no Console"].

@@ -53,22 +53,22 @@ A implantação local do Console inclui políticas definidas pelo sistema para t
 | Nome | Tipo | IOPS/TB esperados | Pico de IOPS/TB | IOPS mínimos absolutos | Latência esperada (ms) | Resumo 
 
 
-| Extremo para dados de banco de dados | Sistema definido | 12.288 | 24.576 | 2.000 | 1 | Use para volumes de dados de transação de banco de dados que exigem IOPS elevado e sustentado e latência inferior a um milissegundo. 
+| Extremo para dados de banco de dados | Definido pelo sistema | 12.288 | 24.576 | 2.000 | 1 | Use para volumes de dados de transação de banco de dados que exigem IOPS elevado e sustentado e latência inferior a um milissegundo. 
 
 
-| Extreme para logs de banco de dados | Sistema definido | 22.528 | 45.056 | 4.000 | 1 | Use para volumes de log de transação de banco de dados que exigem o maior piso de IOPS para evitar gargalos de gravação. 
+| Extreme para logs de banco de dados | Definido pelo sistema | 22.528 | 45.056 | 4.000 | 1 | Use para volumes de log de transação de banco de dados que exigem o maior piso de IOPS para evitar gargalos de gravação. 
 
 
-| Extremo para dados compartilhados de banco de dados | Sistema definido | 16.384 | 32.768 | 2.000 | 1 | Use para volumes de banco de dados compartilhados acessados por vários hosts que exigem alta taxa de transferência e latência consistente. 
+| Extremo para dados compartilhados de banco de dados | Definido pelo sistema | 16.384 | 32.768 | 2.000 | 1 | Use para volumes de banco de dados compartilhados acessados por vários hosts que exigem alta taxa de transferência e latência consistente. 
 
 
-| Desempenho Extremo | Sistema definido | 6.144 | 12.288 | 1.000 | 1 | Use para cargas de trabalho de HPC, IA/ML e análise que exigem alto IOPS em rajadas e latência baixa previsível. 
+| Desempenho Extremo | Definido pelo sistema | 6.144 | 12.288 | 1.000 | 1 | Use para cargas de trabalho de HPC, IA/ML e análise que exigem alto IOPS em rajadas e latência baixa previsível. 
 
 
-| Desempenho | Sistema definido | 2.048 | 4.096 | 500 | 2 | Use para aplicações virtualizadas e empresariais que exigem desempenho confiável sem demandas extremas de IOPS. 
+| Desempenho | Definido pelo sistema | 2.048 | 4.096 | 500 | 2 | Use para aplicações virtualizadas e empresariais que exigem desempenho confiável sem demandas extremas de IOPS. 
 
 
-| Valor | Sistema definido | 128 | 512 | 75 | 17 | Use para cargas de trabalho com restrições de custo, como diretórios pessoais, compartilhamentos de arquivos e arquivos de arquivamento. 
+| Valor | Definido pelo sistema | 128 | 512 | 75 | 17 | Use para cargas de trabalho com restrições de custo, como diretórios pessoais, compartilhamentos de arquivos e arquivos de arquivamento. 
 |===
 
 
@@ -80,10 +80,10 @@ A implantação local do Console inclui políticas definidas pelo sistema para t
 | Nome | Tipo | Reserva de espaço | Modo de crescimento automático | Política de tiering | Tipo de volume (NAS) | Resumo 
 
 
-| padrão | Sistema definido | Padrão do sistema | Padrão do sistema | nenhum | Padrão do sistema | Utilize para cargas de trabalho gerais quando o comportamento de capacidade padrão da plataforma for aceitável. 
+| Padrão | Definido pelo sistema | Padrão do sistema | Crescer | Nenhum | Padrão do sistema | Utilize para cargas de trabalho gerais quando o comportamento de capacidade padrão da plataforma for aceitável. 
 
 
-| produção | Sistema definido | Padrão do sistema | crescer | nenhum | Padrão do sistema | Utilize para cargas de trabalho de produção que precisam se expandir automaticamente para evitar falhas por falta de espaço. 
+| Produção | Definido pelo sistema | Padrão do sistema | Crescer | Nenhum | Padrão do sistema | Use para cargas de trabalho de produção. 
 |===
 
 
@@ -95,13 +95,13 @@ A implantação local do Console inclui políticas definidas pelo sistema para t
 | Nome | Tipo | Criptografia | Proteção contra ransomware | FIPS | Resumo 
 
 
-| padrão | Sistema definido | qualquer | qualquer | qualquer | Utilize para cargas de trabalho em que o comportamento de segurança padrão da plataforma seja aceitável. 
+| Padrão | Definido pelo sistema | Qualquer | Qualquer | Qualquer | Utilize para cargas de trabalho em que o comportamento de segurança padrão da plataforma seja aceitável. 
 
 
-| anti-ransomware | Sistema definido | qualquer | sobre | qualquer | Utilize para cargas de trabalho que contenham dados essenciais aos negócios e que exijam proteção ativa contra ransomware. 
+| Antiransomware | Definido pelo sistema | Qualquer | Ativar | Qualquer | Utilize para cargas de trabalho que contenham dados essenciais aos negócios e que exijam proteção ativa contra ransomware. 
 
 
-| produção | Sistema definido | habilitado | qualquer | qualquer | Utilize em cargas de trabalho de produção onde a criptografia é exigida para conformidade. 
+| Produção | Definido pelo sistema | Qualquer | Qualquer | Qualquer | Use para cargas de trabalho de produção. 
 |===
 
 
@@ -113,8 +113,8 @@ A implantação local do Console inclui políticas definidas pelo sistema para t
 | Nome | Tipo | Instantâneos de hora em hora | Instantâneos diários | Snapshots semanais | Instantâneos mensais | Resumo 
 
 
-| padrão | Sistema definido | 6 | 2 | 2 | 0 | Utilize para cargas de trabalho padrão que exigem pontos de recuperação de curto prazo sem a sobrecarga de retenção de longo prazo. 
+| Padrão | Definido pelo sistema | 6 | 2 | 2 | 0 | Utilize para cargas de trabalho padrão que exigem pontos de recuperação de curto prazo sem a sobrecarga de retenção de longo prazo. 
 
 
-| 3 meses por hora | Sistema definido | 23 | 6 | 4 | 3 | Utilize para cargas de trabalho regulamentadas ou críticas para os negócios que exigem pontos de recuperação intradia granulares e três meses de retenção histórica. 
+| 3 meses por hora | Definido pelo sistema | 23 | 6 | 4 | 3 | Utilize para cargas de trabalho regulamentadas ou críticas para os negócios que exigem pontos de recuperação intradia granulares e três meses de retenção histórica. 
 |===

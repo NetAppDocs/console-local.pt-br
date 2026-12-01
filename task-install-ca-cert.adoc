@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: 'Instale ou renove um certificado HTTPS assinado por uma Autoridade Certificadora (CA) para a implantação local do NetApp Console.' 
+---
+= Instale um certificado HTTPS assinado por uma CA para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Instale um certificado HTTPS assinado por CA para atender aos requisitos de segurança da sua organização para acesso à implantação local do NetApp Console.
+
+Por padrão, o Console usa um certificado autoassinado para acesso HTTPS à implantação local do NetApp Console. Você pode substituí-lo por um certificado assinado por uma autoridade certificadora (CA).
+
+Você pode gerar uma solicitação de assinatura de certificado (CSR) no Console ou instalar um certificado assinado por uma CA existente.
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== Gere uma CSR e instale um certificado assinado por uma CA
+
+Ao gerar uma solicitação de assinatura de certificado (CSR) no Console, o Console armazena o par de chaves na implantação local e recupera a chave privada quando você instala o certificado.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
+. Na página *Configurar certificado de segurança*, insira o nome do host ou DNS do host de implantação local do Console (seu Nome Comum) e selecione *Gerar CSR*.
++
+O Console exibe uma solicitação de assinatura de certificado.
+
+. Use o CSR para enviar uma solicitação de certificado a uma CA.
++
+Certifique-se de que o certificado que você instalar esteja no formato X.509 codificado em Base-64 com Privacy Enhanced Mail (PEM).
+
+. Carregue o arquivo de certificado e selecione *Instalar*.
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== Instale um certificado assinado por uma CA existente
+
+Se você gerou o CSR fora do Console, forneça o certificado e a chave privada armazenada externamente ao instalá-lo.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
+. Na página *Configurar certificado de segurança*, selecione *Instalar certificado assinado por CA*.
++
+Certifique-se de que o certificado que você instalar esteja no formato X.509 codificado em Base-64 com Privacy Enhanced Mail (PEM).
+
+. Carregue o arquivo de certificado e a chave privada e, em seguida, selecione *Install*.
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== Renove o certificado assinado pela CA
+
+Renove o certificado antes que ele expire para evitar um aviso quando os usuários acessarem a implantação local do NetApp Console.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
++
+Detalhes sobre a exibição do certificado, incluindo a data de validade.
+
+. Siga os passos em <<generate-csr,Gere uma CSR e instale um certificado assinado por uma CA>> ou <<install-existing-certificate,Instale um certificado assinado por uma CA existente>>.
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== Veja os detalhes do certificado assinado pela CA
+
+Você pode visualizar os detalhes do certificado assinado pela Autoridade Certificadora (CA) para verificar a data de validade e outras informações relevantes.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configuração*, selecione *Visualizar* no bloco *Certificado*.
++
+Detalhes sobre a exibição do certificado, incluindo a data de validade.
+
+. Siga os passos em <<generate-csr,Gere uma CSR e instale um certificado assinado por uma CA>> ou <<install-existing-certificate,Instale um certificado assinado por uma CA existente>>.
+

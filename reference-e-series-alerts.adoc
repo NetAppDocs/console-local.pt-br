@@ -1,0 +1,249 @@
+---
+sidebar: sidebar 
+permalink: reference-e-series-alerts.html 
+keywords: E-Series alerts, MEL alerts, alert categories, disk pool, drive failure, netapp console local 
+summary: Referência para alertas do E-Series monitorados na implantação local do NetApp Console, organizados por categoria de impacto. 
+---
+= Referência de alertas do E-Series na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esta referência lista os alertas do E-Series que a implantação local do NetApp Console monitora para condições essenciais de integridade, organizados por área de impacto.
+
+As seções abaixo agrupam os alertas por área de impacto e classificam cada tabela em ordem alfabética pelo nome do alerta.
+
+
+
+[[availability-alerts]]
+== Alertas de disponibilidade
+
+Esses alertas podem afetar o acesso ao array de storage, a um volume ou a uma unidade.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Ignorar genérico | Crítico | Unidade ignorada 
+
+
+| Failover de canal | Crítico | Unidade individual - Caminho degradado 
+
+
+| Perda contínua de redundância | Crítico | Perda de redundância do controlador 
+
+
+| Controlador removido | Crítico | Controlador removido 
+
+
+| A porta ampla do controlador entrou em estado de falha | Crítico | A porta de todo o controlador entrou em estado de falha. 
+
+
+| DBM Hck Altctl Not Func | Crítico | A controladora alternativa deste controlador não está funcional e está mantida em reset. 
+
+
+| Gaveta aberta ou removida | Crítico | Gaveta aberta ou removida 
+
+
+| Falha na unidade | Crítico | Falha na unidade 
+
+
+| Unidade em grupo de volumes ou hot spare em uso removida | Crítico | Unidade atribuída ou hot spare em uso removida 
+
+
+| Drive sem resposta | Crítico | A unidade apresentou falha: nenhuma resposta no início do dia. 
+
+
+| Perda de redundância da unidade | Crítico | Perda de redundância no caminho da unidade 
+
+
+| Falha no gabinete | Crítico | O componente da bandeja de unidade falhou ou foi removido. 
+
+
+| Bypass de Drv de ESM | Crítico | Porta da unidade em bypass: limites de erro excedidos. 
+
+
+| Reinicializações excessivas detectadas | Crítico | Ocorreram reinicializações excessivas (exceções) no controlador. 
+
+
+| Perda de redundância na conexão do host | Crítico | Perda de redundância de conexão no lado do host detectada 
+
+
+| Falha na linha | Crítico | Falha no componente da bandeja do controlador. 
+
+
+| Linha ausente | Crítico | Componente da bandeja do controlador removido 
+
+
+| LUN inativa | Crítico | Falha de volume 
+
+
+| Bloqueio de unidade ausente | Crítico | O controlador está bloqueado devido a muitas unidades ausentes. 
+
+
+| Falha na fonte de alimentação | Crítico | A fonte de alimentação falhou. 
+
+
+| Fonte de alimentação sem entrada de energia | Crítico | A fonte de alimentação não possui entrada de energia. 
+
+
+| Sensor de temperatura com defeito | Crítico | Temperatura máxima excedida. 
+
+
+| Sensor de temperatura ausente | Crítico | Sensor de temperatura removido 
+
+
+| Aviso do sensor de temperatura | Crítico | Temperatura nominal excedida. 
+
+
+| Perda de redundância de bandeja | Crítico | Redundância do caminho da bandeja de unidades perdida 
+
+
+| Alerta de transferência de volume | Crítico | Volume não está no caminho preferencial devido ao failover de AVT/RDAC 
+
+
+| Grupo de volumes incompleto | Crítico | Componente incompleto 
+
+
+| Grupo de volumes ausente | Crítico | Componente ausente. 
+|===
+
+
+[[capacity-alerts]]
+== Alertas de capacidade
+
+Esses alertas indicam que um pool de discos está com pouca capacidade livre ou poucos discos reservados.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Capacidade do conjunto de discos esgotada | Crítico | Toda a capacidade livre do pool de discos foi utilizada. 
+
+
+| Pool de discos com memória insuficiente | Crítico | A configuração do pool de discos não tem memória suficiente. 
+
+
+| Número de unidades reservadas para reconstrução do pool de discos abaixo do limite | Crítico | A contagem de unidades reservadas para a reconstrução do pool de discos está abaixo do limite. 
+
+
+| Utilização do conjunto de discos crítica | Crítico | A utilização do conjunto de discos ultrapassou o limite crítico. 
+
+
+| Aviso de utilização do pool de discos | Crítico | A utilização do conjunto de discos ultrapassou o limite de alerta. 
+|===
+
+
+[[configuration-alerts]]
+== Alertas de configuração
+
+Esses alertas indicam uma configuração de unidade, bateria, pool ou host que o array de storage não aceita.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Configuração com tipo de unidade incorreto | Crítico | Unidade com defeito substituída por unidade do tipo errado 
+
+
+| Falha no formato rápido da unidade | Crítico | A formatação rápida da unidade falhou. 
+
+
+| Firmware da unidade não verificado | Aviso | Firmware de unidade com revisão inferior detectado 
+
+
+| Tecnologia flash da unidade não suportada | Crítico | A tecnologia flash da unidade não é compatível com este sistema. Por exemplo, uma unidade NVMe QLC em um sistema que não suporta unidades QLC, ou uma unidade não QLC em um sistema que exige unidades QLC. 
+
+
+| Alinhamento incompatível para unidade de emulação | Crítico | Alinhamento incompatível para unidade de emulação 
+
+
+| Unidade incompatível devido à configuração inválida | Crítico | Unidade incompatível devido a configuração inválida na unidade 
+
+
+| Versão de pool inválida | Crítico | Bloqueio devido à versão inválida do pool de discos 
+
+
+| Erro de configuração de multipath | Crítico | Erro de configuração do driver multipath do host detectado 
+
+
+| Conflito de configuração de OCB | Crítico | Baterias presentes mas o arquivo NVSRAM está configurado para não usar baterias 
+
+
+| A unidade física possui capacidade não suportada | Crítico | A unidade física possui capacidade não suportada. 
+
+
+| Unidade não certificada | Crítico | Unidade não certificada detectada 
+
+
+| Tamanho do setor incorreto | Crítico | A unidade tem o tamanho de bloco incorreto. 
+|===
+
+
+[[performance-alerts]]
+== Alertas de desempenho
+
+Esses alertas indicam um cache SSD que não consegue operar conforme configurado.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Falha no cache SSD tamanho do cache incompatível | Crítico | O cache SSD falhou devido à incompatibilidade no tamanho do cache nos dois controladores. 
+
+
+| Unidades de cache SSD não ideais | Crítico | O cache SSD possui unidades associadas que não são ideais. 
+|===
+
+
+[[protection-alerts]]
+== Alertas de proteção
+
+Esses alertas indicam uma condição na bateria, no cache ou na unidade que pode afetar a proteção de dados.
+
+[cols="35,15,50"]
+|===
+| Nome do alerta | Gravidade | Descrição 
+
+
+| Bateria ausente | Crítico | Bateria ausente 
+
+
+| BBU superaquecido | Crítico | A unidade de backup de bateria superaqueceu. 
+
+
+| Falha na bateria do cache | Crítico | A bateria de cache do controlador falhou. 
+
+
+| Copiar e depois falhar sem reserva | Crítico | Aguardando um destino de cópia elegível para iniciar a cópia da unidade 
+
+
+| Cache sujo não foi descarregado no único controlador ativo | Crítico | Cache sujo não descarregado no único controlador ativo 
+
+
+| PFA da unidade 2 | Crítico | Falha iminente da unidade detectada pela própria unidade 
+
+
+| Capacidade aprendida insuficiente | Crítico | Capacidade aprendida da bateria insuficiente 
+
+
+| Unidade PI bloqueada | Crítico | A unidade de garantia de dados foi bloqueada. 
+
+
+| A reconfiguração falhou | Crítico | A operação de modificação de volume falhou. 
+
+
+| Synth Drv PFA | Crítico | Falha iminente da unidade detectada pelo controlador 
+
+
+| Armazenamento em cache de gravação desativado à força | Crítico | Armazenamento em cache write-back desativado à força 
+|===

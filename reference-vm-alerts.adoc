@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: Analise os alertas de CPU, memória, espaço em disco, certificado e configuração que a implantação local do NetApp Console gera para sua VM, incluindo a gravidade e os limites. 
+---
+= Referência de alertas de VM da implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+A implantação local do NetApp Console gera alertas na página de Alertas quando sua máquina virtual fica com pouca CPU, memória ou espaço de disco, quando o certificado TLS está perto de expirar e quando uma alteração de configuração falha.
+
+
+
+[[resource-usage-alerts]]
+== Alertas de uso de recursos
+
+Descubra quando a VM precisa de mais CPU, memória ou espaço de disco antes que os serviços de implantação local do Console fiquem lentos, atinjam o tempo limite ou falhem. O texto do alerta se refere ao tamanho da implantação como o perfil de recursos.
+
+link:task-console-local-increase-vm-size.html["Aprenda como aumentar o tamanho da VM"].
+
+[cols="20,10,12,25,33"]
+|===
+| Nome do alerta | Gravidade | Área de impacto | Gerado quando | Ações recomendadas 
+
+
+| O uso da CPU do console é alto | Aviso | Desempenho | O uso médio da CPU em 5 minutos fica acima de 80% e no máximo em 90% por 10 minutos. | Planeje adicionar CPU à VM e, em seguida, aumentar o tamanho da implantação. 
+
+
+| O uso da CPU do console é crítico | Crítico | Desempenho | O uso médio da CPU de 5 minutos é superior a 90% durante 10 minutos. | Adicione CPU à máquina virtual e, em seguida, aumente o tamanho da implantação, por exemplo, de Pequeno para Médio. Se o problema persistir, entre em contato com o suporte da NetApp. 
+
+
+| O Console está com pouco espaço de disco | Aviso | Capacidade | Um sistema de arquivos fica com mais de 80% e no máximo 90% de sua capacidade ocupada durante 24 horas. | Planeje adicionar espaço de disco à VM e depois aumente o tamanho da implantação. 
+
+
+| O Console está com espaço de disco criticamente baixo | Crítico | Capacidade | Um sistema de arquivos fica com mais de 90% da sua capacidade ocupada durante 24 horas. | Adicione espaço de disco à máquina virtual e, em seguida, aumente o tamanho da implantação, por exemplo, de Pequeno para Médio, para que a implantação local do Console utilize a capacidade adicional. Se o problema persistir, entre em contato com o Suporte da NetApp. 
+
+
+| O uso de memória do console é alto | Aviso | Disponibilidade | O uso da memória fica acima de 80% e no máximo em 90% por 5 minutos. | Planeje adicionar memória à VM e, em seguida, aumentar o tamanho da implantação. 
+
+
+| O uso de memória do console é crítico | Crítico | Disponibilidade | O uso da memória fica acima de 90% por 5 minutos. | Adicione memória à VM e, em seguida, aumente o tamanho da implantação, por exemplo, de Pequeno para Médio. Se o problema persistir, entre em contato com o suporte da NetApp. 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== Como os alertas de uso de recursos são abertos e fechados
+
+Saiba se a sua correção funcionou verificando quando um alerta de uso de recursos é fechado.
+
+* Cada sistema de arquivos gera seu próprio alerta de disco, e os detalhes do alerta indicam o ponto de montagem.
+* Você vê apenas um nível de gravidade para cada recurso por vez. Quando o uso ultrapassa 90%, o alerta crítico substitui o aviso.
+* Um alerta se fecha automaticamente quando o uso volta a ficar abaixo do limite. Um aviso se fecha após o uso permanecer abaixo de 80% pelo mesmo período que o gerou: 5 minutos para memória, 10 minutos para CPU e 24 horas para disco.
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== Alertas de configuração e de certificado
+
+Localize uma alteração de configuração da máquina virtual que falhou ou um certificado TLS que está prestes a expirar ou já expirou, para que você possa corrigi-lo.
+
+[cols="30,12,15,43"]
+|===
+| Nome do alerta | Gravidade | Área de impacto | Descrição 
+
+
+| Certificado expirado | Crítico | Segurança | O certificado TLS da VM expirou. 
+
+
+| Certificado próximo do vencimento | Aviso | Segurança | O certificado TLS da VM expira em 10 dias. 
+
+
+| Falha na configuração do volume persistente NFS | Crítico | Configuração | A configuração de volume persistente NFS falhou, portanto os volumes persistentes NFS não puderam ser configurados. 
+
+
+| Falha na configuração do proxy | Crítico | Configuração | Não foi possível aplicar a configuração do proxy, o que pode afetar a comunicação de saída dos recursos que dependem do proxy. 
+
+
+| Falha na configuração do perfil de recursos | Crítico | Configuração | A alteração no tamanho da implantação não pôde ser aplicada. 
+|===
+.Informações relacionadas
+* link:concept-console-alerts.html["Saiba mais sobre alertas na implantação local do NetApp Console"]
+* link:task-alerts-monitor.html["Monitore e investigue alertas na implantação local do NetApp Console"]
+* link:task-install-ca-cert.html["Instale um certificado HTTPS assinado por uma CA para a implantação local do NetApp Console"]
+

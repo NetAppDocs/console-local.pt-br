@@ -17,6 +17,9 @@ summary: Referência de todas as métricas disponíveis no Analisador de Carga d
 Na implantação local do NetApp Console, o Analisador de Carga de Trabalho exibe métricas em seis seções. A descrição de cada métrica explica como o analisador renderiza a métrica no gráfico e o que ela indica sobre o comportamento do volume.
 
 
+NOTE: Se você migrou do Active IQ Unified Manager, alguns gráficos mostram seu histórico importado. link:reference-aiqum-metrics-mapping.html["Saiba quais gráficos mostram o histórico importado e qual histórico não é transferido."]
+
+
 
 [[qos-reference-lines-in-latency-charts]]
 === Linhas de referência de QoS em gráficos de latência

@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: Monitore a conformidade da versão do ONTAP, a exposição a vulnerabilidades e a prontidão e o progresso da atualização em toda a sua frota na implantação local do NetApp Console. 
+---
+= Saiba mais sobre as atualizações do ONTAP na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+A implantação local do NetApp Console oferece a você uma visão única da conformidade da versão do ONTAP, da exposição a vulnerabilidades e da prontidão para atualização em toda a sua frota, para que você possa planejar e acompanhar as atualizações do ONTAP sem precisar cruzar manualmente os avisos de segurança com uma planilha de sistemas.
+
+
+NOTE: Esta documentação sobre upgrades do ONTAP na implantação local do NetApp Console é fornecida como uma prévia de tecnologia. Com esta oferta de prévia, NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da General Availability.
+
+Sem uma visão de toda a frota, identificar quais sistemas estão expostos a uma determinada vulnerabilidade significa verificar os avisos de segurança em relação à versão atual de cada sistema, um de cada vez, e não há uma visão consolidada de quais sistemas estão prontos para atualização ou do que pode impedir que uma atualização seja concluída com sucesso.
+
+Use as atualizações do ONTAP na implantação local do Console para:
+
+* Veja a distribuição da versão do ONTAP e a prontidão para atualização em todos os sistemas da sua frota.
+* Identificar quais sistemas estão expostos a vulnerabilidades conhecidas (CVEs) e quantos sistemas ou frotas são afetados.
+* Antes de atualizar, verifique a prontidão para upgrade de cada sistema e resolva qualquer bloqueio.
+* Acompanhe o status das atualizações em andamento e revise o histórico de atualizações.
+
+
+
+NOTE: Não há suporte para atualizações dos sistemas StorageGRID e E-Series. Esta página aborda apenas atualizações do ONTAP.
+
+
+
+[[upgrades-dashboard]]
+== Painel de atualizações
+
+O painel de Atualizações oferece a você uma visão de triagem diária da situação de atualização da sua frota. No seletor de escopo, você pode visualizar toda a organização ou filtrar para uma frota específica.
+
+O painel mostra:
+
+* *Prontidão*: quantos sistemas estão prontos para atualização e quantos estão bloqueados.
+* *Vulnerabilidades*: quantas CVEs em aberto afetam sua frota e quantos sistemas possuem vulnerabilidades críticas.
+* *Atualizações em andamento*: quantas atualizações estão em andamento e quantas estão pausadas.
+* Um resumo por frota, mostrando a proporção pronta para atualização, a contagem de vulnerabilidades críticas e a contagem de atualizações em andamento para cada frota.
+* Um resumo das vulnerabilidades em toda a frota, incluindo o número de CVEs em aberto, as frotas e os sistemas afetados e uma classificação de gravidade (Crítica, Alta, Média, Baixa).
+* Distribuição da versão do ONTAP e distribuição de hardware em toda a sua frota.
+
+
+
+
+[[ontap-upgrades-page]]
+== Página de atualizações do ONTAP
+
+A página de atualizações do ONTAP permite que você verifique a prontidão para atualizações, monitore as atualizações em andamento e consulte o histórico de atualizações. Ela inclui três guias:
+
+* *Prontidão*: lista cada sistema com sua versão atual e de destino do ONTAP, vulnerabilidades conhecidas e prontidão para atualização (Pronto ou Bloqueado). Um sistema fica bloqueado até que todos os problemas de prontidão sejam resolvidos.
+* *Atualização em andamento*: lista os sistemas que estão sendo atualizados, incluindo a fase atual (como o download da imagem de atualização ou a instalação do ONTAP), quaisquer problemas encontrados e o tempo decorrido.
+* *Histórico de atualizações*: lista as atualizações concluídas e as que falharam, incluindo o resultado e quaisquer problemas encontrados.
+
+
+.Informações relacionadas
+* link:task-ontap-upgrades-monitor.html["Monitore a prontidão e o status da atualização do ONTAP"]
+* link:reference-ontap-upgrade-status.html["Saiba mais sobre os valores de status de atualização do ONTAP"]
+

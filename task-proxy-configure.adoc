@@ -1,0 +1,91 @@
+---
+sidebar: sidebar 
+permalink: task-proxy-configure.html 
+keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
+summary: Configure um servidor proxy explícito ou transparente para a implantação local do NetApp Console, a fim de rotear o tráfego de saída da internet por meio de um proxy. 
+---
+= Configure a implantação local do NetApp Console para usar um servidor proxy
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Configure um servidor proxy explícito ou transparente para a implantação local do NetApp Console quando as políticas de rede exigirem que o tráfego de saída da Internet passe por um proxy.
+
+.Funções de acesso necessárias
+Superadministrador, administrador da organização ou administrador de operações do Console. link:reference-iam-console-operations-roles.html["Saiba mais sobre as funções de operações do Console"].
+
+
+
+[[supported-proxy-configurations]]
+== Configurações de proxy suportadas
+
+Confirme se o tipo de proxy, o protocolo e o local de hospedagem são compatíveis para planejar a conectividade de saída para a implantação local do Console.
+
+* Servidores proxy transparentes
+* Servidores proxy explícitos
+* HTTP e HTTPS.
+* O servidor proxy pode estar localizado na nuvem ou na sua rede.
+
+
+
+
+[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
+== Habilite um servidor proxy explícito para a implantação local do NetApp Console
+
+Direcione o tráfego de internet de saída da implantação local do Route Console por meio do proxy da sua organização para atender às políticas de rede que exigem acesso por proxy.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.
+. Selecione um tipo de proxy. Você pode escolher entre explícito ou transparente. O tipo que você escolher determina as etapas de configuração subsequentes.
+. Se você selecionou proxy explícito como tipo de proxy:
++
+.. Selecione *Enable Proxy*.
+.. Especifique o servidor proxy HTTP e a porta.
+.. Faça o upload de um arquivo de certificado no formato PEM, caso seja exigido pelo servidor proxy.
+.. Especifique um nome de usuário e uma senha se o servidor exigir autenticação básica.
+
+
++
+Observe o seguinte:
+
++
++
+
++
+** O usuário pode ser um usuário local ou um usuário de domínio.
+** Para um usuário de domínio, você deve inserir o código ASCII para \ da seguinte forma: nome-do-domínio%92nome-do-usuário
++
+Por exemplo: netapp%92proxy
+
+** O Console não suporta senhas que incluam o caractere @.
+
+
+. Se você selecionou proxy transparente como o tipo de proxy:
++
+.. Faça o upload de um arquivo de certificado no formato PEM para o servidor proxy transparente.
+
+
+. Selecione *Salvar*.
+
+
+
+
+[[update-the-proxy-server-used-for-console-local-deployment]]
+=== Atualize o servidor proxy usado para a implantação local do Console
+
+Mantenha o acesso à internet da implantação local do Console e a entrega de AutoSupport quando as configurações de proxy mudarem, atualizando a configuração para corresponder à sua rede.
+
+Se a configuração de proxy da sua rede for alterada, a sua implementação local do Console poderá perder o acesso à internet e deixar de enviar mensagens do AutoSupport. Por exemplo, se alguém alterar a senha do servidor proxy ou atualizar o certificado.
+
+.Passos
+. Selecione *Administração > Console*.
+. Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.
+. Atualize o tipo de proxy, o endereço do servidor, a porta ou os detalhes de autenticação conforme necessário.
+. Selecione *Salvar* para aplicar as alterações.
+

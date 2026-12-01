@@ -14,16 +14,25 @@ summary: Configure as regras de notificação na implantação local do NetApp C
 
 
 [role="lead"]
-Configure as regras de notificação na implantação local do NetApp Console para controlar quais alertas geram notificações, quem as recebe e como elas são entregues.
+Configure regras de notificação na implantação local do NetApp Console para controlar quais alertas e eventos geram notificações, quem as recebe e como elas são entregues.
 
 .Funções de acesso necessárias
 Superadministrador, administrador da organização, administrador de storage, analista de suporte de operações ou qualquer uma das funções administrativas do NetApp Backup and Recovery. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 
-Use regras de notificação para encaminhar os alertas certos para as pessoas certas pelos canais adequados ao seu ambiente, enquanto reduz o ruído de alertas que não são relevantes para você. As regras de notificação complementam a página de Alertas: você investiga ou resolve o alerta no fluxo de trabalho de Alertas e, em seguida, usa regras para controlar como alertas semelhantes são entregues no futuro.
+Os visualizadores de storage podem visualizar notificações, mas não podem criar, modificar ou excluir regras de notificação de alerta.
 
-Uma regra de notificação corresponde a alertas com base em condições que você define, como serviço, gravidade e área de impacto, e então entrega uma notificação pelos canais que você seleciona. A implantação local do Console inclui uma regra de notificação padrão que você pode visualizar e ajustar, e você pode criar suas próprias regras personalizadas. Você também pode silenciar regras para suprimir temporariamente notificações durante eventos planejados, como janelas de manutenção.
+Use regras de notificação para encaminhar os alertas e eventos certos para as pessoas certas, pelos canais adequados ao seu ambiente, reduzindo o ruído de sinais irrelevantes. As regras de notificação complementam as páginas de Alertas e Eventos: você investiga ou resolve um alerta, ou analisa um evento, e então usa regras para controlar como sinais semelhantes serão entregues no futuro.
+
+Uma regra de notificação corresponde a *Alertas apenas*, *Eventos apenas* ou *Alertas e eventos*, além das condições que você define, como serviço e gravidade, e depois envia uma notificação pelos canais que você seleciona. Condições específicas de alertas, como a área de impacto, aplicam-se somente quando a regra corresponde a alertas. Condições específicas de eventos, como a categoria do evento, aplicam-se somente quando a regra corresponde a eventos. A implantação local do Console inclui uma regra de notificação padrão para alertas críticos. Você pode visualizá-la, ajustá-la e criar regras personalizadas. Você também pode silenciar regras para suprimir temporariamente as notificações durante eventos planejados, como janelas de manutenção.
+
+As regras de notificação não alteram os monitores na página Monitors. Elas controlam apenas a entrega. link:concept-alert-event-rules.html["Saiba mais sobre monitores de alertas e eventos"].
+
+Várias regras de correspondência podem entregar independentemente para o mesmo alerta ou evento. As regras não têm precedência umas sobre as outras, portanto, se mais de uma regra corresponder, cada canal de entrega configurado receberá uma notificação.
 
 * link:reference-ontap-alerts.html["Saiba mais sobre os alertas do ONTAP na implantação local do NetApp Console"]
+* link:reference-e-series-alerts.html["Saiba mais sobre os alertas do E-Series na implantação local do NetApp Console"]
+* link:reference-storagegrid-alerts.html["Saiba mais sobre os alertas do StorageGRID na implantação local do NetApp Console"]
+* link:reference-vm-alerts.html["Saiba mais sobre os alertas de VM da implantação local do Console"]
 
 
 
@@ -48,8 +57,8 @@ A página de regras de notificação é o local central para revisar e gerenciar
 .Passos
 . Na barra de navegação à esquerda, selecione *Saúde > Alertas*.
 . Selecione *Regras de notificação*.
-. Analise as regras na lista. Cada regra mostra seu status ativo, nome, os serviços e níveis de gravidade que monitora, as funções autorizadas a receber notificações, os canais de entrega habilitados, quando foi modificada pela última vez e qualquer período de silenciamento programado.
-. Para encontrar uma regra específica, use os controles de filtro e pesquisa para filtrar por status ativo, serviço, gravidade, função, canal ou status de silenciamento.
+. Analise as regras na lista. Cada regra mostra seu status ativo, nome, os serviços e níveis de gravidade que monitora, as funções autorizadas a receber notificações, suas áreas de impacto, os canais de entrega habilitados, quando foi modificada pela última vez e seu status de silenciamento.
+. Para encontrar uma regra específica, use os controles de filtro e pesquisa para filtrar por status ativo, serviço, gravidade, função, área de impacto, canal ou status de silenciamento.
 
 
 
@@ -59,8 +68,7 @@ A página de regras de notificação é o local central para revisar e gerenciar
 
 Crie uma regra de notificação para definir as condições que acionam uma notificação e como essa notificação é entregue.
 
-
-NOTE: As regras de notificação aplicam-se a todos os sistemas da organização.
+Você pode definir o escopo de uma regra de notificação para toda a organização, para uma ou mais frotas ou para sistemas específicos, em vez de aplicá-la a todos os sistemas da organização.
 
 .Exemplo de regra de notificação para alertas críticos em todos os sistemas
 Suponha que você queira garantir que nenhum alerta crítico passe despercebido, independentemente do sistema de origem. Você pode criar uma regra abrangente que direcione todos os alertas críticos para as notificações da interface do usuário do Console para administradores de armazenamento.
@@ -92,26 +100,34 @@ Com essa regra em vigor, a implantação local do NetApp Console envia e-mails p
 .Passos
 . Na barra de navegação à esquerda, selecione *Saúde > Alertas*.
 . Selecione *Regras de notificação* e, em seguida, selecione *Adicionar regra*.
-. Defina as condições que a regra corresponde:
+. Em *Geral*, insira um *nome da regra* (obrigatório) e, opcionalmente, uma *descrição da regra*.
+. Em *Tipo de sinal*, selecione o *Tipo de regra*: *somente alertas*, *somente eventos* ou *alertas e eventos*.
+. Em *Condições da regra*, defina as condições às quais a regra corresponde:
 +
-** *Nome da regra*: insira um nome conciso e descritivo. Este campo é obrigatório.
-** *Descrição da regra*: opcionalmente, insira contexto adicional sobre o propósito da regra.
 ** *Serviços*: selecione um ou mais serviços ONTAP ou de plataforma aos quais a regra se aplica.
-** *Funções*: selecione as funções de acesso que os usuários devem ter para receber notificações quando a regra for acionada.
-** *Níveis de gravidade*: selecione quais níveis de gravidade a regra monitora, como Crítico, Aviso, Erro ou Informação.
-** *Áreas de impacto*: selecione as áreas operacionais correspondentes, como Capacidade ou Desempenho.
-** *Alertas*: indica que todos os alertas serão notificados conforme a política.
-** *Sistemas*: indica que os alertas relatados em todos os sistemas da organização serão notificados conforme a política.
+** *Níveis de gravidade*: selecione quais níveis de gravidade a regra monitora, como Crítico, Aviso ou Informativo.
+** *Frotas*: opcionalmente, selecione uma ou mais frotas. O padrão é *Todas as frotas*.
+** *Sistemas*: opcionalmente, selecione um ou mais sistemas. O padrão é *Todos os sistemas*.
+** *Classe de armazenamento*: opcionalmente, selecione uma classe de armazenamento para restringir ainda mais o escopo. Este campo não está disponível quando o tipo de regra é *Somente eventos*.
 
 
-. Selecione os canais de entrega para a notificação:
+. Em *Condições de alerta* (exibidas quando o tipo de regra inclui alertas) ou *Condições de evento* (exibidas quando o tipo de regra inclui eventos), restrinja ainda mais a regra:
++
+** *Áreas de impacto* (condições de alerta): selecione as áreas operacionais correspondentes, como Capacidade ou Desempenho.
+** *Nomes dos alertas*: opcionalmente, selecione alertas específicos. O padrão é *Todos os alertas*.
+** *Categorias de eventos* (condições do evento): selecione as categorias de eventos correspondentes.
+** *Nomes dos eventos*: opcionalmente, selecione eventos específicos. O padrão é *Todos os eventos*.
+
+
+. Em *Quem recebe as notificações*, selecione as *Funções* que os usuários devem ter para receber notificações quando a regra for acionada.
+. Em *Canais de entrega*, selecione como a notificação é entregue:
 +
 ** *Notificações por e-mail*: envia alertas por e-mail para usuários que possuem as funções selecionadas. Requer um servidor de e-mail configurado.
 ** *Integrações de webhook*: envia dados de alerta para um sistema externo. Requer selecionar uma integração de webhook configurada.
 ** *Notificações da interface do usuário do console*: exibe notificações em tempo real para usuários que possuem as funções selecionadas.
 
 
-. Opcionalmente, para suprimir as notificações desta regra durante um período planejado, como uma janela de manutenção, defina um agendamento *Silenciar notificações* e escolha uma recorrência se você quiser que o período de silenciamento se repita. Você pode adicionar várias janelas de silenciamento por regra, o que é útil para ciclos de manutenção recorrentes, como a aplicação de patches semanais.
+. Opcionalmente, para suprimir as notificações desta regra durante um período planejado, como uma janela de manutenção, defina um agendamento de *Silenciar notificações* e escolha um *Tipo de recorrência* se desejar que o período de silenciamento se repita. Você pode adicionar várias janelas de silenciamento por regra, o que é útil para ciclos de manutenção recorrentes, como a aplicação de patches semanais.
 . Selecione *Criar*.
 
 
@@ -147,10 +163,10 @@ Você pode adicionar várias janelas de silenciamento a uma única regra e confi
 . Na barra de navegação à esquerda, selecione *Saúde > Alertas*.
 . Selecione *Regras de notificação*.
 . Na lista de regras, localize a regra que você deseja silenciar e selecione o menu de ações para essa regra.
-. Selecione *Editar*.
+. Selecione *Editar regra*.
 . Na seção *Silenciar notificações*, defina a data e a hora de início e término do período de silêncio.
-. Opcionalmente, selecione uma recorrência para repetir a janela em um cronograma.
-. Para adicionar mais janelas silenciadas, selecione *Adicionar janela silenciada* e repita os passos anteriores.
+. Opcionalmente, selecione um *Tipo de recorrência* para repetir a janela de acordo com uma programação.
+. Para adicionar mais janelas de silenciamento, selecione *Adicionar nova notificação de silenciamento* e repita as etapas anteriores.
 . Selecione *Salvar*.
 
 
@@ -165,7 +181,7 @@ Exclua uma regra de notificação se você não precisar mais dela. Excluir uma 
 . Na barra de navegação à esquerda, selecione *Saúde > Alertas*.
 . Selecione *Regras de notificação*.
 . Na lista de regras, localize a regra que você deseja excluir e selecione o menu de ações para essa regra.
-. Selecione *Excluir* no menu de ações.
+. Selecione *Excluir regra* no menu de ações.
 
 
 
@@ -174,6 +190,8 @@ Exclua uma regra de notificação se você não precisar mais dela. Excluir uma 
 == Informações relacionadas
 
 * link:task-console-configure-notifications-delivery.html["Configurar o envio de notificações"]
-* link:concept-console-alerts.html["Saiba mais sobre os alertas do Console"]
+* link:concept-console-alerts.html["Saiba mais sobre alertas e eventos"]
+* link:concept-alert-event-rules.html["Saiba mais sobre monitores de alertas e eventos"]
 * link:task-alerts-monitor.html["Ver alertas"]
+* link:task-console-events-monitor.html["Ver eventos"]
 

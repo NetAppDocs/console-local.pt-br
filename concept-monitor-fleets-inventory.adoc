@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: Utilize o inventário para monitorar a integridade da frota e investigar recursos de storage na implantação local do NetApp Console. 
 ---
 = Monitore frotas usando o inventário na implantação local do NetApp Console
@@ -14,9 +14,9 @@ summary: Utilize o inventário para monitorar a integridade da frota e investiga
 
 
 [role="lead"]
-Na implantação local do NetApp Console, use o inventário para monitorar a integridade da frota e investigar recursos de storage em todo o seu ambiente. O inventário fornece visualizações de capacidade, segurança e desempenho que ajudam você a identificar problemas, entender a utilização de recursos e rastrear sistemas de storage gerenciados.
+Na implantação local do NetApp Console, use o inventário para monitorar a integridade da frota e investigar recursos de storage em todo o seu ambiente. O inventário oferece visualizações de capacidade, segurança, desempenho, proteção e integridade que ajudam você a identificar problemas, entender a utilização de recursos e acompanhar os sistemas de storage gerenciados.
 
-O Inventário é principalmente um espaço de trabalho informativo e de diagnóstico. A partir do Inventário, você pode revisar sistemas, volumes e outros objetos de storage em suas frotas e executar ações comuns, como provisionar recursos de storage. Para operações avançadas de gerenciamento de storage, a implantação local do NetApp Console redireciona você para o System Manager.
+O Inventory é principalmente um espaço de trabalho informativo e de diagnóstico. A partir do Inventory, você pode revisar sistemas, volumes e outros objetos de storage em suas frotas e executar ações comuns, como provisionar recursos de storage. Para operações avançadas de gerenciamento de storage, a implantação local do Console redireciona você para o System Manager.
 
 
 
@@ -40,11 +40,13 @@ Dependendo de onde você inserir *Inventory*, o escopo exibido pode ser no níve
 O *Inventário* oferece múltiplas visualizações que ajudam você a analisar diferentes aspectos do seu ambiente de storage.
 
 Capacidade:: Visualize a utilização da capacidade e identifique sistemas, volumes e outros objetos de storage que consomem recursos de storage.
+Proteção:: Analise a cobertura de proteção e a integridade do relacionamento em todos os recursos de storage gerenciados.
+Saúde:: Analise falhas de hardware e o estado operacional em todos os recursos de storage gerenciados.
 Segurança:: Analise as informações relacionadas à segurança e o status de conformidade em todos os recursos de storage.
 Desempenho:: Analise métricas relacionadas ao desempenho e identifique recursos que possam exigir investigação adicional.
 
 
-As informações exibidas variam dependendo da visualização selecionada e do tipo de objeto.
+As informações exibidas variam dependendo da dimensão selecionada e da aba de objetos.
 
 
 
@@ -58,6 +60,8 @@ Use *Inventário* para:
 * Acompanhe sistemas de storage gerenciados
 * Identifique volumes e outros objetos que consomem capacidade
 * Investigue possíveis problemas de segurança ou desempenho
+* Analise a cobertura de proteção e a integridade do relacionamento
+* Identificar falhas de hardware e outros problemas operacionais de integridade
 * Localize os recursos que requerem atenção administrativa
 
 

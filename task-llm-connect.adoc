@@ -4,7 +4,7 @@ permalink: task-llm-connect.html
 keywords: LLM, AI, connect, large language model, console assistant, openai, openai-compatible proxy, netapp console 
 summary: Conecte um endpoint de LLM compatível para habilitar o assistente do Console e o gerenciamento assistido por IA na implantação local do NetApp Console. 
 ---
-= Conecte seu LLM e habilite o assistente do NetApp Console na implantação local do NetApp Console
+= Conecte seu LLM e habilite o assistente do Console na implantação local do NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -22,10 +22,10 @@ NOTE: Esta documentação sobre como conectar um LLM ao assistente do Console pa
 .Funções de acesso necessárias
 Superadministrador ou administrador da organização. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 
-Após a configuração, os usuários abrem o assistente do Console no painel de controle e escolhem um modo de acesso:
+Após a configuração, os usuários abrem o assistente do Console no painel de controle e escolhem um modo:
 
 * No modo *somente leitura*, o assistente responde a perguntas e fornece orientações sem fazer alterações.
-* No modo *Leitura/Gravação*, o assistente pode operar na infraestrutura de storage. Ele exibe detalhes para revisão e confirmação antes de cada alteração. Para operações assíncronas, como a criação de volumes, ele cria uma tarefa que os usuários podem verificar no assistente.
+* No modo *Leitura/gravação*, o assistente pode atuar na infraestrutura de storage. A necessidade de aprovação antes de uma alteração depende do nível de autonomia selecionado para cada funcionalidade. Para operações assíncronas, como a criação de volumes, ele cria uma tarefa que os usuários podem verificar no assistente. link:task-console-asst-use.html#console-assistant-capabilities["Aprenda a escolher quando o assistente do Console perguntará antes de agir"].
 
 
 Para conectar seu LLM, selecione um caminho de provedor, insira os detalhes do endpoint e a chave da API e, em seguida, selecione um modelo em *Administração > Ferramentas de IA*. As ações do assistente permanecem dentro das suas políticas de storage e dos controles de acesso baseado em funções.
@@ -54,7 +54,6 @@ link:reference-llm-supported-models.html["Saiba mais sobre os provedores e model
 Habilite as funcionalidades do assistente por meio de uma configuração de provedor validada, mantendo o controle administrativo sobre as credenciais do endpoint.
 
 .Passos
-. Faça login na implantação local do NetApp Console.
 . Selecione *Administração > Ferramentas de IA*.
 . Selecione o menu e, em seguida, selecione *Editar*.
 . Em *Tipo de provedor*, selecione um tipo de provedor.
@@ -72,9 +71,6 @@ link:concept-llm-integration.html["Saiba mais sobre a integração do LLM na imp
 . No campo *Chave de API*, cole a chave de API do seu caminho de provedor selecionado.
 . Selecione um modelo da lista.
 . Revise a configuração e selecione *Salvar*.
-+
-Revise o tipo de provedor, o URL do endpoint, a chave da API e o modelo selecionado antes de salvar a configuração.
-
 
 
 
@@ -85,8 +81,8 @@ Revise o tipo de provedor, o URL do endpoint, a chave da API e o modelo selecion
 Confirme a disponibilidade do assistente e o comportamento de aprovação para que os usuários possam confiar na integração configurada para operações governadas.
 
 .Passos
-. Abra o *Assistente de console* no modo *somente leitura* e execute uma consulta básica.
-. Abra o *Assistente de console* no modo *Leitura/gravação* e confirme que as ações que alteram o armazenamento exigem confirmação do usuário antes da execução.
+. Abra o *Console assistant* no modo *Read-only* e execute uma consulta básica.
+. Alterne para o modo *Leitura e gravação*, defina *Gerenciar armazenamento* como *Perguntar* e confirme se o assistente solicita aprovação antes de alterar o armazenamento.
 . Verifique se os usuários que precisam executar fluxos de trabalho têm os controles de acesso baseado em funções necessários.
 
 

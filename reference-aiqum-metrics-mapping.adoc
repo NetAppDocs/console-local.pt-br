@@ -1,0 +1,157 @@
+---
+sidebar: sidebar 
+permalink: reference-aiqum-metrics-mapping.html 
+keywords: Active IQ Unified Manager, AIQUM, NCL, metrics, metrics mapping, historical data, import history, performance metrics, capacity metrics, labels, migration, aggregate, node, volume, LUN, LIF, QoS, NFS, CIFS 
+summary: Analise quais gráficos mostram o histórico importado do Active IQ Unified Manager e qual histórico não é transferido na implantação local do NetApp Console. 
+---
+= Dados históricos que a implantação local do NetApp Console importa do Active IQ Unified Manager
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Após migrar do Active IQ Unified Manager (Unified Manager), você pode importar 90 dias de histórico de desempenho e capacidade para a implantação local do NetApp Console. Analise quais gráficos e cartões do painel exibem esse histórico e qual histórico não é mantido.
+
+* link:concept-aiqum-migration.html#historical-data-you-can-import["Saiba mais sobre os dados históricos que você pode importar"]
+* link:task-aiqum-migrate-console.html#import-historical-data["Aprenda como importar o histórico do Unified Manager"]
+
+
+
+
+[[what-history-carries-over]]
+== Qual histórico é mantido
+
+A implantação local do console importa 90 dias de histórico dos clusters que você migrou, para que os gráficos mostrem tendências anteriores à migração. A importação abrange o histórico de desempenho de volumes, LUNs, agregados, nós, clusters, LIFs, NICs, CIFS, NFS e cargas de trabalho de QoS, além do histórico de capacidade de volumes, agregados, LUNs e máquinas virtuais de storage. Ela não importa todas as métricas do Unified Manager.
+
+Tenha em mente os seguintes pontos:
+
+* Os gráficos mostram uma lacuna para qualquer período em que o Unified Manager não tenha dados. A implantação local do console não preenche as lacunas com o valor zero.
+* Alguns dados do Unified Manager não têm equivalente na implantação local do Console. Portanto, alguns gráficos mostram histórico parcial ou nenhum histórico para o período anterior à migração.
+* O histórico de desempenho de agregados, clusters e LUNs requer o ONTAP 9.15.0 ou posterior. O histórico de FC, NVMe/FC e do Flash Cache existe apenas para clusters que possuem esse hardware.
+* As previsões de capacidade precisam de dados históricos de capacidade. O histórico de capacidade importado fornece dados para previsões anteriores à migração.
+
+
+
+
+[[where-imported-history-appears-in-console-local-deployment]]
+== Onde o histórico importado aparece na implantação local do Console
+
+Essas visualizações na implantação local do Console mostram o histórico importado.
+
+[cols="2,2,3,3"]
+|===
+| Visualizar na implantação local do Console | Gráfico do Unified Manager | História que continua | Histórico que não é transferido 
+
+
+| link:concept-workload-analyzer.html["Analisador de carga de trabalho"], *Análise de latência* | Latência (Total, Detalhamento, Componentes do Cluster) | Latência total, de leitura e de gravação para volumes. | A distribuição por centro de atraso, que corresponde à distribuição dos componentes do cluster do Unified Manager. 
+
+
+| O Workload Analyzer, *análise de taxa de transferência* | IOPS e MB/s | IOPS totais, de leitura e de gravação, e taxa de transferência para volumes. | Taxa de transferência na nuvem para volumes do FabricPool. 
+
+
+| Workload Analyzer, *Utilização de recursos* | Utilização (nós e agregados) | Valores de CPU e de ocupação do processador do nó, bem como a capacidade restante do nó e do agregado. | Nenhum identificado. 
+
+
+| O Workload Analyzer, *análise de capacidade* | Capacidade do volume | Tamanho usado, disponível e total. Espaço do Snapshot usado e reservado. Economias com desduplicação e compressão. Espaço lógico usado. | Economia com compactação para volumes. 
+
+
+| link:reference-dashboard-card-templates.html#performance-templates["cartão *Capacidade de desempenho*"] | Capacidade de desempenho utilizada, IOPS disponíveis | Margem disponível do nó e do agregado (utilização, latência e operações). | Nenhum identificado. 
+
+
+| link:reference-dashboard-card-templates.html["Painéis de volumes, LUNs e agregados"] | Gráficos de desempenho e capacidade para volumes, LUNs e agregados | As métricas de desempenho e capacidade desses objetos. | Nenhum identificado. 
+
+
+| Painel de nós | Gráficos de desempenho para nós | Métricas de desempenho do nó, incluindo CPU, rede, operações de protocolo, latência e taxa de transferência. | Capacidade do nó. 
+
+
+| Painel de SVMs | Gráficos de desempenho para SVMs, incluindo IOPS - Protocolos | Desempenho de CIFS e NFS. VM de armazenamento utilizada e capacidade total. | Operações genéricas de SVM, latência e taxa de transferência. 
+
+
+| Painel Tempo até ficar cheio | Tendências de capacidade | Capacidade do volume e do agregado. | Capacidade do cluster. 
+
+
+| Dados de QoS no Workload Analyzer e nos painéis | IOPS/TB, Taxa de Falhas de Cache, visualizações da política de QoS | Latência, operações e taxa de transferência da carga de trabalho de QoS. | Configurações de teto e piso da política de QoS, IOPS/TB e taxa de falhas de cache. 
+|===
+
+
+[[metrics-and-data-that-console-local-deployment-does-not-import]]
+== Métricas e dados que a implantação local do Console não importa
+
+A implantação local do console não tem equivalente para as seguintes métricas e dados do Unified Manager, portanto, não os importa.
+
+[cols="1,1,3,2"]
+|===
+| Tipo | Objeto | Não importado | Onde você pode notar a lacuna 
+
+
+| Desempenho | VM de storage (SVM) | Operações genéricas, latência e métricas de throughput. | Painel de SVMs 
+
+
+| Desempenho | Disco | Todas as métricas de disco. | Nenhum identificado 
+
+
+| Desempenho | Processador | Todas as métricas do processador. | Nenhum identificado 
+
+
+| Desempenho | QoS | Central de serviços, detalhes da carga de trabalho e métricas da fila. | Análise detalhada da latência por centro de atraso no Workload Analyzer 
+
+
+| Desempenho | Carga de trabalho de QoS | Configurações de limite máximo e mínimo da política de QoS (IOPS máximo e mínimo) e índices como IOPS/TB, taxa de falhas de cache, tamanho lógico e eficiência de storage. Cargas de trabalho que o Unified Manager não mapeia para um volume, LUN ou arquivo. | Linhas de limite de QoS no Workload Analyzer 
+
+
+| Desempenho | VMware e datastore | Todas as métricas do VMware e do datastore. | Nenhum identificado 
+
+
+| Desempenho | Volume do FabricPool | Métricas de desempenho de E/S do armazenamento de objetos. | Taxa de transferência da nuvem no Workload Analyzer 
+
+
+| Desempenho | Agregado | Métricas para divisões entre camadas HDD e SSD e para pontos de consistência. | Nenhum identificado 
+
+
+| Desempenho | Nó | Métricas para a margem livre de projeção de HA e para usuários locais. | Nenhum identificado 
+
+
+| Desempenho | LUN | Métricas para blocos parciais. | Nenhum identificado 
+
+
+| Desempenho | NIC | Métricas de utilização e taxa de erro. | Nenhum identificado 
+
+
+| Desempenho | CIFS | Métricas de taxa de transferência de leitura e gravação. Métricas de contagem de blocos e latência base. | Nenhum identificado 
+
+
+| Desempenho | NFS | Métricas de NFS independentes de protocolo. Métricas de contagem de blocos e latência básica. | Nenhum identificado 
+
+
+| Desempenho | Cache externo | A métrica de taxa de transferência de leitura do cache. | Nenhum identificado 
+
+
+| Capacidade | Cluster | Capacidade física bruta do disco. O Unified Manager monitora a capacidade física bruta do disco do cluster, que não é a mesma que a capacidade do cluster na implantação local do Console. | Tempo até lotar e visualizações de capacidade para clusters 
+
+
+| Capacidade | Nó | Todas as métricas de capacidade do nó. | Visualizações de capacidade para nós 
+
+
+| Capacidade | O Infinite Volume | Todas as métricas de capacidade do Infinite Volume. | Nenhum identificado 
+
+
+| Capacidade | Cache externo | Todas as métricas de capacidade do cache externo. | Nenhum identificado 
+
+
+| Capacidade | Todos os objetos | Economia de espaço de clonagem e espaço total alocado. Valores internos do Unified Manager, como a contagem de amostras e a contagem de snapshots. | Nenhum identificado 
+|===
+
+
+[[related-information]]
+== Informações relacionadas
+
+* link:concept-aiqum-migration.html["Planeje sua migração do Active IQ Unified Manager para a implantação local do NetApp Console"]
+* link:task-aiqum-migrate-console.html["Migrar o Active IQ Unified Manager para a implantação local do NetApp Console"]
+* link:task-aiqum-migrate-console.html#import-historical-data["Importar 90 dias de histórico do Unified Manager"]
+* link:concept-workload-analyzer.html["Saiba mais sobre o NetApp Console local deployment Workload Analyzer"]
+* link:reference-dashboard-card-templates.html["Referência de painéis predefinidos e cartões de painel personalizados na implantação local do NetApp Console"]
+

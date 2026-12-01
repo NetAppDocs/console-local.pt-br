@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: Referência para limitações conhecidas na implantação local do NetApp Console. 
 ---
 = Limitações conhecidas na implantação local do NetApp Console
@@ -23,26 +23,28 @@ As limitações conhecidas identificam plataformas, dispositivos ou funções qu
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== Possível conflito com endereços IP nos intervalos 10.42.0.0/16 e 10.43.0.0/16
+[[inbound-access-is-limited-to-approved-ports]]
+=== O acesso de entrada é limitado a portas aprovadas
 
-NetApp Console local deployment utiliza um espaço de endereçamento fixo para a comunicação entre serviços. Os intervalos de endereço IP 10.42.0.0/16 e 10.43.0.0/16 são usados para a rede interna. Antes de implantar o Console local deployment, certifique-se de que esses intervalos de endereço IP não estejam atribuídos a outras VMs, escopos DHCP, registros DNS ou pools de VIP de balanceadores de carga nas VLANs disponibilizadas para o Console local deployment.
+A partir da versão 5.1.0, novas instalações e atualizações da implantação local do Console permitem acesso de entrada apenas em portas aprovadas e bloqueiam todo o restante do tráfego de entrada. NetApp não oferece suporte a exceções à lista de permissões de portas de entrada. Integrações ou processos de gerenciamento que dependem de portas bloqueadas param de funcionar após a instalação ou a atualização.
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Aprenda como alterar o endereço IP das interfaces da VM."^]
+Antes de atualizar, mova as dependências para portas seguras aprovadas. Use HTTPS na porta TCP 443 para acessar a interface da web.
+
+Analise o link:reference-ports-on-prem.html#allowed-inbound-ports["portas de entrada permitidas"] e o link:reference-ports-on-prem.html#blocked-inbound-ports["portas de entrada bloqueadas"] para a implantação local do Console.
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === Hosts Linux compartilhados não são suportados
 
-NetApp Console local não é compatível com uma máquina virtual compartilhada com outros aplicativos. A máquina virtual deve ser dedicada à implantação local do NetApp Console.
+A implantação local do Console não é compatível com uma VM compartilhada com outros aplicativos. A VM deve ser dedicada à implantação local do Console.
 
 
 
 [[third-party-agents-and-extensions]]
 === Agentes e extensões de terceiros
 
-Agentes de terceiros ou extensões de VM não são suportados na VM de implantação local do NetApp Console.
+Agentes de terceiros ou extensões de VM não são compatíveis com a VM de implantação local do Console.
 
 
 
@@ -59,3 +61,62 @@ Agentes de terceiros ou extensões de VM não são suportados na VM de implanta�
 
 | Integração com o Active Directory | Endereços de e-mail duplicados não são suportados entre usuários locais e usuários do Active Directory. Por exemplo, se o administrador local da organização posteriormente se adicionar como um usuário do Active Directory, ele deverá usar um endereço de e-mail diferente. 
 |===
+
+
+[[storagegrid-limitations]]
+== Limitações do StorageGRID
+
+A implantação local do console é compatível com o StorageGRID 11.9, 12.0 e 12.1.0. Quando uma limitação se aplica apenas a algumas dessas versões, a versão é listada.
+
+
+
+[[grid-manager-operations-not-available]]
+=== Operações do Grid Manager não disponíveis
+
+As seguintes operações do Grid Manager não estão disponíveis na implantação local do Console. Para executar essas operações, faça login diretamente no Grid Manager.
+
+[cols="1,3"]
+|===
+| Menu do Grid Manager | Operações não disponíveis 
+
+
+| Usuário | Link para sair, link para a documentação da API, alterar senha 
+
+
+| Nós | Acessar o SANtricity System Manager na guia Nós > SANtricity System Manager. Selecionar alguns links nas ações recomendadas quando você visualiza alertas. Os links para páginas não suportadas do Grid Manager não funcionam. 
+
+
+| Locatários | Para entrar em uma conta de locatário a partir do assistente Criar um locatário ou da página Locatários. Use o Tenant Manager. Você pode criar contas de locatário na implantação local do Console, mas os usuários do locatário não podem entrar nela. 
+
+
+| ILM | Link de classes de armazenamento (11.9 e 12.0) 
+
+
+| Configuração | Senhas do Grid, Configurações de segurança > tempo limite de inatividade do navegador, Logon único, Agente SNMP > arquivo MIB para a interface BMC 
+
+
+| Manutenção | Pacote de recuperação, atualização de software 
+
+
+| Suporte | Topologia de grade (11.9). Coleta de logs (11.9). Nas versões 12.0 e 12.1.0, a coleta de logs é compatível, mas o download de logs não está disponível. Todos os links para as métricas do Prometheus e os painéis do Grafana. Todas as opções para alarmes legados (11.9). Custo do link (11.9 e 12.0). Entidades NMS (11.9). 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== Os nomes de exibição atualizados não aparecem na implantação local do Console
+
+Se você usar o procedimento de renomeação para definir um novo nome de exibição para um site ou grade, o novo nome de exibição não aparecerá na implantação local do Console. O sistema continuará exibindo o nome do sistema em vez do novo nome de exibição.
+
+
+
+[[error-when-filtering-alerts]]
+=== Erro ao filtrar alertas
+
+Ao usar o Grid Manager em uma implantação local do Console, filtrar o conteúdo da página Alertas com vários filtros resulta em erro.
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== Erro ao editar a conexão de federação de grid
+
+Ao usar o Grid Manager em uma implantação local no Console, você pode receber um erro de tempo limite do gateway ao editar uma conexão de federação de grid.

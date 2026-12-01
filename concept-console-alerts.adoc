@@ -29,6 +29,19 @@ Utilize alertas na implantação local do Console para:
 
 
 
+[[alerts-and-events]]
+== Alertas e eventos
+
+A implantação no console local distingue dois tipos de sinais:
+
+* *Alertas* são condições com estado e um ciclo de vida de aberto a resolvido, como um volume se aproximando de um limite de capacidade. Um alerta permanece ativo até que a condição subjacente seja eliminada ou que você o resolva. Resolver um alerta fecha essa instância de alerta; isso não move o alerta para o feed de eventos.
+* *Eventos* são ocorrências discretas, em um ponto no tempo, sem estado aberto ou resolvido, como o início, a conclusão ou a falha de uma tarefa de backup. Um evento ainda pode exigir acompanhamento, mas não há nada para fechar ou resolver na página Eventos.
+
+
+link:concept-alert-event-rules.html["Saiba mais sobre monitores de alertas e eventos"] e link:task-console-events-monitor.html["Saiba mais sobre a página de Eventos"].
+
+
+
 [[alert-severity-and-impact-areas]]
 == Gravidade do alerta e áreas de impacto
 
@@ -45,7 +58,7 @@ Cada alerta inclui uma classificação de gravidade e uma área de impacto:
 
 * *Alertas do ONTAP* têm origem no ONTAP Event Management System (EMS) nos clusters locais que a implantação local do Console descobriu, assim como nas métricas de monitoramento coletadas do ONTAP. link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["Saiba mais sobre o ONTAP EMS e os alertas disponíveis."^]
 * *Os alertas de NetApp Backup and Recovery* são originados por ações de Backup and Recovery. link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Saiba mais sobre os alertas de NetApp Backup and Recovery."^]
-* Suas permissões determinam quais frotas você pode visualizar. Defina o escopo da visualização para toda a organização, uma frota específica ou um sistema individual. A guia *Integridade dos sistemas* mostra o status de cada sistema e a guia *Alertas* mostra a lista de alertas atual para o escopo selecionado.
+* Suas permissões determinam quais frotas você pode visualizar. No seletor de escopo, escolha *Todas* ou uma frota específica. O escopo se aplica às guias *Alertas*, *Eventos* e *Integridade do sistema*.
 * A exportação em CSV reflete o escopo atual, o texto da pesquisa e os filtros.
 
 
@@ -54,7 +67,9 @@ Cada alerta inclui uma classificação de gravidade e uma área de impacto:
 [[notification-rules]]
 == Regras de notificação
 
-Crie regras de notificação para determinar quais alertas geram notificações e quem as recebe. Uma regra de notificação possui as seguintes características:
+Crie regras de notificação de alertas para determinar quais alertas geram notificações e quem as recebe. Uma regra de notificação tem as seguintes características:
+
+Os administradores de armazenamento podem visualizar, criar, modificar e excluir regras de notificação de alerta. Os visualizadores de armazenamento podem visualizar as notificações, mas não podem gerenciar as regras de notificação de alerta. link:reference-iam-storage-roles.html["Saiba mais sobre permissões da função de storage"].
 
 * Ele relaciona alertas do serviço (como gerenciamento do ONTAP ou NetApp Backup and Recovery), gravidade, área de impacto e sistema de destino.
 * Para o envio de e-mails, ele envia notificações para usuários com as funções de acesso especificadas. Para o envio via webhook, ele envia dados de alerta para o endpoint configurado; o acesso a esses dados é controlado pelo aplicativo receptor, não pela implantação local do Console.
@@ -62,12 +77,17 @@ Crie regras de notificação para determinar quais alertas geram notificações 
 * Pode ser silenciado durante uma janela de manutenção planejada para suprimir alertas esperados.
 
 
-A implantação local do Console inclui uma regra de notificação padrão que é ativada imediatamente após a instalação. A regra padrão monitora todos os serviços e sistemas em busca de alertas de gravidade crítica e envia notificações apenas para a Central de Notificações do Console; o envio por e-mail ou webhook não é configurado até que você o configure. Você pode visualizar e ajustar essa regra, além de criar regras personalizadas para adequá-las ao seu ambiente.
+A implantação local do Console inclui uma regra de notificação padrão que é ativada imediatamente após a instalação. A regra padrão monitora todos os serviços em busca de alertas de gravidade crítica e envia notificações apenas para o Console Notification Center; o envio por e-mail ou webhook não é configurado até que você o configure. Você pode visualizar e ajustar essa regra, além de criar regras personalizadas para corresponder ao seu ambiente.
 
 Os alertas de nível informativo são visíveis na página de Alertas, mas não são enviados por notificação a menos que você crie explicitamente uma regra que inclua o nível de gravidade informativo.
 
 .Informações relacionadas
 * link:task-alerts-monitor.html["Monitorar e investigar alertas"]
+* link:task-console-events-monitor.html["Ver eventos"]
+* link:concept-alert-event-rules.html["Saiba mais sobre monitores de alertas e eventos"]
 * link:task-alert-rules-manage.html["Crie e gerencie regras de notificação"]
 * link:reference-ontap-alerts.html["Saiba mais sobre os alertas do ONTAP na implantação local do NetApp Console"]
+* link:reference-e-series-alerts.html["Saiba mais sobre os alertas do E-Series na implantação local do NetApp Console"]
+* link:reference-storagegrid-alerts.html["Saiba mais sobre os alertas do StorageGRID na implantação local do NetApp Console"]
+* link:reference-vm-alerts.html["Saiba mais sobre os alertas de VM da implantação local do Console"]
 

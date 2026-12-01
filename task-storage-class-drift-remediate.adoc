@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: Encontre, analise e corrija desvios de classe de armazenamento na implantação local do NetApp Console. 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: Identifique e corrija desvios na classe de storage e ative a correção automática na implantação local do NetApp Console. 
 ---
 = Corrigir a discrepância de classe de armazenamento na implantação local do NetApp Console
 :hardbreaks:
@@ -46,12 +46,31 @@ A página *Alertas > Visão geral* é aberta com filtros aplicados.
 +
 Para identificar desvios de configuração, compare as configurações pretendidas e as reais para determinar o que mudou.
 
-. Selecione a ação corretiva recomendada, como *Fix It*.
+. Selecione *Revisar e corrigir*.
 . Analise as alterações propostas e aplique a remediação.
 . Retorne a *Armazenamento > Classes de armazenamento* e verifique se a carga de trabalho não aparece mais como desalinhada.
 +
-As avaliações de conformidade podem levar vários minutos para refletir as alterações de configuração recentes. Se a carga de trabalho ainda estiver listada como desalinhada, retorne à página de detalhes do alerta e selecione *Analisar* para revisar quaisquer descobertas restantes.
+As avaliações de conformidade podem levar vários minutos para refletir as alterações recentes de configuração. Se a carga de trabalho ainda estiver listada como em desvio, retorne à página de detalhes do alerta e selecione *Analisar* para executar a análise novamente.
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== Ative a correção automática para uma classe de armazenamento
+
+Ative a correção automática para uma classe de storage para que a implantação local do Console corrija esse desvio.
+
+Uma classe definida pelo sistema lista *Habilitar crescimento automático* e *Recuperar política do Snapshot* em *Condições de correção automática*. *Habilitar crescimento automático* restaura as configurações esperadas de crescimento automático quando o alerta *Violação da porcentagem de volume usado* é acionado. *Recuperar política do Snapshot* é a correção para o alerta *Desvio da política do Snapshot*.
+
+Em uma classe definida pelo usuário, *Condições de correção automática* mostra *Nenhuma correção automática suportada* e *Esta política personalizada não possui correção automática associada*.
+
+.Passos
+. Selecione *Armazenamento > Classes de armazenamento*.
+. Selecione uma classe de armazenamento definida pelo sistema.
+. Selecione *Corrigir condições automaticamente*.
+. Ative *Active* para a correção que você quer que a implantação local do Console aplique.
+. Na caixa de diálogo *Ativar correção automática*, selecione *Ativar correção automática*.
 
 
 

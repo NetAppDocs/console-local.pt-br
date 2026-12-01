@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: As funções Label admin e Label user separam a governança de rótulos da aplicação de rótulos aprovados aos recursos de storage na implantação local do NetApp Console. 
+---
+= Funções de rótulo para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+As funções de rótulo na implantação local do NetApp Console controlam quem gerencia a governança de rótulos e quem aplica rótulos aprovados aos recursos de storage.
+
+link:concept-iam-choose-roles.html#application-role-examples["Aprenda como escolher funções para gerenciamento de storage e monitoramento"].
+
+
+
+[[label-role-responsibilities]]
+== Responsabilidades da função Label
+
+* [[label-admin]]*Administrador de rótulos*: é responsável pelo catálogo de rótulos e pelas regras de rotulagem. Pode criar e gerenciar rótulos e regras de rotulagem, além de aplicar rótulos a recursos de storage. Atribuído somente no nível da organização.
+* [[label-user]]*Usuário de rótulos*: desenvolvido para operações do dia a dia. Pode aplicar rótulos existentes a recursos de storage, mas não pode criar rótulos nem regras de rotulagem. Pode ser atribuído no nível da organização, da pasta ou da frota para definir quais recursos de storage ele pode rotular.
+
+
+
+
+[[label-role-permissions]]
+== Permissões da função de rótulo
+
+Compare as permissões de Label admin e Label user para decidir quem gerencia o catálogo de rótulos e as regras e quem aplica os rótulos aprovados aos recursos de storage.
+
+[cols="40,20a,20a"]
+|===
+| Recurso e ação | Administrador de rótulos | Rotular usuário 
+
+
+3+| *Catálogo de etiquetas* 
+
+
+| Criar, editar ou excluir uma etiqueta  a| 
+Sim
+ a| 
+Não
+
+
+
+3+| *Regras de rotulagem* 
+
+
+| Criar, editar, excluir, ativar ou desativar uma regra de rotulagem  a| 
+Sim
+ a| 
+Não
+
+
+
+3+| *Aplicar etiquetas* 
+
+
+| Aplique um rótulo existente durante a descoberta do sistema, durante o provisionamento ou a partir do inventário  a| 
+Sim
+ a| 
+Sim
+
+|===

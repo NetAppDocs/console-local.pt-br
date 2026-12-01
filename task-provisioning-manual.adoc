@@ -24,9 +24,10 @@ Superadministrador, administrador da organização, administrador de pasta ou fr
 [[provision-a-volume]]
 == Provisionar um volume
 
+Provisione um volume para gerenciar e proteger arquivos e usar recursos como snapshots, armazenamento em camadas e ajuste. Você pode associar o volume a uma classe de armazenamento para aplicar políticas de desempenho, proteção e capacidade.
+
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Fleets*.
+. Selecione *Storage > Fleets*.
 . Selecione a frota na qual você deseja provisionar.
 . Selecione *Add*.
 . No menu, selecione *Volume*.
@@ -39,27 +40,45 @@ Superadministrador, administrador da organização, administrador de pasta ou fr
 
 . Em *Detalhes do sistema*:
 +
-.. Selecione um sistema dentre os sistemas elegíveis para a frota selecionada.
+.. Se você selecionou uma classe de armazenamento, escolha uma das seguintes opções:
++
+*** *Selecione uma das opções mais recomendadas* para ver até três sistemas mais adequados, classificados de acordo com o quão bem eles se encaixam nas políticas de classe de armazenamento. Selecione o ícone de informações ao lado de um sistema para ver por que ele foi recomendado.
+*** *Selecione entre todos os sistemas adequados* para visualizar todos os sistemas que atendem aos requisitos mínimos de capacidade.
++
+Se você não selecionou uma classe de armazenamento, todos os sistemas da frota são listados sem classificação.
+
+
+
+.. Selecione um sistema.
 .. Selecione uma máquina virtual de armazenamento.
++
+
+NOTE: A máquina virtual de armazenamento selecionada determina quais protocolos estão disponíveis em *Detalhes do host (NAS)*. Se a máquina virtual de armazenamento não for compatível com NFS ou SMB/CIFS, a caixa de seleção correspondente ficará indisponível.
+
 
 
 . Em *Detalhes do host (NAS)*, escolha como os hosts acessam o volume:
 +
-.. Exportação via NFS (as políticas de exportação controlam quais hosts NFS podem acessar o volume)
-.. Compartilhar por SMB/CIFS
+.. Para acesso NFS, marque a caixa de seleção *Exportar por NFS*, depois escolha *Criar nova política* e insira uma lista de IPs de clientes ou nomes de host, ou escolha *Selecionar política existente* e selecione uma política de exportação na lista suspensa.
+.. Para acesso SMB/CIFS, selecione a caixa de seleção *Compartilhar por SMB/CIFS*, insira um nome de compartilhamento, especifique os usuários ou grupos aos quais conceder acesso e selecione um nível de permissão (Controle total, Leitura+gravação, Somente leitura ou Sem acesso).
 
 
+. (Opcional) Aplique um ou mais rótulos ao volume para registrar o contexto de negócios, como aplicativo ou ambiente. Os detalhes do sistema mostram os rótulos já presentes no sistema pai. Os rótulos que você aplica nesta etapa são adicionados ao volume. Para obter mais informações, consulte link:task-labels-manage.html["Gerenciar rótulos"].
 . Selecione *Add*.
 
+
+.Resultado
+A criação de volumes é executada como uma tarefa em segundo plano. Uma notificação confirma quando a tarefa é iniciada, e a tabela de volumes é atualizada automaticamente quando o volume é criado. Se a criação falhar ou exceder o tempo limite, uma notificação informará você.
 
 
 
 [[provision-a-lun]]
 == Provisione um LUN
 
+As LUNs fornecem armazenamento em bloco dedicado em um volume, oferecendo aos hosts espaço rápido e confiável para bancos de dados e máquinas virtuais. Você pode associar LUNs a uma classe de armazenamento para aplicar políticas de desempenho, proteção e capacidade.
+
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Fleets*.
+. Selecione *Storage > Fleets*.
 . Selecione a frota na qual você deseja provisionar.
 . Selecione *Add*.
 . No menu, selecione *LUNs*.
@@ -73,15 +92,34 @@ Superadministrador, administrador da organização, administrador de pasta ou fr
 
 . Em *Detalhes do sistema*:
 +
-.. Selecione um sistema (se solicitado).
+.. Se você selecionou uma classe de armazenamento, escolha uma das seguintes opções:
++
+*** *Selecione uma das opções mais recomendadas* para ver até três sistemas mais adequados, classificados de acordo com o quão bem eles se encaixam nas políticas de classe de armazenamento. Selecione o ícone de informações ao lado de um sistema para ver por que ele foi recomendado.
+*** *Selecione entre todos os sistemas adequados* para visualizar todos os sistemas que atendem aos requisitos mínimos de capacidade.
++
+Se você não selecionou uma classe de armazenamento, todos os sistemas da frota são listados sem classificação.
+
+
+
+.. Selecione um sistema.
 .. Selecione uma máquina virtual de armazenamento.
 
 
-. Em *Detalhes do host (SAN)*, escolha como os hosts acessam o volume:
+. Em *Detalhes do host (SAN)*, escolha como os hosts acessam os LUNs:
 +
-.. Selecione o sistema operacional do host (por exemplo, Windows ou Linux) para definir os valores padrão recomendados para alinhamento de LUN e tamanho de bloco.
-.. Escolha o grupo de mapeamento de hosts para controlar quais iniciadores podem acessar os LUNs.
+.. Selecione o sistema operacional do host (por exemplo, Windows ou Linux). Se um campo *Formato da LUN* for exibido para esse sistema operacional, selecione um formato. Esse campo é exibido apenas para sistemas operacionais com várias opções de formato; para outros sistemas operacionais, o formato é definido automaticamente.
+.. Em *Mapeamento de hosts*, escolha como mapear os iniciadores para os LUNs:
++
+... *Grupo de iniciadores existente*: selecione um grupo de iniciadores existente na tabela.
+... *Novo grupo usando grupo de iniciadores existente*: selecione um ou mais grupos de iniciadores existentes e, em seguida, insira um nome para o novo grupo de iniciadores.
+... *Criar um novo grupo de iniciadores*: insira um nome para o novo grupo de iniciadores e, em seguida, selecione os iniciadores na lista detectada ou insira-os manualmente.
 
 
+
+
+. (Opcional) Aplique um ou mais rótulos aos LUNs para registrar o contexto de negócios, como aplicativo ou ambiente. Um rótulo aplicado a um LUN permanece apenas nesse LUN; se este fluxo de trabalho também criar o volume pai do LUN, o novo volume não receberá os rótulos do LUN. Para rotular esse volume, selecione *Adicionar* e, em seguida, selecione *Volume* ou adicione o rótulo em *Inventário*. Para obter mais informações, consulte link:task-labels-manage.html["Gerenciar rótulos"].
 . Selecione *Add*.
 
+
+.Resultado
+A criação de LUNs é executada em segundo plano. Uma notificação confirma quando a tarefa é iniciada, e a tabela de LUNs é atualizada automaticamente quando as LUNs são criadas. Se a criação falhar ou expirar o tempo limite, uma notificação informa você.

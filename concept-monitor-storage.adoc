@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console local fornece painéis de integridade para toda a frota, análise detalhada de volumes, alertas configuráveis e correção guiada ou automatizada, para que você possa identificar e resolver problemas de storage antes que eles afetem as cargas de trabalho. 
+summary: Monitore o armazenamento na implantação local do NetApp Console com painéis de integridade para toda a frota, análise de volume, alertas configuráveis e correção guiada ou automatizada. 
 ---
 = Monitoramento de storage na implantação local do NetApp Console
 :hardbreaks:

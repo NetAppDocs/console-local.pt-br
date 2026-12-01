@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: Visualize o feed de eventos ao vivo na implantação local do NetApp Console para ver ocorrências operacionais distintas em toda a sua infraestrutura. 
+---
+= Ver eventos na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Use a guia Eventos na implantação local do NetApp Console para ver um feed em tempo real de ocorrências operacionais distintas em toda a sua infraestrutura, separado dos alertas com estado exibidos na guia Alertas.
+
+.Função de acesso necessária
+Todas as funções. Os eventos são exibidos apenas para recursos que você tem autorização para visualizar. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
+
+Um evento registra que algo aconteceu em um determinado momento, como um volume ser redimensionado automaticamente ou uma ação do Autonomous Engine em um volume. Diferentemente de um alerta, um evento não tem um estado aberto ou resolvido; não há nada para reconhecer ou fechar na guia Eventos. Quando um alerta é resolvido, ele não aparece como um Evento; ele fica registrado no histórico do próprio alerta.
+
+
+NOTE: A aba Eventos retém registros de um período contínuo de 3 dias. Esse período não é configurável. Eventos com mais de 3 dias são removidos automaticamente.
+
+
+
+[[view-the-events-feed]]
+== Veja o feed de eventos
+
+Verifique eventos recentes, como redimensionamentos automáticos de volumes, para entender o que mudou nos seus recursos nos últimos 3 dias.
+
+.Passos
+. Selecione *Health > Alerts > Overview*.
+. Selecione a aba *Eventos*.
+. Analise o feed. Cada linha mostra o nome do evento, o serviço, a origem (o recurso afetado, com link para seus detalhes), a categoria e a gravidade (Informativo, Aviso ou Crítico).
+. Opcionalmente, use os filtros de coluna em *Serviço*, *Categoria* ou *Gravidade* para restringir a lista, ou use o ícone de pesquisa para encontrar um evento específico.
+. Selecione o link de origem em uma linha para visualizar os detalhes do recurso afetado.
+
+
+
+
+[[related-information]]
+== Informações relacionadas
+
+* link:concept-console-alerts.html["Saiba mais sobre alertas e eventos"]
+* link:concept-alert-event-rules.html["Saiba mais sobre monitores de alertas e eventos"]
+* link:task-alerts-monitor.html["Monitorar e investigar alertas"]
+* link:task-alert-rules-manage.html["Crie e gerencie regras de notificação"]
+

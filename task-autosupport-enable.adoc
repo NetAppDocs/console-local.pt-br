@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: Configure o AutoSupport na implantação local do NetApp Console para enviar logs e alertas do sistema de storage ao suporte da NetApp e alterar a programação das mensagens. 
+---
+= Configurar AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Configure o AutoSupport na implantação local do NetApp Console para enviar automaticamente logs e alertas do sistema de storage ao suporte da NetApp para monitoramento proativo e resolução de problemas.
+
+Você também pode enviar mensagens do AutoSupport manualmente, conforme necessário. link:task-get-help.html["Aprenda como enviar manualmente arquivos de log para compartilhar com o suporte da NetApp"].
+
+
+NOTE: A implantação local do Console habilita o AutoSupport automaticamente. Use esta tarefa para revisar a configuração ou alterar quando as mensagens são enviadas.
+
+.Funções necessárias
+Superadministrador ou administrador de operações do console. link:reference-iam-console-operations-roles.html["Saiba mais sobre as funções de operações do Console"].
+
+.Antes de começar
+* Permita que a VM de implantação local do Console alcance `https://support.netapp.com/put/AsupPut` por HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Saiba mais sobre a URL de saída necessária para o AutoSupport"].
+
+
+.Passos
+. Selecione *Administração > Console* para visualizar a página de configurações de sistemas.
+. Selecione *Editar* no bloco *mensagens do AutoSupport* para abrir a página de configuração do AutoSupport.
+. Revise as configurações do AutoSupport.
+. Para alterar as configurações, atualize a caixa de seleção que ativa as mensagens AutoSupport ou o dia e a hora de enviá-las.
+. Selecione *Salvar* para salvar a configuração de AutoSupport.
+

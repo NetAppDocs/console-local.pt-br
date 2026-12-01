@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: Associe uma classe de armazenamento a um volume existente na implantação local do NetApp Console ou altere ou remova essa associação. 
+---
+= Associe uma classe de armazenamento a um volume na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Associe uma classe de storage a um volume existente para que o volume seja monitorado em relação a essa classe.
+
+
+
+[[associate-a-storage-class]]
+== Associe uma classe de armazenamento
+
+Adicione uma classe de armazenamento a um volume que não possui nenhuma para que a classe passe a controlar esse volume.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Inventário*.
+. Selecione a aba *Volumes*.
+. Selecione o menu de ações image:icon-action.png["Um ícone com três pontos"] para o volume e selecione *Associar classe de storage*.
+. Expanda uma classe de storage para revisar as configurações que ela aplica.
++
+Uma classe de storage personalizada exibe a observação *os monitores de política personalizados ainda não são compatíveis.*
+
+. Selecione uma classe de armazenamento.
+. Selecione *Associate*.
+. Na caixa de diálogo *Associar classe de storage*, revise os valores *Atual* e *Novo* de cada configuração.
+. Selecione *Aplicar*.
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== Alterar a classe de armazenamento de um volume
+
+Mova um volume para uma classe de storage diferente quando seus requisitos mudarem, para que o volume acompanhe a nova classe.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Inventário*.
+. Selecione a aba *Volumes*.
+. Selecione o menu de ações image:icon-action.png["Um ícone com três pontos"] para o volume e selecione *Atualizar classe de storage*.
+. Expanda uma classe de storage para revisar as configurações que ela aplica.
++
+Uma classe de storage personalizada exibe a observação *os monitores de política personalizados ainda não são compatíveis.*
+
+. Selecione uma classe de armazenamento diferente.
++
+A classe atual do volume já está selecionada, e *Associate* permanece indisponível até que você selecione outra classe.
+
+. Selecione *Associate*.
+. Na caixa de diálogo *Associar classe de storage*, revise os valores *Atual* e *Novo* de cada configuração.
+. Selecione *Aplicar*.
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== Remover uma classe de storage de um volume
+
+Remova uma classe de storage de um volume quando você não quiser mais que essa classe o governe.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Inventário*.
+. Selecione a aba *Volumes*.
+. Selecione o menu de ações image:icon-action.png["Um ícone com três pontos"] do volume e selecione *Desassociar classe de storage*.
+. Na caixa de diálogo *Desassociar classe de armazenamento?*, selecione *Desassociar classe de armazenamento*.
++
+O volume mantém suas configurações atuais, mas não herda mais as políticas de desempenho, capacidade, proteção de dados ou segurança da sua classe de storage.
+
+

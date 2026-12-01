@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: task-console-local-increase-vm-size.html 
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment 
+summary: Aumente a CPU e a memória da VM de implantação local do NetApp Console, mudando para um tamanho de implantação maior no console de manutenção. 
+---
+= Aumente o tamanho da VM para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Aumente o tamanho da VM para que a implantação local do NetApp Console possa gerenciar mais sistemas de armazenamento à medida que seu ambiente cresce.
+
+O tamanho da implantação, que alguns alertas chamam de perfil de recurso, define a CPU e a memória que a implantação local do Console usa e o número aproximado de sistemas de armazenamento que ela gerencia.
+
+
+
+[[choose-a-deployment-size]]
+== Escolha um tamanho de implantação
+
+Escolha um tamanho com base em quantos sistemas ONTAP, StorageGRID e E-Series você planeja gerenciar. A máquina virtual deve ter pelo menos as vCPUs e a memória do tamanho que você escolher.
+
+[cols="1,1,1,2"]
+|===
+| Tamanho da implantação | VCPUs reservadas | Memória reservada | Sistemas que você pode gerenciar 
+
+
+| Pequeno | 12 | 48 GB | Até cerca de 10 sistemas 
+
+
+| Médio | 16 | 64 GB | Cerca de 10 a 40 sistemas 
+
+
+| Grande (Pré-visualização) | 24 | 80 GB | Cerca de 40 a 80 sistemas 
+|===
+A capacidade real depende do tamanho do sistema e da carga de trabalho. Entre em contato com seu representante de contas da NetApp para obter orientações sobre dimensionamento.
+
+
+NOTE: O Large é fornecido como uma prévia tecnológica. Com esta oferta de prévia, a NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da Disponibilidade Geral.
+
+
+
+[[before-you-begin]]
+== Antes de começar
+
+Confirme se seu ambiente está pronto para que a alteração de tamanho termine assim que começar, porque você não pode desfazê-la.
+
+* Você só pode mudar para um tamanho maior. Depois que a alteração for aplicada, você não poderá voltar para um tamanho menor.
+* Pequeno pode passar para Médio ou Grande. Médio pode passar para Grande.
+* Confirme se o host ESXi tem CPU e memória não reservadas suficientes para o tamanho maior link:task-install-console-local-ova.html["Analise os requisitos do host VMware"].
+* Certifique-se de que você tem permissões do vCenter para editar as configurações da máquina virtual e acessar o console web da máquina virtual.
+* Obtenha a `maint` senha do usuário.
++
+
+NOTE: Você definiu a senha de manutenção ao implantar o OVA. link:task-install-console-local-ova.html["Saiba mais sobre a implantação local do NetApp Console no VMware vCenter"].
+
+* Agende a alteração para um horário em que os usuários não precisem da implantação local do Console. A alteração pode levar até uma hora. Os serviços que a alteração afeta reiniciam e ficam indisponíveis até a conclusão da alteração. Você não pode reinicializar nem desligar a VM enquanto a alteração estiver em andamento.
+
+
+
+
+[[increase-the-vm-cpu-and-memory-in-vsphere]]
+== Aumente a CPU e a memória da VM no vSphere
+
+Adicione as vCPUs e a memória necessárias para o tamanho maior, para que a verificação da VM seja aprovada e a alteração possa ser iniciada.
+
+.Passos
+. No vSphere Client, selecione a VM de implantação local do Console.
+. Clique com o botão direito do mouse na máquina virtual e selecione *Editar configurações*.
+. Aumente os valores de *CPU* e *Memory* para pelo menos os valores do tamanho de implantação que você deseja. Por exemplo, defina *CPU* como `16` e *Memory* como `64` GB para Medium. Reserve toda a CPU e memória que você definir.
+. Selecione *OK*.
++
+Você não precisa desligar nem reiniciar a VM. O console web da VM se desconecta brevemente. Feche a janela do console web e abra-a novamente.
+
+
+
+
+
+[[select-a-larger-deployment-size-in-the-maintenance-console]]
+== Selecione um tamanho de implantação maior no console de manutenção
+
+Aplique o tamanho de implantação maior para que os serviços de implantação local do Console sejam executados com a CPU e a memória adicionadas.
+
+.Passos
+. No vSphere Client, selecione *Launch Web Console*.
+. Faça login com o `maint` nome de usuário e a senha de manutenção.
+. Digite  `1` para abrir o menu *Configuração do Sistema*.
+. Pressione Enter `4` para selecionar *Alterar tamanho da implantação*.
++
+O console de manutenção mostra o tamanho atual da implantação e as alterações que você pode fazer. Por exemplo, uma implantação Pequena lista *Pequena a Média (até 40 sistemas de armazenamento)* e *Pequena a Grande (Prévia) (até 80 sistemas de armazenamento)*.
+
+. Digite o número da alteração que você deseja. Por exemplo, digite `1` para *Pequeno a Médio*.
+. Leia o aviso legal e, em seguida, digite `y` para continuar.
++
+O console de manutenção verifica a configuração da VM. Se a VM não tiver as vCPUs e a memória necessárias, o console de manutenção mostra as quantidades disponíveis e necessárias e para. Corrija a CPU e a memória no vSphere e repita esta etapa.
+
+. Se o console de manutenção informar que a VM não aplicou as novas configurações de vCPU e memória, digite `y` no prompt *Atualizar agora?*.
++
+A atualização leva alguns minutos. Os serviços de gerenciamento ficam brevemente indisponíveis durante a atualização. Se você reiniciou a VM após alterar a CPU e a memória, o aviso não aparecerá e a alteração continuará.
+
+. Aguarde até que o console de manutenção informe que a alteração foi concluída.
++
+O console de manutenção mostra o status de cada categoria de serviço, como plataforma, gerenciamento de frota e o Backup and Recovery. Quando a alteração termina, ele exibe uma mensagem como *Migração de Pequeno para Médio foi concluída* e o caminho para um arquivo de log em `/var/log/netapp`.
+
++
+Se a alteração falhar, o sistema tentará novamente por até uma hora. Se ainda assim falhar após uma hora, a alteração será marcada como falha. A página de Alertas também exibirá o alerta *Falha na Configuração do Perfil de Recurso*. Entre em contato com o Suporte da NetApp. link:reference-vm-alerts.html#configuration-and-certificate-alerts["Saiba mais sobre os alertas de VM da implantação local do Console"].
+
+. Pressione Enter para retornar ao menu.
+. Confirme se o *Tamanho atual da implantação* no menu *Alterar tamanho da implantação* exibe o novo tamanho.
+

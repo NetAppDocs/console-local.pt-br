@@ -14,7 +14,7 @@ summary: Referência para categorias de conformidade de segurança de máquinas 
 
 
 [role="lead"]
-Use esta referência para analisar as categorias de conformidade de segurança da máquina virtual de armazenamento (SVM) exibidas na implantação local do NetApp Console, incluindo o valor recomendado e se cada categoria afeta o status geral de conformidade.
+Analise as categorias de conformidade de segurança da máquina virtual de storage (SVM) exibidas na implantação local do NetApp Console, incluindo o valor recomendado e se cada categoria afeta o status geral de conformidade.
 
 Essas categorias são baseadas nas verificações de postura de segurança do ONTAP.
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-rename-organization.html 
 keywords: rename organization, change organization name, name change, rename, change name, iam, ID, integration, fleet, organization, API, identity and access management 
-summary: Caso necessário, você pode alterar o nome da sua organização de implantação local do NetApp Console. 
+summary: Renomeie a organização da implantação local do NetApp Console e encontre os IDs da organização e da frota que as integrações e a API exigem. 
 ---
 = Gerencie a organização de implantação local do seu NetApp Console e os IDs da frota
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Caso necessário, você pode alterar o nome da sua organização de imp
 
 
 [role="lead"]
-Na implantação local do NetApp Console, sua organização do NetApp Console tem um nome e um ID. Você pode escolher um nome para sua organização para ajudar a identificá-la. Você também pode precisar recuperar o ID da organização para certas integrações.
+Renomeie sua organização na implantação local do NetApp Console e encontre os IDs da organização e da frota que as integrações e a API exigem.
 
 .Funções de acesso necessárias
 Superadministrador ou administrador da organização. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].

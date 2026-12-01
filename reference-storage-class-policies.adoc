@@ -14,7 +14,7 @@ summary: Consulte as políticas de classe de armazenamento definidas pelo sistem
 
 
 [role="lead"]
-NetApp Console local inclui políticas definidas pelo sistema em todos os quatro tipos de política. Use esta referência para identificar qual política melhor se adapta aos requisitos da sua carga de trabalho ao criar ou personalizar uma classe de armazenamento.
+A implantação local do NetApp Console inclui políticas definidas pelo sistema em todos os quatro tipos de política. Identifique qual política melhor se adapta aos requisitos da sua carga de trabalho ao criar ou personalizar uma classe de armazenamento.
 
 
 
@@ -34,7 +34,8 @@ Valor:: Use para cargas de trabalho com restrições de custo, como diretórios 
 [[capacity-policies]]
 == Políticas de capacidade
 
-Capacidade de autogrow:: Utilize para cargas de trabalho de produção que precisam se expandir automaticamente para evitar falhas por falta de espaço.
+Padrão:: Use para cargas de trabalho gerais em que o comportamento padrão de capacidade da plataforma seja aceitável.
+Produção:: Use para cargas de trabalho de produção.
 
 
 
@@ -42,9 +43,9 @@ Capacidade de autogrow:: Utilize para cargas de trabalho de produção que preci
 [[security-policies]]
 == Políticas de segurança
 
-Criptografia em repouso:: Utilize em cargas de trabalho de produção onde a criptografia é exigida para conformidade.
-Proteção contra ransomware:: Utilize para cargas de trabalho que contenham dados essenciais aos negócios e que exijam proteção ativa contra ransomware.
-Segurança padrão:: Utilize para cargas de trabalho em que o comportamento de segurança padrão da plataforma seja aceitável.
+Antiransomware:: Use para cargas de trabalho que contenham dados confidenciais ou essenciais aos negócios e que exijam proteção contra ransomware.
+Padrão:: Use para cargas de trabalho em que o comportamento de segurança padrão da plataforma é aceitável.
+Produção:: Use para cargas de trabalho de produção.
 
 
 
@@ -52,8 +53,6 @@ Segurança padrão:: Utilize para cargas de trabalho em que o comportamento de s
 [[data-protection-policies]]
 == Políticas de proteção de dados
 
-padrão:: Utilize para cargas de trabalho padrão que exigem pontos de recuperação de curto prazo sem a sobrecarga de retenção de longo prazo.
+Padrão:: Utilize para cargas de trabalho padrão que exigem pontos de recuperação de curto prazo sem a sobrecarga de retenção de longo prazo.
 3 meses por hora:: Utilize para cargas de trabalho regulamentadas ou críticas para os negócios que exigem pontos de recuperação intradia granulares e três meses de retenção histórica.
-Recuperação de 30 dias:: Utilize para cargas de trabalho padrão que exigem pontos de recuperação de curto prazo sem a sobrecarga de retenção de longo prazo.
-Recuperação de 90 dias:: Utilize para cargas de trabalho regulamentadas ou críticas para os negócios que exigem pontos de recuperação intradia granulares e três meses de retenção histórica.
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: Configure a identidade e o acesso na implantação local do NetApp Console criando sua hierarquia de pastas e frotas, adicionando membros, adicionando recursos e colocando esses recursos nas frotas corretas. 
+summary: Configure a identidade e o acesso na implantação local do NetApp Console criando pastas e frotas, adicionando recursos e membros com as funções de que precisam. 
 ---
 = Comece a usar identidade e acesso na implantação local do NetApp Console
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: Configure a identidade e o acesso na implantação local do NetApp Cons
 
 
 [role="lead"]
-Na implantação local do NetApp Console, configure sua hierarquia de pastas e frotas, adicione membros e permissões iniciais e adicione e coloque recursos nas frotas corretas para que as equipes certas possam acessá-los e gerenciá-los.
+Crie pastas e frotas, adicione recursos a elas e atribua aos membros as funções necessárias na implantação local do NetApp Console.
 
 .Funções de acesso necessárias
-Superadministrador, administrador da organização ou administrador de pasta ou frota. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
+Administrador da organização ou superadministrador. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 
-Você precisa da função de *Organization admin* ou *Super admin* para concluir a configuração inicial. Após a configuração, gerencie recursos, acesso dos membros e acesso à frota conforme sua organização mudar.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Um"] Adicionar ou descobrir recursos
+
+[[sign-in-for-the-first-time]]
+== Faça login pela primeira vez
+
+O primeiro usuário a fazer login na implantação local do NetApp Console recebe automaticamente apenas as funções de *Administrador da organização* e *Administrador de operações do Console*. Com essas funções, esse usuário adiciona outros membros e configura tudo na página Console > Configurações do sistema, como o servidor de e-mail necessário para adicionar membros. Esse usuário também pode migrar do Active IQ Unified Manager sem adicionar uma função. link:task-aiqum-migrate-console.html["Aprenda como migrar do Active IQ Unified Manager"].
+
+Após adicionar outros administradores, decida se o primeiro usuário mantém essas funções ou se você as transfere para um ou mais outros usuários. link:concept-iam-choose-roles.html#plan-first-user-roles["Aprenda como escolher funções de acesso"].
+
+
+
+[[set-up-your-organization]]
+== Configure sua organização
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Um"]Crie sua pasta e hierarquia de frota
 [role="quick-margin-para"]
-Adicione sistemas à implantação local do Console. Durante a configuração inicial, os sistemas geralmente são adicionados enquanto a frota padrão está selecionada.
-
-[role="quick-margin-para"]
-Aprenda como criar ou descobrir recursos:
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["Clusters ONTAP locais"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Dois"]Crie sua pasta e hierarquia de frota
-[role="quick-margin-para"]
-Crie frotas e pastas adicionais que correspondam à hierarquia da sua empresa.
+Crie pastas e frotas que correspondam à estrutura da sua empresa. A implantação local do Console cria uma frota padrão, para que pequenas organizações possam ignorar esta etapa.
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["Aprenda a organizar seus recursos com pastas e frotas"].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Três"]Associe os recursos às frotas corretas
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Dois"] Adicione recursos às frotas corretas
 [role="quick-margin-para"]
-Adicionar ou descobrir um sistema na implantação local do Console associa automaticamente o recurso à frota selecionada no momento. Para disponibilizar um sistema às equipes certas, associe-o às frotas apropriadas em sua hierarquia.
+Selecione a frota e, em seguida, adicione seus sistemas. A implantação local do Console coloca automaticamente cada sistema na frota selecionada. Durante a configuração inicial, a frota padrão geralmente é selecionada. Para disponibilizar um sistema para outras frotas, associe-o a elas.
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["Aprenda a gerenciar recursos em pastas e frotas"].
+* link:task-add-systems.html["Adicionar sistemas de storage à implantação local do NetApp Console"]
+* link:task-iam-manage-resources.html["Aprenda a gerenciar recursos em pastas e frotas"]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quatro"]Adicione membros e atribua permissões iniciais
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Três"] Adicione membros e atribua funções
 [role="quick-margin-para"]
-Adicione membros e atribua funções a eles no nível da organização, da pasta ou da frota, com base no que eles gerenciam.
+Adicione membros e atribua a eles funções no nível da organização, da pasta ou da frota, com base no que cada membro gerencia.
+
+
+NOTE: Antes de adicionar membros, configure um servidor de e-mail, pois a implantação local do Console envia convites por meio dele. Para adicionar usuários ou grupos de diretório, integre também seu serviço de diretório. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Aprenda como configurar um servidor de e-mail"]. link:task-iam-active-directory-integrate.html["Aprenda como integrar com o seu serviço de diretório"].
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["Aprenda a gerenciar membros e suas permissões"].
+Primeiro, planeje os papéis e, em seguida, adicione os membros:
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["Escolha as funções de acesso para os usuários da implantação local do NetApp Console"]
+* link:task-iam-manage-members-permissions.html["Aprenda a gerenciar membros e suas permissões"]
+
+
+[role="quick-margin-para"]
+Para que outro usuário conclua a configuração de uma frota específica, atribua a esse usuário a função de *Administrador de pasta ou de frota*.
 
 
 

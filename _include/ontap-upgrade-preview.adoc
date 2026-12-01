@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Esta documentação sobre upgrades do ONTAP na implantação local do NetApp Console é fornecida como uma prévia de tecnologia. Com esta oferta de prévia, NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da General Availability.

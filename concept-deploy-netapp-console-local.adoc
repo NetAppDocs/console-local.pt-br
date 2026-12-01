@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-deploy-netapp-console-local.html 
-keywords: deploy, install, vCenter, Linux, high availability, deployment options, netapp console local 
-summary: Saiba mais sobre as opções de implantação para a implantação local do NetApp Console, incluindo vCenter e instalações em Linux. 
+keywords: deploy, install, vCenter, VMware, OVA, deployment options, netapp console local 
+summary: Aprenda como implantar a implantação local do NetApp Console a partir de um OVA no VMware vCenter. 
 ---
 = Opções de implantação para implantação local do NetApp Console
 :hardbreaks:
@@ -14,21 +14,21 @@ summary: Saiba mais sobre as opções de implantação para a implantação loca
 
 
 [role="lead"]
-Instale o NetApp Console em uma implantação local no seu ambiente vCenter.
+Implante o NetApp Console localmente no VMware vCenter para gerenciar os recursos do ONTAP a partir da infraestrutura que sua organização controla.
 
 
 
-[[install-in-your-vcenter-environment]]
-=== Instale em seu ambiente vCenter
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== Instale a implantação local do NetApp Console no VMware vCenter
 
-Implante o NetApp Console localmente como um appliance virtual no seu ambiente vCenter VMware usando uma imagem OVA pré-configurada.
+Implante o NetApp Console localmente como uma máquina virtual em seu ambiente VMware vCenter usando uma imagem OVA pré-configurada.
 
-link:task-install-agent-on-prem-ova.html["Instale o NetApp Console em uma implantação local no seu ambiente vCenter"].
+link:task-install-console-local-ova.html["Instale o NetApp Console em uma implantação local no seu ambiente vCenter"].
 
 
 
-[[next-steps]]
-== Próximos passos
+[[complete-netapp-console-local-deployment-setup]]
+== Conclua a configuração da implantação local do NetApp Console
 
 Após a implantação, conclua as seguintes tarefas para começar:
 

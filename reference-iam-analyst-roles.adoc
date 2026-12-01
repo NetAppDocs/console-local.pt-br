@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: Você pode atribuir a função de analista de suporte operacional aos usuários para conceder a eles acesso a alertas e monitoramento. Usuários com essa função também podem abrir chamados de suporte. 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: A função de analista de suporte de operações dá aos membros acesso para monitorar alertas, notificações e atividades de auditoria na implantação local do NetApp Console. 
 ---
-= Função de acesso de analista de suporte operacional na implantação local do NetApp Console
+= Função de analista de suporte operacional para a implantação local do NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: Você pode atribuir a função de analista de suporte operacional aos u
 
 
 [role="lead"]
-Na implantação local do NetApp Console, você pode atribuir a função de analista de suporte operacional aos usuários para fornecer acesso a alertas e monitoramento.
+A função Operations support analyst na implantação local do NetApp Console concede aos membros o acesso necessário para monitorar alertas, notificações e atividades de auditoria.
+
+link:concept-iam-choose-roles.html#application-role-examples["Aprenda como escolher funções para gerenciamento de storage e monitoramento"].
 
 
 
-[[operational-support-analyst]]
-== Analista de suporte operacional
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== Permissões do analista de suporte operacional
+
+Analise as permissões do analista de suporte de operações para confirmar o que os membros que monitoram alertas, notificações e atividade de auditoria podem fazer.
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ Na implantação local do NetApp Console, você pode atribuir a função de anal
 | Veja a página Audit e as notificações | Sim 
 
 
-| Visualizar, baixar e configurar alertas | Sim 
+| Visualize e baixe alertas e configure regras de notificação de alertas | Sim 
 |===

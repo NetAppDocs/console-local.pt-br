@@ -68,7 +68,7 @@ Os problemas se dividem em duas categorias:
 * *Não conformidade de desempenho*: o comportamento de tempo de execução da carga de trabalho não atende mais à intenção de desempenho da classe de armazenamento (por exemplo, pressão sustentada próxima a um limite de QoS ou latência de cauda elevada).
 
 
-Uma visualização de análise explica o que mudou e por quê. Ações de remediação guiadas (por exemplo, *Corrigir*) podem estar disponíveis para ajudar a restaurar a conformidade. Algumas remediações podem ser aplicadas no local, enquanto outras podem exigir alinhar a carga de trabalho a uma classe de storage diferente para restaurar o comportamento pretendido.
+Uma visualização de análise explica o que mudou e por que. Ações de correção guiadas (por exemplo, *Revisar e corrigir*) podem estar disponíveis para ajudar a restaurar a conformidade. Algumas correções podem ser aplicadas no local, enquanto outras podem exigir o alinhamento da carga de trabalho a uma classe de armazenamento diferente para restaurar o comportamento pretendido.
 
 .Onde investigar
 Normalmente, você pode investigar desvios e não conformidades a partir de um destes locais (a disponibilidade depende da sua implementação e permissões):
@@ -88,10 +88,10 @@ Os passos a seguir descrevem o processo de utilização de classes de storage pa
 
 . *Criar políticas de classe de armazenamento* - As políticas definem as dimensões individuais do comportamento do storage (metas de desempenho, configurações de capacidade, requisitos de segurança, cronogramas de proteção de dados). Crie políticas antes de criar uma classe de armazenamento.
 . *Criar uma classe de armazenamento* - Monte uma classe de armazenamento combinando uma política de cada categoria aplicável. Você pode usar uma classe de armazenamento predefinida ou criar uma personalizada de acordo com os padrões da sua organização.
-. *Associe a classe de armazenamento a uma frota* - Depois de criar uma classe de armazenamento, associe-a à frota onde ela será usada para provisionamento e monitoramento de conformidade.
 . *Provisionar storage usando a classe de storage* - Ao provisionar um volume ou LUN, selecione uma classe de storage em vez de configurar definições individuais. A implementação local do NetApp Console usa a classe para recomendar o posicionamento de cluster mais adequado e, em seguida, provisiona com as configurações definidas na classe.
+. *Associar uma classe de storage a um volume existente*: você pode associar uma classe de storage a um volume que não tem nenhuma, mover o volume para uma classe diferente ou remover a associação link:task-storage-class-volume-associate.html["Aprenda como associar uma classe de armazenamento a um volume"].
 . *Monitore cargas de trabalho para detecção de desvios* - A implantação local do NetApp Console avalia continuamente cada carga de trabalho em relação aos padrões codificados em sua classe de storage. Se ocorrer desvio de configuração ou não conformidade de desempenho, o sistema sinaliza o problema e pode gerar um alerta.
-. *Corrigir desvios para restaurar a conformidade* - Quando desvios ou não conformidades de desempenho são detectados, você pode seguir etapas guiadas para corrigir o problema manualmente, deixar que a implantação local do Console resolva automaticamente as condições comuns de desvio ou desassociar uma carga de trabalho de sua classe de armazenamento caso precise alterar suas configurações.
+. *Corrija desvios para restaurar a conformidade*: quando um desvio é detectado, você pode seguir etapas guiadas para corrigir o problema manualmente ou ativar a correção de autogrow ou da política do Snapshot para que a implantação local do Console corrija esse desvio. link:task-storage-class-drift-remediate.html["Aprenda como corrigir a deriva de storage class"].
 
 
 
@@ -99,7 +99,7 @@ Os passos a seguir descrevem o processo de utilização de classes de storage pa
 [[how-storage-classes-work-with-fleets]]
 == Como as classes de armazenamento funcionam com frotas
 
-As classes de armazenamento são associadas a frotas. Quando você associa uma classe de armazenamento a uma frota, essa classe fica disponível para todo o provisionamento dentro da frota. Isso garante que todas as cargas de trabalho provisionadas na frota sigam os mesmos padrões, tornando as frotas a principal maneira de impor storage consistente em clusters relacionados.
+Você provisiona um volume ou LUN em uma frota e pode selecionar uma classe de armazenamento para essa carga de trabalho. A implantação local do console usa a classe para classificar os sistemas na frota e aplica as políticas da classe ao volume ou LUN. Você também pode associar uma classe de armazenamento a um volume já existente e remover essa associação posteriormente. A classe de armazenamento permanece vinculada à carga de trabalho.
 
 link:concept-manage-storage.html["Saiba mais sobre gerenciamento de frotas na implantação local do NetApp Console"].
 
@@ -110,6 +110,7 @@ link:concept-manage-storage.html["Saiba mais sobre gerenciamento de frotas na im
 
 * link:concept-manage-storage.html["Saiba mais sobre gerenciamento de frotas na implantação local do NetApp Console"].
 * link:task-storage-class-manage.html["Gerenciar classes de storage e políticas"].
+* link:task-storage-class-volume-associate.html["Aprenda como associar uma classe de armazenamento a um volume"].
 * link:task-provisioning-manual.html["Provisionar storage manualmente"]
 * link:task-provisioning-automated.html["Provisionar storage automaticamente"]
 * link:task-provisioning-agentic.html["Provisione storage com assistência de IA"]

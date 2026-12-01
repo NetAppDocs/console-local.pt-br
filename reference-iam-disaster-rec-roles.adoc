@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: As funções de recuperação de desastres separam as responsabilidades de administração da recuperação, failover, planejamento da replicação e visualização na implantação local do NetApp Console. 
+---
+= Funções de recuperação de desastres para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+As funções de recuperação de desastres na implantação local do NetApp Console separam as responsabilidades de administração da recuperação, failovers, planejamento de replicação e visualização, de forma que cada membro tenha apenas o acesso necessário para sua função.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Aprenda a escolher funções para serviços de dados"].
+
+NetApp Disaster Recovery tem as seguintes funções:
+
+* [[disaster-recovery-admin]]*Administrador de recuperação de desastres*: execute qualquer ação.
+* [[disaster-recovery-failover-admin]]*Administrador de failover de recuperação de desastres*: realizar failovers e migrações.
+* [[disaster-recovery-application-admin]]*Administrador de aplicativos de recuperação de desastres*: criar e modificar planos de replicação e iniciar failovers de teste.
+* [[disaster-recovery-viewer]]*Visualizador de recuperação de desastres*: visualize informações sem executar ações.
+
+
+Cada função aplica-se apenas aos recursos da organização, pasta ou frota onde você a atribui.
+
+link:reference-iam-predefined-roles.html["Compare todas as funções de acesso documentadas"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== Permissões da função de recuperação de desastres
+
+Compare as permissões de função do Disaster Recovery para decidir quem administra a recuperação, quem executa failovers e migrações, quem planeja a replicação e quem pode apenas visualizar.
+
+[cols="28,18,18,18,18"]
+|===
+| Ação | Administrador de recuperação de desastres | Administrador de failover de recuperação de desastres | Administrador da aplicação de recuperação de desastres | Visualizador de recuperação de desastres 
+
+
+5+| *Ativação e descoberta* 
+
+
+| Ativar licença | Sim | Não | Sim | Não 
+
+
+| Inicie o teste gratuito | Sim | Não | Não | Não 
+
+
+| Iniciar a descoberta de cargas de trabalho | Sim | Não | Não | Não 
+
+
+| Visualizar o painel de controle e todas as abas | Sim | Sim | Sim | Sim 
+
+
+| Ver informações da licença | Sim | Sim | Sim | Sim 
+
+
+| Ver credenciais | Sim | Sim | Não | Não 
+
+
+| Criar, atualizar ou excluir credenciais | Sim | Sim | Não | Não 
+
+
+5+| *Sites* 
+
+
+| Ver sites | Sim | Sim | Sim | Sim 
+
+
+| Adicionar, modificar ou excluir sites ou clusters | Sim | Não | Não | Não 
+
+
+| Visualizar clusters | Sim | Não | Não | Não 
+
+
+5+| *Planos de replicação* 
+
+
+| Veja os planos de replicação | Sim | Sim | Sim | Sim 
+
+
+| Ver detalhes do plano de replicação | Sim | Sim | Sim | Sim 
+
+
+| Criar ou modificar planos de replicação | Sim | Sim | Sim | Não 
+
+
+| Criar relatórios | Sim | Não | Não | Não 
+
+
+| Ver snapshots | Sim | Sim | Sim | Sim 
+
+
+| Realizar testes de failover | Sim | Sim | Sim | Não 
+
+
+| Realizar failovers | Sim | Sim | Não | Não 
+
+
+| Executar failbacks | Sim | Sim | Não | Não 
+
+
+| Realizar migrações | Sim | Sim | Não | Não 
+
+
+5+| *Configurações* 
+
+
+| Crie ou modifique AppVaults | Sim | Sim | Não | Não 
+
+
+| Criar ou modificar transformações de recursos | Sim | Sim | Não | Não 
+
+
+5+| *Grupos de recursos* 
+
+
+| Veja os grupos de recursos | Sim | Sim | Sim | Sim 
+
+
+| Criar, modificar ou excluir grupos de recursos | Sim | Não | Sim | Não 
+
+
+5+| *Monitoramento de tarefas* 
+
+
+| Ver trabalhos | Sim | Não | Sim | Sim 
+
+
+| Cancelar tarefas | Sim | Sim | Sim | Não 
+|===

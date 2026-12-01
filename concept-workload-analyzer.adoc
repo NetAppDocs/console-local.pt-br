@@ -72,5 +72,8 @@ Análise de capacidade:: Veja como o espaço físico e o espaço disponível no 
 
 Use a opção de previsão em cada seção de análise para estender a linha do tempo do gráfico além do momento atual e projetar valores futuros com base na tendência observada. Uma linha tracejada distingue os valores previstos dos dados reais. O analisador também exibe uma mensagem de insight quando a previsão indica que uma violação de limite é provável, juntamente com o tempo estimado para essa violação.
 
+
+NOTE: Se você migrou do Active IQ Unified Manager, alguns gráficos mostram seu histórico importado. link:reference-aiqum-metrics-mapping.html["Saiba quais gráficos mostram o histórico importado e qual histórico não é transferido."]
+
 .Informações relacionadas
 link:task-analyzer-volume-latency-investigate.html["Investigar alta latência em um volume"]. link:task-analyzer-volume-throughput-investigate.html["Investigar a alta demanda de taxa de transferência em um volume"]. link:task-analyzer-volume-capacity-investigate.html["Investigar o crescimento da capacidade em um volume"]. link:reference-workload-analyzer-metrics.html["Saiba mais sobre as métricas do Workload Analyzer na implantação local do NetApp Console"].

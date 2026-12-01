@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-administer-netapp-console-local.html 
-keywords: administer Console local deployment, audit, audit log, compliance, SIEM, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
+keywords: administer Console local deployment, audit, audit log, compliance, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
 summary: Aprenda a administrar e monitorar a implantação local do NetApp Console, incluindo atividade de auditoria, licenças, manutenção, solução de problemas e acesso de membros. 
 ---
 = Saiba mais sobre administração e monitoramento na implantação local do NetApp Console
@@ -21,10 +21,13 @@ Após implantar a implementação local do NetApp Console, use as ferramentas de
 [[audit-activity]]
 == Atividade de auditoria
 
-Analise a atividade do usuário e da API, acompanhe o status das operações do Console, baixe os registros de auditoria e exporte os registros para ferramentas externas quando você precisar de maior retenção ou análise adicional.
+Analise a atividade do usuário e da API, baixe os registros de auditoria e use webhooks para enviar registros de auditoria a aplicativos externos para notificações ou fluxos de trabalho automatizados.
 
-* link:task-audit-console-activity.html["Audite a atividade de implantação local do NetApp Console"]
-* link:task-console-configure-notifications-delivery.html["Configure os canais de entrega de notificações na implantação local do NetApp Console"]
+* link:task-audit-console-activity.html["Pesquise, rastreie e exporte logs de auditoria na implantação local do NetApp Console"]
+* link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Exportar registros de auditoria para aplicativos externos"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["Analisar fluxos de trabalho do assistente do Console"]
+* link:reference-audit-actions-services.html["Audite ações, serviços e colunas da página na implantação local do NetApp Console"]
+* link:task-console-configure-notifications-delivery.html["Configure a entrega por e-mail e webhook de notificações e logs de auditoria na implantação local do NetApp Console"]
 
 
 
@@ -41,9 +44,11 @@ link:task-manage-licenses.html["Gerencie licenças na implantação local do Net
 [[maintain-and-troubleshoot-the-console-local-deployment-vm]]
 == Manter e solucionar problemas da VM de implantação local do Console
 
-Realizar a manutenção da máquina virtual que hospeda a implantação local do Console, revisar as configurações de rede e do sistema, acessar ferramentas de diagnóstico e solucionar problemas quando o serviço ou o agente não se comportam como esperado.
+Mantenha a VM que hospeda a implantação local do Console, revise as configurações de rede e do sistema, acesse as ferramentas de diagnóstico e solucione problemas quando a implantação local do Console não se comportar como esperado.
 
-link:task-console-local-vm-config.html["Mantenha seu vCenter ou host ESXi para implantação local do Console"].
+* link:task-console-local-vm-config.html["Manter a VM de implantação local do NetApp Console"]
+* link:task-console-local-increase-vm-size.html["Aumente o tamanho da VM para a implantação local do NetApp Console"]
+
 
 
 

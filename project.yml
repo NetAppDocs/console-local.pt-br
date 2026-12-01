@@ -19,101 +19,172 @@ sidebar:
       url: "/whats-new.html"
     - title: Limitações conhecidas
       url: "/reference-local-known-limitations.html"
-    - title: Compare a implantação local do NetApp Console e o NetApp Console
-      url: "/console-differences.html"
   - title: Comece agora
     entries:
-    - title: Saiba mais sobre o NetApp Console
+    - title: Saiba mais sobre a implantação local do NetApp Console
       url: "/concept-netapp-console-local.html"
+    - title: Compare a implantação local do NetApp Console e o NetApp Console
+      url: "/console-differences.html"
     - title: Saiba mais sobre gerenciamento de identidade e acesso
       url: "/concept-identity-and-access-management.html"
     - title: Saiba mais sobre gerenciamento de fleet
       url: "/concept-manage-storage.html"
-    - title: Saiba mais sobre as classes e políticas de armazenamento
-      url: "/concept-storage-classes.html"
     - title: Saiba mais sobre a integração do LLM (gerenciamento assistido por IA)
       url: "/concept-llm-integration.html"
-    - title: Saiba mais sobre NetApp Backup and Recovery
-      url: "/concept-data-services.html"
+    - title: Guia rápido para a configuração da implantação local do NetApp Console
+      url: "/task-quick-start-console-setup.html"
+    - title: Faça login no NetApp Console
+      url: "/task-logging-in.html"
+    - title: Gerencie as configurações de usuário do seu NetApp Console
+      url: "/task-user-settings.html"
   - title: Instale e configure
     entries:
-    - title: Guia rápido para configurar o NetApp Console
-      url: "/task-quick-start-console-setup.html"
     - title: Instale a implantação local do NetApp Console
       entries:
       - title: Instalar NetApp Console
-        url: "/task-install-agent-on-prem-ova.html"
-    - title: Planeje a organização do seu NetApp Console
+        url: "/task-install-console-local-ova.html"
+      - title: Requisitos de rede para a implantação local do NetApp Console
+        url: "/reference-ports-on-prem.html"
+    - title: Configurar integrações
       entries:
-      - title: Comece a usar identidade e acesso
-        url: "/task-iam-fleet-mgmt-get-started.html"
-      - title: Saiba mais sobre pastas e frotas
-        url: "/concept-folders-fleets-overview.html"
-      - title: Saiba mais sobre controle de acesso baseado em funções (RBAC)
-        url: "/concept-iam-rbac.html"
-    - title: Configure a organização do seu NetApp Console
-      entries:
-      - title: Crie pastas e frotas
-        url: "/task-iam-manage-folders-fleets.html"
-      - title: Adicionar sistemas de armazenamento ao NetApp Console
-        url: "/task-add-systems.html"
-      - title: Associe recursos a pastas e frotas
-        url: "/task-iam-manage-resources.html"
-      - title: Adicione membros e atribua funções iniciais
-        url: "/task-iam-manage-members-permissions.html"
-      - title: Funções de acesso
-        entries:
-        - title: NetApp Console funções de acesso
-          url: "/reference-iam-predefined-roles.html"
-        - title: Funções da plataforma
-          url: "/reference-iam-platform-roles.html"
-        - title: Funções de analista de suporte operacional
-          url: "/reference-iam-analyst-roles.html"
-        - title: Funções de storage
-          url: "/reference-iam-storage-roles.html"
-        - title: Funções de backup e recuperação
-          url: "/reference-iam-backup-rec-roles.html"
-    - title: Configurar as integrações e os serviços do NetApp Console
-      entries:
-      - title: Integrar o NetApp Console com o Active Directory
-        url: "/task-iam-active-directory-integrate.html"
+      - title: Configurar o envio de notificações
+        url: "/task-console-configure-notifications-delivery.html"
+      - title: Configure um servidor proxy para a implantação local do NetApp Console
+        url: "/task-proxy-configure.html"
+      - title: Instale um certificado HTTPS assinado por uma Autoridade Certificadora
+          (CA)
+        url: "/task-install-ca-cert.html"
       - title: Conecte seu LLM e ative o assistente do NetApp Console
         url: "/task-llm-connect.html"
       - title: Solução de problemas de integração do LLM
         url: "/task-llm-troubleshoot-integration.html"
-      - title: Configurar o envio de notificações
-        url: "/task-console-configure-notifications-delivery.html"
-  - title: Use o NetApp Console
+      - title: Configurar AutoSupport
+        url: "/task-autosupport-enable.html"
+    - title: Configurar serviços de dados
+      entries:
+      - title: Saiba mais sobre serviços de dados
+        url: "/concept-data-services.html"
+      - title: Backup and Recovery
+        entries:
+        - title: Configurar o Backup and Recovery
+          url: "/task-backup-rec-setup.html"
+        - title: Saiba mais sobre credenciais e permissões
+          url: "/concept-credentials-backup-recovery.html"
+        - title: Credenciais AWS
+          entries:
+          - title: Adicionar, atualizar e excluir credenciais
+            url: "/task-adding-aws-accounts.html"
+          - title: Permissões AWS
+            url: "/reference-permissions-aws.html"
+        - title: Credenciais do Azure
+          entries:
+          - title: Adicionar, atualizar e excluir credenciais
+            url: "/task-adding-azure-accounts.html"
+          - title: Permissões do Azure
+            url: "/reference-permissions-azure.html"
+      - title: Configure a recuperação de desastres
+        url: "/task-disaster-rec-setup.html"
+    - title: Migre do Active IQ Unified Manager
+      entries:
+      - title: Planeje sua migração
+        url: "/concept-aiqum-migration.html"
+      - title: Migrar para a implantação local do NetApp Console
+        url: "/task-aiqum-migrate-console.html"
+  - title: Gerenciar acesso
     entries:
-    - title: Faça login no NetApp Console
-      url: "/task-logging-in.html"
+    - title: Saiba mais sobre pastas e frotas
+      url: "/concept-folders-fleets-overview.html"
+    - title: Saiba mais sobre controle de acesso baseado em funções (RBAC)
+      url: "/concept-iam-rbac.html"
+    - title: Saiba mais sobre acesso seguro
+      url: "/concept-secure-access.html"
+    - title: Configurar acesso
+      entries:
+      - title: Selecione as funções de acesso
+        url: "/concept-iam-choose-roles.html"
+      - title: Comece a usar identidade e acesso
+        url: "/task-iam-fleet-mgmt-get-started.html"
+      - title: Crie pastas e frotas
+        url: "/task-iam-manage-folders-fleets.html"
+      - title: Associe recursos a pastas e frotas
+        url: "/task-iam-manage-resources.html"
+      - title: Integrar o NetApp Console com o Active Directory
+        url: "/task-iam-active-directory-integrate.html"
+      - title: Adicione membros e atribua funções iniciais
+        url: "/task-iam-manage-members-permissions.html"
+    - title: Gerenciar membros e frotas
+      entries:
+      - title: Gerenciar o acesso dos membros (centrado no membro)
+        url: "/task-iam-manage-roles.html"
+      - title: Gerenciar atribuições de acesso à frota (centrado na frota)
+        url: "/task-iam-users-fleets-assign.html"
+      - title: Gerenciar a segurança dos membros
+        url: "/task-manage-member-security.html"
+      - title: Ative o usuário administrador local
+        url: "/task-iam-activate-local-admin-account.html"
+      - title: IDs da organização e da frota
+        url: "/task-iam-rename-organization.html"
+    - title: Funções de acesso
+      entries:
+      - title: NetApp Console funções de acesso
+        url: "/reference-iam-predefined-roles.html"
+      - title: Permissões da função de administração
+        url: "/reference-iam-platform-roles.html"
+      - title: Funções de operações do console
+        url: "/reference-iam-console-operations-roles.html"
+      - title: Função de analista de suporte operacional
+        url: "/reference-iam-analyst-roles.html"
+      - title: Funções de storage
+        url: "/reference-iam-storage-roles.html"
+      - title: Funções do rótulo
+        url: "/reference-iam-labels-roles.html"
+      - title: Funções de backup e recuperação
+        url: "/reference-iam-backup-rec-roles.html"
+      - title: Funções de recuperação de desastres
+        url: "/reference-iam-disaster-rec-roles.html"
+  - title: Gerenciar sistemas de storage
+    entries:
+    - title: Adicionar sistemas de armazenamento ao NetApp Console
+      url: "/task-add-systems.html"
+    - title: Saiba mais sobre o suporte do ONTAP MetroCluster
+      url: "/concept-ontap-metrocluster-fleet-support.html"
     - title: Visualizar sistemas associados a frotas
       url: "/task-iam-switch-fleets.html"
-    - title: Gerencie as configurações de usuário do seu NetApp Console
-      url: "/task-user-settings.html"
-    - title: Use o assistente do NetApp Console
-      url: "/task-console-asst-use.html"
-    - title: Operações do assistente do NetApp Console suportadas
-      url: "/reference-console-assistant-operations.html"
-  - title: Gerencie o armazenamento no NetApp Console
-    entries:
-    - title: Aprenda sobre gerenciamento de storage
-      url: "/concept-manage-storage.html"
-    - title: Padronizar o comportamento de storage
+    - title: Gerenciar rótulos
       entries:
-      - title: Saiba mais sobre classes de armazenamento
-        url: "/concept-storage-classes.html"
-      - title: Saiba mais sobre as políticas de classe de armazenamento
-        url: "/concept-storage-class-policies.html"
-      - title: Analise as políticas de classe de armazenamento predefinidas
-        url: "/reference-storage-class-policies.html"
-      - title: Criar classes de armazenamento
-        url: "/task-storage-class-manage.html"
+      - title: Saiba mais sobre rótulos
+        url: "/concept-labels.html"
+      - title: Gerenciar rótulos
+        url: "/task-labels-manage.html"
+    - title: Atualize os sistemas ONTAP
+      entries:
+      - title: Saiba mais sobre as atualizações do ONTAP
+        url: "/concept-ontap-upgrades.html"
+      - title: Monitore a prontidão e o status da atualização do ONTAP
+        url: "/task-ontap-upgrades-monitor.html"
+      - title: Referência dos valores de status de atualização do ONTAP
+        url: "/reference-ontap-upgrade-status.html"
+    - title: Remova os sistemas de storage
+      url: "/task-remove-systems.html"
+    - title: Atualizar credenciais do sistema de storage
+      url: "/task-update-system-credentials.html"
+  - title: Padronizar e provisionar storage
+    entries:
+    - title: Saiba mais sobre classes de armazenamento
+      url: "/concept-storage-classes.html"
+    - title: Saiba mais sobre as políticas de classe de armazenamento
+      url: "/concept-storage-class-policies.html"
+    - title: Analise as políticas de classe de armazenamento predefinidas
+      url: "/reference-storage-class-policies.html"
+    - title: Criar classes de armazenamento
+      url: "/task-storage-class-manage.html"
+    - title: Associe uma classe de armazenamento
+      url: "/task-storage-class-volume-associate.html"
     - title: Provisionar storage
       url: "/task-provisioning-manual.html"
     - title: Provisione storage com assistência de IA
       url: "/task-provisioning-agentic.html"
-  - title: Monitore a integridade do storage
+  - title: Monitorar e investigar
     entries:
     - title: Saiba mais sobre como monitorar a integridade do armazenamento no NetApp
         Console
@@ -122,30 +193,30 @@ sidebar:
       entries:
       - title: Ver métricas da página inicial
         url: "/task-storage-dashboard.html"
-      - title: Use painéis personalizados
-        entries:
-        - title: Saiba mais sobre painéis personalizados
-          url: "/concept-custom-dashboards.html"
-        - title: Comece a usar os dashboards
-          url: "/task-dashboard-get-started.html"
-        - title: Crie um painel personalizado
-          url: "/task-dashboard-create.html"
-        - title: Personalize os cartões do dashboard
-          url: "/task-customize-dashboard-cards.html"
-        - title: Cartões de painel personalizados e referência de métricas
-          url: "/reference-dashboard-card-templates.html"
+      - title: Saiba mais sobre painéis personalizados
+        url: "/concept-custom-dashboards.html"
+      - title: Comece a usar os dashboards
+        url: "/task-dashboard-get-started.html"
+      - title: Crie um painel personalizado
+        url: "/task-dashboard-create.html"
+      - title: Personalize os cartões do dashboard
+        url: "/task-customize-dashboard-cards.html"
+      - title: Cartões de painel personalizados e referência de métricas
+        url: "/reference-dashboard-card-templates.html"
       - title: Gerencie painéis personalizados
-        entries:
-        - title: Gerencie painéis personalizados
-          url: "/task-dashboard-manage.html"
+        url: "/task-dashboard-manage.html"
     - title: Monitore frotas usando o inventário
       url: "/concept-monitor-fleets-inventory.html"
     - title: Corrigir alertas
       entries:
       - title: Saiba mais sobre alertas
         url: "/concept-console-alerts.html"
+      - title: Saiba mais sobre monitores de alertas e eventos
+        url: "/concept-alert-event-rules.html"
       - title: Ver alertas
         url: "/task-alerts-monitor.html"
+      - title: Ver eventos
+        url: "/task-console-events-monitor.html"
       - title: Configurar regras de notificação para alertas
         url: "/task-alert-rules-manage.html"
       - title: Corrigir a deriva da storage class
@@ -164,44 +235,49 @@ sidebar:
         url: "/task-analyzer-volume-capacity-investigate.html"
       - title: Referência de métricas do Workload Analyzer
         url: "/reference-workload-analyzer-metrics.html"
-  - title: Administrar e monitorar a implantação local do NetApp Console
+  - title: Use o assistente do Console
+    entries:
+    - title: Use o assistente do NetApp Console
+      url: "/task-console-asst-use.html"
+    - title: Operações do assistente do NetApp Console suportadas
+      url: "/reference-console-assistant-operations.html"
+  - title: Manter a implantação local do NetApp Console
     entries:
     - title: Saiba mais sobre como administrar a implantação local do NetApp Console
       url: "/concept-administer-netapp-console-local.html"
-    - title: Audite as operações de implantação local do NetApp Console
-      url: "/task-audit-console-activity.html"
+    - title: Atualize a implantação local do NetApp Console
+      url: "/task-upgrade-console-local.html"
+    - title: Manter a VM de implantação local do NetApp Console
+      url: "/task-console-local-vm-config.html"
+    - title: Aumente o tamanho da VM de implantação local do NetApp Console
+      url: "/task-console-local-increase-vm-size.html"
     - title: Gerencie licenças na implantação local do NetApp Console
       url: "/task-manage-licenses.html"
-    - title: Manter o NetApp Console
-      entries:
-      - title: Manutenção da VM do NetApp Console
-        url: "/task-console-local-vm-config.html"
-    - title: Gerenciar usuários e acessos
-      entries:
-      - title: Gerenciar o acesso dos membros (centrado no membro)
-        url: "/task-iam-manage-roles.html"
-      - title: Gerenciar atribuições de acesso à frota (centrado na frota)
-        url: "/task-iam-users-fleets-assign.html"
-      - title: Gerenciar a segurança dos membros
-        url: "/task-manage-member-security.html"
+    - title: Pesquise, rastreie e exporte logs de auditoria na implantação local do
+        NetApp Console
+      url: "/task-audit-console-activity.html"
   - title: Referência
     entries:
-    - title: NetApp Console API de implantação local
-      entries:
-      - title: IDs da organização e da frota
-        url: "/task-iam-rename-organization.html"
-      - title: Referência da API de implantação local do console
-        url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: Referência da API de implantação local do console
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
     - title: Provedores e modelos de LLM suportados
       url: "/reference-llm-supported-models.html"
-    - title: Operações do assistente do NetApp Console suportadas
-      url: "/reference-console-assistant-operations.html"
+    - title: Ações, serviços e colunas de auditoria
+      url: "/reference-audit-actions-services.html"
     - title: Referência de alertas do ONTAP
       url: "/reference-ontap-alerts.html"
+    - title: Referência de alertas do E-Series
+      url: "/reference-e-series-alerts.html"
+    - title: Referência de alertas do StorageGRID
+      url: "/reference-storagegrid-alerts.html"
+    - title: Referência de alertas da VM de implantação local do console
+      url: "/reference-vm-alerts.html"
     - title: Categorias de conformidade de segurança de cluster
       url: "/reference-cluster-compliance-categories.html"
     - title: Categorias de conformidade de segurança de Storage VMs
       url: "/reference-svm-compliance-categories.html"
+    - title: Dados históricos importados do Active IQ Unified Manager
+      url: "/reference-aiqum-metrics-mapping.html"
   - title: Conhecimento e suporte
     entries:
     - title: Obtenha ajuda

@@ -16,6 +16,8 @@ summary: Após se inscrever na implantação local do NetApp Console, você pode
 [role="lead"]
 Você pode acessar a NetApp Console implantação local depois que o administrador da sua organização convidar você para sua conta de usuário da organização na implantação local do Console. Para fazer login, você usa o endereço de e-mail associado ao seu login.
 
+Se você for o primeiro usuário a fazer login em uma nova implantação, receberá automaticamente as funções de *Administrador da organização* e *Administrador de operações do console*, e nenhuma outra link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Aprenda o que o primeiro usuário pode fazer"].
+
 Se você fizer login, mas não visualizar nenhum recurso, entre em contato com o administrador da sua organização. link:task-user-settings.html#contact-admin["Entre em contato com o administrador da sua organização"].
 
 .Passos

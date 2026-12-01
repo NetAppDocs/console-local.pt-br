@@ -1,0 +1,147 @@
+---
+sidebar: sidebar 
+permalink: task-ontap-upgrades-monitor.html 
+keywords: ontap upgrade, fleet upgrade, upgrade readiness, upgrade status, upgrade history, vulnerabilities, cve, netapp console local 
+summary: Monitore a conformidade da versão do ONTAP, a exposição a vulnerabilidades, a prontidão para atualização e o progresso da atualização em toda a sua frota na implantação local do NetApp Console. 
+---
+= Monitore a prontidão e o status da atualização do ONTAP na implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Monitore a conformidade da versão do ONTAP, a exposição a vulnerabilidades e a prontidão e o progresso da atualização em toda a sua frota na implantação local do NetApp Console.
+
+
+NOTE: Esta documentação sobre upgrades do ONTAP na implantação local do NetApp Console é fornecida como uma prévia de tecnologia. Com esta oferta de prévia, NetApp reserva-se o direito de modificar os detalhes, o conteúdo e o cronograma da oferta antes da General Availability.
+
+
+
+[[view-the-upgrades-dashboard]]
+== Veja o painel de atualizações
+
+Use o painel de atualizações para ter uma visão de triagem diária da situação de atualização da sua frota.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Atualizações > Dashboard*.
+. No seletor de escopo *Fleet*, escolha *All fleets* ou uma frota específica.
+. Consulte os cartões *Prontidão*, *Vulnerabilidades* e *Atualizações em andamento* para obter um resumo dos sistemas prontos para atualização, sistemas bloqueados, CVEs em aberto e atualizações em andamento ou pausadas.
+. Analise os cartões de resumo por frota para verificar a proporção de prontidão para atualização, a contagem de vulnerabilidades críticas e a contagem de atualizações em andamento de cada frota.
+. Consulte a seção *Vulnerabilidades* para obter um resumo de toda a frota sobre as CVEs abertas, as frotas e os sistemas afetados e a análise da gravidade.
+. Analise os gráficos de distribuição da versão do ONTAP e de hardware para ver como as versões e os modelos de hardware estão distribuídos em sua frota.
+
+
+
+
+[[review-upgrade-readiness]]
+== Analisar a prontidão para a atualização
+
+Use a guia "Readiness" para ver quais sistemas estão prontos para upgrade e quais estão bloqueados.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Upgrades > ONTAP Inventory*.
+. No seletor de escopo *Fleet*, escolha *All fleets* ou uma frota específica.
+. Selecione a aba *Readiness*.
+. Em *Visualizar por*, escolha *Sistemas* para ver a prontidão por sistema, ou *ID da CVE* para ver cada CVE aberta com seu comunicado, gravidade, as versões em que foi corrigida e o número de sistemas e nós afetados. Expanda uma CVE para ver os sistemas afetados e uma versão de destino filtrada para exibir apenas as versões que resolvem essa CVE.
+. Analise as colunas *Vulnerabilidades*, *Versão atual* e *Versão de destino* para cada sistema.
+. Verifique a coluna *Prontidão para atualização*. Um sistema mostra *Pronto* se não houver problemas de prontidão pendentes, ou *Bloqueado* se houver problemas que precisem ser resolvidos antes que você possa incluí-lo em uma atualização.
++
+
+NOTE: Não é possível selecionar um sistema bloqueado para atualização até que seus problemas de prontidão sejam resolvidos.
+
+
+
+
+
+[[review-a-systems-upgrade-details]]
+== Analise os detalhes da atualização de um sistema
+
+Selecione o nome de um sistema na tabela de prontidão para analisar com mais detalhes sua prontidão para atualização, vulnerabilidades e histórico de atualizações.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Upgrades > ONTAP Inventory*.
+. Selecione a aba *Readiness*.
+. Selecione o nome do sistema que deseja analisar.
+. Analise o resumo da *Versão atual*, *Preparação para atualização*, *Vulnerabilidades* e *Última atualização* do sistema.
+. Selecione a aba *Preparação para atualização*, *Vulnerabilidades* ou *Histórico de atualizações* para obter mais detalhes.
+. Opcionalmente, selecione *Executar verificação prévia* para validar a prontidão do sistema para atualização sem planejar uma atualização.
+
+
+
+
+[[upgrade-a-single-system]]
+== Atualizar um único sistema
+
+Atualize um único sistema diretamente da guia Readiness.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Upgrades > ONTAP Inventory*.
+. Selecione a aba *Readiness*.
+. Para o sistema que você deseja atualizar, selecione a *Versão de destino* que deseja usar. A versão recomendada é selecionada por padrão.
++
+
+TIP: Selecione *Ver benefícios* para comparar as opções de versão de destino com mais detalhes. O painel exibe um resumo dos principais recursos de cada versão e uma guia *Impacto nas vulnerabilidades*, mostrando quais riscos cada versão resolve, além de um botão *Planejar atualização* para que você possa escolher uma versão e iniciar o planejamento no mesmo painel.
+
+. Selecione a caixa de seleção do sistema.
+. Selecione *Atualização do plano*.
+. A implantação local do Console executa a validação de pré-verificação na versão de destino selecionada e abre um painel com os resultados.
++
+** Se não houver problemas, selecione *Upgrade*.
+** Caso sejam encontrados avisos, revise cada aviso, os nós afetados e a área de impacto, em seguida, selecione *Atualizar com avisos* para prosseguir ou *Fechar* para cancelar e resolver os avisos primeiro.
++
+
+NOTE: Sistemas bloqueados não podem ser selecionados para uma atualização de forma alguma, portanto a validação prévia apenas exibe avisos, não bloqueios, nesta etapa. Resolva os bloqueios de um sistema antes que ele se torne selecionável. <<review-upgrade-readiness,Saiba mais>>.
+
+
+
+. Na página *Upload image*, edite opcionalmente o *Upgrade name* padrão.
+. Em *imagens do ONTAP*, forneça uma URL de imagem hospedada por você para a versão de destino do sistema. Se a origem da imagem exigir autenticação, ative *autenticação da origem da imagem* e forneça as credenciais.
+. Selecione *Next*.
+
+
+Para acompanhar o progresso da atualização, acesse a aba *Atualização em andamento*. <<monitor-upgrades-in-progress,Aprenda como monitorar atualizações em andamento>>.
+
+
+
+[[monitor-upgrades-in-progress]]
+== Monitore as atualizações em andamento
+
+Use a aba Atualização em andamento para acompanhar o status das atualizações que estão em execução ou pausadas.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Upgrades > ONTAP Inventory*.
+. Selecione a aba *Atualização em andamento*.
+. Em *Agrupar por*, escolha *Sistemas* para ver o progresso por sistema, ou *Nome da atualização* para ver o progresso agrupado por plano de atualização.
+. Consulte a coluna *Status* para verificar a fase atual de cada sistema, como o download da imagem de atualização ou a instalação do ONTAP. Uma atualização pausada mostra em qual fase ela foi interrompida, como verificações prévias ou verificações posteriores.
+. Se a coluna *Problemas* exibir um aviso ou erro, selecione *Exibir* para revisar os detalhes.
+
+
+
+
+[[review-upgrade-history]]
+== Analisar histórico de atualizações
+
+Use a aba Histórico de atualizações para revisar o resultado das atualizações concluídas e com falha.
+
+.Passos
+. Selecione *Storage > Fleets*.
+. Selecione *Upgrades > ONTAP Inventory*.
+. Selecione a aba *Histórico de atualizações*.
+. Verifique a coluna *Status* para obter informações sobre o resultado da atualização de cada sistema.
+. Se a coluna *Problemas* mostrar um erro, revise a mensagem ou selecione *Exibir* para obter mais detalhes.
+. Nos detalhes do problema, selecione *Executar verificação prévia* para revalidar a prontidão, ou *Prosseguir com avisos* para continuar a atualização apesar de quaisquer avisos restantes.
+
+
+.Informações relacionadas
+* link:concept-ontap-upgrades.html["Saiba mais sobre as atualizações do ONTAP"]
+* link:reference-ontap-upgrade-status.html["Saiba mais sobre os valores de status de atualização do ONTAP"]
+

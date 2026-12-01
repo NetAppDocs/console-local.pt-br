@@ -36,8 +36,8 @@ Quando os usuários (ou a automação) provisionam um volume ou LUN usando uma c
 Você precisa ter a função de Organization admin, Folder admin ou fleet admin para adicionar uma classe de armazenamento.
 
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Classes de armazenamento*.
+. Selecione *Armazenamento > Classes de armazenamento*.
+. Selecione *Visão geral*.
 . Selecione *Add*.
 . Em *Informações básicas*, insira o seguinte:
 +
@@ -58,9 +58,9 @@ Você precisa ter a função de Organization admin, Folder admin ou fleet admin 
 Você precisa ter a função de administrador da organização, da pasta ou da frota para personalizar uma classe de armazenamento existente.
 
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Classes de armazenamento*.
-. Para a classe de armazenamento que você deseja personalizar, selecione *…* e, em seguida, selecione *Duplicar*.
+. Selecione *Armazenamento > Classes de armazenamento*.
+. Selecione *Visão geral*.
+. Para a classe de armazenamento que você deseja personalizar, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"] e, em seguida, selecione *Duplicar*.
 . Em *Informações básicas*, atualize o seguinte conforme necessário:
 +
 ** *Nome da classe de armazenamento*: insira um nome exclusivo para a classe de armazenamento.
@@ -80,9 +80,9 @@ Você precisa ter a função de administrador da organização, da pasta ou da f
 Você precisa ter a função de administrador da organização, da pasta ou da frota para editar uma classe de storage definida pelo usuário.
 
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Classes de armazenamento*.
-. Para a storage class que você deseja editar, selecione *…* e depois selecione *Editar*.
+. Selecione *Armazenamento > Classes de armazenamento*.
+. Selecione *Visão geral*.
+. Na classe de armazenamento que você deseja editar, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"] e, em seguida, selecione *Editar*.
 . Em *Informações básicas*, edite o seguinte conforme necessário:
 +
 ** *Nome da classe de armazenamento*: insira um nome exclusivo para a classe de armazenamento.
@@ -102,9 +102,9 @@ Você precisa ter a função de administrador da organização, da pasta ou da f
 Você precisa ter a função de Organization admin, Folder admin ou fleet admin para excluir uma classe de armazenamento definida pelo usuário.
 
 .Passos
-. Selecione *Storage > Management*.
-. Selecione *Classes de armazenamento*.
-. Para a classe de armazenamento que você deseja excluir, selecione *…* e depois selecione *Excluir*.
+. Selecione *Armazenamento > Classes de armazenamento*.
+. Selecione *Visão geral*.
+. Para a classe de armazenamento que você deseja excluir, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"] e, em seguida, selecione *Excluir*.
 . Selecione *Delete*.
 +
 Observe que esta ação não pode ser desfeita. Se você excluir uma classe de armazenamento que esteja em uso, quaisquer volumes ou LUNs provisionados com essa classe continuarão a operar, mas não estarão mais associados à classe excluída.

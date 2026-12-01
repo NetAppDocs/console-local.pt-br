@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: Saiba mais sobre as opções de segurança disponíveis na implantação local do NetApp Console, incluindo integração com o Active Directory e autenticação multifator. 
+summary: Saiba como os certificados HTTPS, a integração com o Active Directory e a autenticação multifator protegem o acesso à implantação local do NetApp Console. 
 ---
 = Saiba mais sobre o acesso seguro ao NetApp Console implantação local
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: Saiba mais sobre as opções de segurança disponíveis na implantaçã
 
 
 [role="lead"]
-NetApp A implantação local do NetApp Console oferece várias camadas de segurança para proteger seu ambiente de gerenciamento de storage e controlar quem pode acessá-lo.
+Utilize as camadas de segurança na implantação local do NetApp Console para proteger seu ambiente de gerenciamento de storage e controlar quem pode acessá-lo.
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== Use um certificado HTTPS assinado por uma CA para acesso ao Console
+
+A implantação local do NetApp Console usa um certificado autoassinado para acesso HTTPS por padrão. Se sua organização exigir um certificado assinado por uma Autoridade Certificadora (CA), você pode instalar um ou renovar um certificado existente.
+
+link:task-install-ca-cert.html["Instale ou renove um certificado HTTPS assinado por uma Autoridade Certificadora (CA)"].
 
 
 
@@ -56,4 +65,10 @@ Utilize o controle de acesso baseado em funções para definir o que cada membro
 
 Monitore toda a atividade do usuário (incluindo usuários de API e contas de serviço) na implantação local do NetApp Console para fins de conformidade e investigações de segurança.
 
+Use webhooks para enviar registros de auditoria para aplicativos externos configurados para notificar sua equipe ou iniciar fluxos de trabalho de acompanhamento.
+
 link:task-audit-console-activity.html["Visualizar registros de auditoria para implantação local do NetApp Console"].
+
+Se sua função permitir que você visualize a página Audit, encontre os fluxos de trabalho do assistente do Console e revise as recomendações do sistema. link:task-audit-console-activity.html#review-console-assistant-workflows["Analisar fluxos de trabalho do assistente do Console"].
+
+link:reference-audit-actions-services.html["Saiba mais sobre os serviços, ações e colunas na página Auditoria"].

@@ -1,0 +1,73 @@
+---
+sidebar: sidebar 
+permalink: task-iam-activate-local-admin-account.html 
+keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment 
+summary: Ative o usuário administrador local para acesso de emergência à implantação local do NetApp Console quando o Active Directory estiver indisponível ou nenhum administrador da organização estiver disponível. 
+---
+= Habilite o usuário administrador local para a implantação local do NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Habilite o usuário administrador local para manter o acesso de emergência à implantação local do NetApp Console quando o Active Directory estiver indisponível ou não restar nenhum administrador da organização.
+
+O usuário administrador local é uma conta incorporada que está desativada por padrão. Qualquer pessoa que tenha a senha dessa conta pode gerenciar sua organização quando o Active Directory estiver indisponível, portanto armazene a senha em local seguro e use contas de diretório para acesso de rotina.
+
+
+NOTE: Não é possível usar autenticação multifator com o usuário administrador local nem atribuir funções adicionais a ele.
+
+
+
+[[permissions-of-the-local-admin-user]]
+== Permissões do usuário administrador local
+
+O usuário administrador local possui permissões limitadas. Ele pode adicionar e gerenciar usuários, incluindo adicionar ou excluir funções para usuários.
+
+
+
+[[enable-the-local-admin-user]]
+== Ative o usuário administrador local
+
+Defina uma senha para o usuário administrador local para disponibilizar a conta incorporada para acesso em caso de emergência.
+
+.Funções de acesso necessárias
+Superadministrador ou administrador da organização.
+
+.Passos
+. Selecione *Administração > Identidade e acesso*.
+. Selecione *Members*.
+. No banner que diz *Usuário administrador local não está habilitado*, selecione *Habilitar*.
+. Na caixa de diálogo *Ativar usuário administrador local*, insira uma senha para o usuário `localadmin` e confirme-a.
+. Selecione *Enable*.
++
+O usuário administrador local aparece na lista de usuários com o tipo de usuário *Local*.
+
+
+
+.Depois que você terminar
+* link:task-iam-manage-members-permissions.html["Aprenda como adicionar membros e atribuir funções"].
+* link:task-iam-active-directory-integrate.html["Aprenda como integrar com o Active Directory"].
+
+
+
+
+[[update-the-local-admin-user-password]]
+== Atualize a senha do usuário administrador local
+
+Altere a senha do usuário administrador local para que apenas as pessoas que no momento precisam de acesso de emergência possam usar a conta.
+
+.Funções de acesso necessárias
+Superadministrador ou administrador da organização. Além disso, você pode atualizar a senha do usuário administrador local se estiver conectado com a própria conta.
+
+.Passos
+. Selecione *Administração > Identidade e acesso*.
+. Selecione *Members*.
+. Na lista de usuários, localize o usuário administrador local, selecione o menu de ações image:icon-action.png["Um ícone que consiste em três pontos lado a lado"], e, em seguida, selecione *Alterar senha*.
+. Digite uma nova senha para o usuário administrador local e confirme-a.
+. Selecione *Salvar*.
+
