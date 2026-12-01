@@ -23,6 +23,7 @@ Decida quais recursos transferir do Active IQ Unified Manager (Unified Manager) 
 
 * Um usuário com a função de Super admin ou Console operations admin pode executar uma migração. link:task-aiqum-migrate-console.html#before-you-begin["Aprenda como conseguir a função de que você precisa"].
 * A implantação do console local oferece suporte à migração do Unified Manager 9.13 ou posterior e à migração de clusters que executam o ONTAP 9.12 ou posterior.
+* O número de sistemas no Unified Manager deve estar abaixo do limite para o tamanho da sua implantação local do Console. link:task-console-local-increase-vm-size.html["Saiba mais sobre os tamanhos de implantação"].
 
 
 
