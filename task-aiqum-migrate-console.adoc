@@ -16,7 +16,7 @@ summary: Migre clusters, usuários, configurações de servidor e níveis de ser
 [role="lead"]
 Migre seus clusters, usuários, configurações do servidor de diretório e do servidor de e-mail, bem como os níveis de serviço de desempenho do Active IQ Unified Manager (Unified Manager) para a implantação local do NetApp Console, para que você possa gerenciá-los em um único local. Após a migração ser concluída com sucesso, importe 90 dias de histórico de capacidade e desempenho para manter seus dados de tendências.
 
-.Funções necessárias
+.Funções de acesso necessárias
 Superadministrador ou administrador de operações do console. link:reference-iam-console-operations-roles.html["Saiba mais sobre as funções de operações do Console"].
 
 

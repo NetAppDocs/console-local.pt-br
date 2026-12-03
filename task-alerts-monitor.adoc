@@ -18,7 +18,7 @@ Monitore e investigue alertas na implantação local do NetApp Console para mant
 
 Visualize alertas ativos em toda a sua organização ou em uma frota específica, priorize-os por gravidade e área de impacto e investigue as causas principais para resolver problemas antes que eles escalem. Quando um alerta inclui a opção *Revisar e corrigir*, você pode passar da investigação diretamente para a correção.
 
-.Função de acesso necessária
+.Funções de acesso necessárias
 Todas as funções. Os alertas são exibidos apenas para recursos que você está autorizado a visualizar. Se você não vir um recurso na lista de recursos disponíveis, você não tem permissão para visualizar os alertas dele. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 
 Para os alertas do ONTAP, você pode acessar ferramentas como o System Manager e o Workload Analyzer diretamente da página de Alertas para investigar e resolver problemas.

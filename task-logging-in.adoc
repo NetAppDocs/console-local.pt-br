@@ -26,17 +26,14 @@ Se você fizer login, mas não visualizar nenhum recurso, entre em contato com o
 . Dependendo do método de autenticação associado ao seu login, você será solicitado a inserir suas credenciais.
 +
 ** Uma conta da NetApp Console usando seu endereço de e-mail e uma senha
-
-
 +
 [NOTE]
 ====
-** Se a autenticação multifator (MFA) estiver ativada: após inserir sua senha, você será solicitado a inserir um código TOTP (do seu aplicativo autenticador) ou usar um código de recuperação.
-** Se você estiver fazendo login com códigos de recuperação, use-os na ordem exibida na interface do usuário durante a solicitação do código de recuperação.
+*** Se a autenticação multifator (MFA) estiver ativada: após inserir sua senha, você será solicitado a inserir um código TOTP (do seu aplicativo autenticador) ou usar um código de recuperação.
+*** Se você estiver fazendo login com códigos de recuperação, use-os na ordem exibida na interface do usuário durante a solicitação do código de recuperação.
 
 
 ====
-+
 ** Uma conta do Active Directory usando seu endereço de e-mail e senha
 
 

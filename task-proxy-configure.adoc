@@ -32,8 +32,8 @@ Confirme se o tipo de proxy, o protocolo e o local de hospedagem são compatíve
 
 * Servidores proxy transparentes
 * Servidores proxy explícitos
-* HTTP e HTTPS.
-* O servidor proxy pode estar localizado na nuvem ou na sua rede.
+* HTTP e HTTPS
+* Servidores proxy na nuvem ou na sua rede
 
 
 
@@ -53,21 +53,18 @@ Direcione o tráfego de internet de saída da implantação local do Route Conso
 .. Especifique o servidor proxy HTTP e a porta.
 .. Faça o upload de um arquivo de certificado no formato PEM, caso seja exigido pelo servidor proxy.
 .. Especifique um nome de usuário e uma senha se o servidor exigir autenticação básica.
-
-
 +
 Observe o seguinte:
 
 +
-+
-
-+
-** O usuário pode ser um usuário local ou um usuário de domínio.
-** Para um usuário de domínio, você deve inserir o código ASCII para \ da seguinte forma: nome-do-domínio%92nome-do-usuário
+*** O usuário pode ser um usuário local ou um usuário de domínio.
+*** Para um usuário de domínio, você deve inserir o código ASCII para \ da seguinte forma: nome-do-domínio%92nome-do-usuário
 +
 Por exemplo: netapp%92proxy
 
-** O Console não suporta senhas que incluam o caractere @.
+*** A implantação local do console não oferece suporte a senhas que incluam o caractere @.
+
+
 
 
 . Se você selecionou proxy transparente como o tipo de proxy:

@@ -21,7 +21,7 @@ Você também pode enviar mensagens do AutoSupport manualmente, conforme necess�
 
 NOTE: A implantação local do Console habilita o AutoSupport automaticamente. Use esta tarefa para revisar a configuração ou alterar quando as mensagens são enviadas.
 
-.Funções necessárias
+.Funções de acesso necessárias
 Superadministrador ou administrador de operações do console. link:reference-iam-console-operations-roles.html["Saiba mais sobre as funções de operações do Console"].
 
 .Antes de começar

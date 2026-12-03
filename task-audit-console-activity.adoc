@@ -16,7 +16,7 @@ summary: Pesquise logs de auditoria, revise solicitações de API e fluxos de tr
 [role="lead"]
 Descubra quem alterou recursos na implantação local do NetApp Console pesquisando, rastreando, baixando e exportando logs de auditoria para dar suporte a investigações de incidentes e revisões de conformidade.
 
-.Funções necessárias
+.Funções de acesso necessárias
 Superadministrador, administrador da organização, administrador de pasta ou frota, analista de suporte operacional, supervisualizador ou visualizador da organização. link:reference-iam-predefined-roles.html["Saiba mais sobre funções de acesso"].
 
 

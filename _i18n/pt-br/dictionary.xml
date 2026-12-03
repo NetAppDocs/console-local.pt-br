@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">Confirme se o tipo de proxy, o protocolo e o local de hospedagem são compatíveis para planejar a conectividade de saída para a implantação local do Console.</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">Servidores proxy transparentes</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">Servidores proxy explícitos</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP e HTTPS.</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">O servidor proxy pode estar localizado na nuvem ou na sua rede.</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">Direcione o tráfego de internet de saída da implantação local do Route Console por meio do proxy da sua organização para atender às políticas de rede que exigem acesso por proxy.</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">Selecione um tipo de proxy. Você pode escolher entre explícito ou transparente. O tipo que você escolher determina as etapas de configuração subsequentes.</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">Especifique um nome de usuário e uma senha se o servidor exigir autenticação básica.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">Para um usuário de domínio, você deve inserir o código ASCII para \ da seguinte forma: nome-do-domínio%92nome-do-usuário</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">Por exemplo: netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">O Console não suporta senhas que incluam o caractere @.</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">Se você selecionou proxy transparente como o tipo de proxy:</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Faça o upload de um arquivo de certificado no formato PEM para o servidor proxy transparente.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Atualize o servidor proxy usado para a implantação local do Console</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">Saiba mais sobre o acesso de saída necessário</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">Configure o seu proxy para permitir o tráfego da implantação local do Console para os endpoints de que ele precisa, como<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> e<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block> para AutoSupport. <block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>.</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">Configurar um proxy explícito ou transparente para a implantação local do NetApp Console</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP e HTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">Servidores proxy na nuvem ou na sua rede</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">A implantação local do console não oferece suporte a senhas que incluam o caractere @.</block>
 </blocks>
