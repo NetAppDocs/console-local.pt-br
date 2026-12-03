@@ -26,6 +26,7 @@ Use as atualizações do ONTAP na implantação local do Console para:
 * Veja a distribuição da versão do ONTAP e a prontidão para atualização em todos os sistemas da sua frota.
 * Identificar quais sistemas estão expostos a vulnerabilidades conhecidas (CVEs) e quantos sistemas ou frotas são afetados.
 * Antes de atualizar, verifique a prontidão para upgrade de cada sistema e resolva qualquer bloqueio.
+* Atualize um ou mais sistemas simultaneamente, com até 10 atualizações de sistema em paralelo.
 * Acompanhe o status das atualizações em andamento e revise o histórico de atualizações.
 
 

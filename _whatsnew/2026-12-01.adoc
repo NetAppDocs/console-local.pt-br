@@ -188,7 +188,7 @@ Agora você pode revisar os grupos de alertas que você pode corrigir diretament
 
 ==== Planeje e monitore as atualizações do ONTAP
 
-Agora você pode visualizar a prontidão para atualização de toda a frota, a exposição a CVEs e a distribuição da versão do ONTAP no painel de Atualizações, além de planejar atualizações de sistemas individuais com verificações prévias e posteriores automatizadas. Acompanhe as atualizações em andamento e revise o histórico de atualizações em toda a sua frota. As atualizações do ONTAP são uma prévia tecnológica na implantação local do NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Saiba mais sobre as atualizações do ONTAP"^] e https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Saiba mais sobre como monitorar atualizações"^].
+Agora você pode visualizar a prontidão para atualização de toda a frota, a exposição a CVEs e a distribuição da versão do ONTAP no painel Upgrades, além de planejar atualizações para até 10 sistemas em paralelo, com verificações prévias e posteriores automatizadas. Acompanhe as atualizações em andamento e revise o histórico de atualizações em toda a sua frota. As atualizações do ONTAP são uma prévia tecnológica na implantação local do NetApp Console https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Saiba mais sobre as atualizações do ONTAP"^] e https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Saiba mais sobre como monitorar atualizações"^].
 
 
 
