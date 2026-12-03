@@ -26,10 +26,10 @@ A implantação local do NetApp Console cria uma frota padrão quando você cria
 [[using-folders-and-fleets-to-organize-resources]]
 == Utilizando pastas e frotas para organizar recursos
 
-Pastas e frotas são os dois elementos fundamentais que você usa para moldar sua organização de forma que ela reflita a maneira como suas equipes realmente trabalham. Por exemplo, uma pasta por região, com uma frota de produção e uma de desenvolvimento dentro de cada uma.
+Pastas e frotas são os dois elementos fundamentais que você usa para moldar sua organização de forma que ela reflita a maneira como suas equipes realmente trabalham. Por exemplo, você pode criar uma pasta por região, com uma frota de produção e uma frota de desenvolvimento dentro de cada uma.
 
 * As pastas agrupam frotas relacionadas e oferecem suporte à administração delegada e à herança de funções.
-* As frotas são onde você associa recursos para gerenciamento e como você concede acesso operacional aos usuários.
+* As frotas são o local em que você associa recursos para gerenciamento e concede aos usuários acesso operacional.
 
 
 Você pode criar pastas e frotas primeiro e adicionar recursos e acesso de membros depois. Isso permite que você planeje sua hierarquia de recursos antes de adicionar usuários e recursos na implantação local do Console. Se sua estrutura já estiver definida, você pode adicionar recursos e atribuir acesso ao criar a frota. Você pode atualizar as frotas a qualquer momento.

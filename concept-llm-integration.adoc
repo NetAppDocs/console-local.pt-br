@@ -30,10 +30,10 @@ A implantação local no NetApp Console envia solicitações LLM somente para o 
 
 Ao ativar a integração com o LLM, a implantação local do Console fornece esses recursos por meio do assistente do Console:
 
-* *Provisionamento de storage* Descreva os requisitos da carga de trabalho em linguagem simples. A implantação local do Console recomenda um plano com base nas suas classes de storage. Você escolhe se deseja revisar o volume antes de ele ser criado ou se deseja deixar a alteração ser executada.
-* *Métricas e análises* Faça perguntas sobre capacidade de storage, desempenho e outras métricas compatíveis no estado atual da sua frota. Esta funcionalidade é somente leitura.
-* *Gerenciamento do ONTAP* Peça ao assistente para visualizar ou executar operações de gerenciamento suportadas em sistemas ONTAP registrados.
-* *Pesquisa e orientação* Faça perguntas sobre seu ambiente de storage ou administração do ONTAP. A implantação local do NetApp Console retorna respostas contextuais da documentação e do estado atual da frota.
+* *Provisionamento de armazenamento*: descreva os requisitos da carga de trabalho em linguagem simples. A implantação local no console recomenda um plano com base nas suas classes de armazenamento. Você escolhe se deseja revisar o volume antes de ele ser criado ou se deseja deixar a alteração ser executada.
+* *Métricas e análises*: faça perguntas sobre capacidade de storage, desempenho e outras métricas compatíveis no estado atual da sua frota. Esse recurso é somente leitura.
+* *Gerenciamento do ONTAP*: solicite ao assistente que visualize ou execute operações de gerenciamento compatíveis em sistemas ONTAP registrados.
+* *Pesquisa e orientação*: faça perguntas sobre seu ambiente de storage ou a administração do ONTAP. A implantação local do console retorna respostas contextuais da documentação e do estado atual da frota.
 
 
 
