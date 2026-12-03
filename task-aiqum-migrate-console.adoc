@@ -40,7 +40,7 @@ Reúna os seguintes detalhes para que você possa conectar a implantação local
 
 Certifique-se de que a implantação local do Console possa acessar sua instância do Unified Manager e seus clusters.
 
-Certifique-se de que o número de sistemas no Unified Manager esteja abaixo do limite para o tamanho da sua implantação local do Console link:task-console-local-increase-vm-size.html["Saiba mais sobre os tamanhos de implantação"].
+Certifique-se de que os sistemas já implantados localmente no Console, além dos sistemas que você selecionar para migrar, estejam abaixo do limite para o tamanho da sua implantação: menos de 10 para Pequeno, menos de 40 para Médio e menos de 80 para Grande (Prévia). link:task-console-local-increase-vm-size.html["Saiba mais sobre os tamanhos de implantação"].
 
 A implantação do console local oferece suporte à migração do Unified Manager 9.13 ou posterior e à migração de clusters que executam o ONTAP 9.12 ou posterior.
 
@@ -74,7 +74,7 @@ A implantação local do console se conecta ao Unified Manager e descobre os rec
 +
 Se a descoberta falhar e você sair do assistente, selecione *Redescobrir* para a execução na tabela *Migração* para descobrir os recursos novamente.
 
-. Na página *Revisar e validar recursos*, revise cada seção e atualize as seleções conforme necessário. Por padrão, a implantação local do Console seleciona todos os recursos elegíveis. Se o número de sistemas no Unified Manager atingir o limite para o tamanho da sua implantação local do Console, o assistente exibirá um erro.
+. Na página *Review and validate resources*, revise cada seção e atualize as seleções conforme necessário. Por padrão, o Console local deployment seleciona todos os recursos qualificados. Se os sistemas já no Console local deployment, somados aos sistemas que você selecionar, atingirem o limite do tamanho da sua implantação, a seção *Clusters* mostrará um erro e bloqueará *Validate* e *Next*. Desmarque a caixa de seleção dos clusters até que o total fique abaixo do limite e, em seguida, selecione *Validate*.
 +
 .. Em *Clusters*, insira a senha de administrador do ONTAP para cada cluster que você deseja migrar. O nome de usuário padrão é  `admin`. Se o nome de usuário estiver vazio, insira-o. Desmarque a caixa de seleção de qualquer cluster que você não queira migrar.
 +
