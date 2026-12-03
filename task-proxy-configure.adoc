@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: Configure um servidor proxy explícito ou transparente para a implantação local do NetApp Console, a fim de rotear o tráfego de saída da internet por meio de um proxy. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: Configure um servidor proxy explícito ou transparente para a implantação local do NetApp Console, para rotear o tráfego de saída da internet, incluindo AutoSupport, por meio de um proxy. 
 ---
 = Configure a implantação local do NetApp Console para usar um servidor proxy
 :hardbreaks:
@@ -19,6 +19,10 @@ Configure um servidor proxy explícito ou transparente para a implantação loca
 .Funções de acesso necessárias
 Superadministrador, administrador da organização ou administrador de operações do Console. link:reference-iam-console-operations-roles.html["Saiba mais sobre as funções de operações do Console"].
 
+.Antes de começar
+* Configure o seu proxy para permitir o tráfego da implantação local do Console para os endpoints de que ele precisa, como `https://support.netapp.com` e `https://mysupport.netapp.com` para AutoSupport. link:reference-ports-on-prem.html#required-outbound-access["Saiba mais sobre o acesso de saída necessário"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Confirme se o tipo de proxy, o protocolo e o local de hospedagem são compatíve
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== Habilite um servidor proxy explícito para a implantação local do NetApp Console
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== Configurar um proxy explícito ou transparente para a implantação local do NetApp Console
 
 Direcione o tráfego de internet de saída da implantação local do Route Console por meio do proxy da sua organização para atender às políticas de rede que exigem acesso por proxy.
 
