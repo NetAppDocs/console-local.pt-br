@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">Utilize o inventário para monitorar a integridade da frota e investigar recursos de storage na implantação local do NetApp Console.</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">Monitore frotas usando o inventário na implantação local do NetApp Console</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">Acessar inventário</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">Você pode acessar o *Inventário* em diversas áreas da implantação local do NetApp Console, incluindo:</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">A página inicial</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">Páginas de visão geral da frota</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">Cartões de saúde da frota e visualizações de inventário relacionadas</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">Dependendo de onde você inserir *Inventory*, o escopo exibido pode ser no nível da organização ou no nível da frota.</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">Visualizações de inventário</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">O *Inventário* oferece múltiplas visualizações que ajudam você a analisar diferentes aspectos do seu ambiente de storage.</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">Visualize a utilização da capacidade e identifique sistemas, volumes e outros objetos de storage que consomem recursos de storage.</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">Insira o intervalo de tempo que abrange o período em que o alerta foi acionado, depois selecione *Analisar* para visualizar os resultados da análise. <block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">Exportar alertas para CSV</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">Exporte a lista de alertas na implantação local do NetApp Console para um arquivo CSV para análise ou geração de relatórios offline. A exportação reflete o escopo atual (organização ou frota), o texto da pesquisa e os filtros.</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">Selecione *Saúde &gt; Alertas* e, em seguida, selecione a guia *Alertas*.</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">Defina o escopo (organização ou frota) e aplique quaisquer filtros ou texto de pesquisa que você quiser incluir na exportação.</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">Selecione o ícone de download para exportar a lista de alertas para um arquivo CSV.</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">Investigue o crescimento da capacidade e dos snapshots em um volume usando o Workload Analyzer para entender o espaço físico, a eficiência de storage e as tendências de reserva de snapshots.</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">Após configurar os canais de entrega de notificações, você pode configurar as regras de notificação e atribuí-las a diferentes canais <block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>.</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">Configurar um servidor de e-mail</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">Ao configurar um servidor de e-mail, a implantação local do Console envia notificações, alertas e convites de usuários por meio dele. A implantação local do Console é compatível com servidores de e-mail SMTP, que podem ser seu servidor de e-mail corporativo existente ou um serviço de e-mail de terceiro.</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">Selecione *Administração &gt; Console*.</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">Selecione *Configuração* para abrir a página de configurações do sistema.</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">Na seção *Servidor de e-mail*, selecione *Configurar*.</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">Insira os detalhes de conexão do seu servidor de e-mail:</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">Adicione um nome de remetente e um endereço de e-mail do remetente.</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">O *host SMTP*: nome do host ou endereço IP do seu servidor SMTP. Para vários servidores, insira o principal.</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">Configurar um webhook</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Após criar um webhook, os usuários com a função de administrador de armazenamento podem atribuí-lo a regras de alerta específicas. Por exemplo, eles podem enviar alertas críticos por e-mail enquanto enviam todos os alertas para uma ferramenta de monitoramento de terceiro por meio de um webhook.</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">Confirme se a implantação local do Console consegue alcançar o aplicativo receptor pela rede e colete o URL do endpoint, o método HTTP e quaisquer detalhes de autenticação ou certificado exigidos por esse aplicativo.</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">Na seção *Integração de Webhook*, selecione *Configurar*.</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">Insira os detalhes necessários para o webhook:</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Um nome descritivo para o webhook.</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">A URL do endpoint fornecida pelo aplicativo receptor.</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">Aprenda como enviar manualmente arquivos de log para compartilhar com o suporte da NetApp</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">Você também pode enviar mensagens do AutoSupport manualmente, conforme necessário. <block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>.</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">A implantação local do Console habilita o AutoSupport automaticamente. Use esta tarefa para revisar a configuração ou alterar quando as mensagens são enviadas.</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">Selecione *Administração &gt; Console* para visualizar a página de configurações de sistemas.</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">Selecione *Editar* no bloco *mensagens do AutoSupport* para abrir a página de configuração do AutoSupport.</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">Revise as configurações do AutoSupport.</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">Para alterar as configurações, atualize a caixa de seleção que ativa as mensagens AutoSupport ou o dia e a hora de enviá-las.</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">Selecione *Salvar* para salvar a configuração de AutoSupport.</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">Os webhooks também podem receber logs de auditoria. <block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>.</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">A implantação do console local não impõe controle de acesso aos endpoints do webhook. Qualquer usuário ou sistema que consiga acessar a URL do endpoint recebe o alerta ou os dados de auditoria. Certifique-se de que o acesso ao aplicativo receptor seja restrito a usuários autorizados por meio dos controles de acesso desse aplicativo.</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">As credenciais de webhook, como cabeçalhos de autenticação e tokens, são armazenadas no cofre de segredos da implantação local do Console. Somente usuários com a função Super admin ou Organization admin podem ver os valores das credenciais; outras funções veem apenas o nome do webhook, o endpoint e o status de entrega. A rotação de uma credencial de webhook é uma ação manual iniciada pelo administrador; a implantação local do Console não rotaciona credenciais automaticamente.</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*Descrição*: para que serve o webhook, como, por exemplo, para o encaminhamento de notificações ou de logs de auditoria.</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">Cada webhook configurado exibe o horário da última entrega bem-sucedida, a última falha com um resumo do erro e a taxa de sucesso de entrega nas últimas 24 horas, permitindo que você confirme se um webhook está funcionando sem sair da página Configuration.</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">Atualize o endpoint, o certificado, os cabeçalhos ou o formato de um webhook para que o aplicativo receptor continue recebendo logs de auditoria.</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">No final da linha do webhook, selecione o menu *...* e, em seguida, selecione *Editar destino*.</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">Alterar o URL do endpoint, o certificado, os cabeçalhos ou o formato.</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">Você pode gerar uma solicitação de assinatura de certificado (CSR) no Console ou instalar um certificado assinado por uma CA existente.</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">Gere uma CSR e instale um certificado assinado por uma CA</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">Ao gerar uma solicitação de assinatura de certificado (CSR) no Console, o Console armazena o par de chaves na implantação local e recupera a chave privada quando você instala o certificado.</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">Na página *Configuração*, selecione *Editar* no bloco *Certificado*.</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">Na página *Configurar certificado de segurança*, insira o nome do host ou DNS do host de implantação local do Console (seu Nome Comum) e selecione *Gerar CSR*.</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">O Console exibe uma solicitação de assinatura de certificado.</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">Use o CSR para enviar uma solicitação de certificado a uma CA.</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text">Siga os passos em <block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block> ou <block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block>.</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">Veja os detalhes do certificado assinado pela CA</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">Você pode visualizar os detalhes do certificado assinado pela Autoridade Certificadora (CA) para verificar a data de validade e outras informações relevantes.</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">Na página *Configuração*, selecione *Visualizar* no bloco *Certificado*.</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">Instale a implantação local do NetApp Console no VMware vCenter implantando o OVA a partir de um sistema local ou biblioteca de conteúdo.</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">Instale a implantação local do NetApp Console a partir de um OVA no VMware vCenter</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">Implante o NetApp Console local no VMware vCenter para manter as operações de gerenciamento de armazenamento dentro da infraestrutura da sua organização.</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">Servidores proxy transparentes</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">Servidores proxy explícitos</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">Direcione o tráfego de internet de saída da implantação local do Route Console por meio do proxy da sua organização para atender às políticas de rede que exigem acesso por proxy.</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">Selecione um tipo de proxy. Você pode escolher entre explícito ou transparente. O tipo que você escolher determina as etapas de configuração subsequentes.</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">Se você selecionou proxy explícito como tipo de proxy:</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">Selecione *Enable Proxy*.</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">Especifique o servidor proxy HTTP e a porta.</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">Faça o upload de um arquivo de certificado no formato PEM, caso seja exigido pelo servidor proxy.</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">Especifique um nome de usuário e uma senha se o servidor exigir autenticação básica.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">Para um usuário de domínio, você deve inserir o código ASCII para \ da seguinte forma: nome-do-domínio%92nome-do-usuário</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Faça o upload de um arquivo de certificado no formato PEM para o servidor proxy transparente.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Atualize o servidor proxy usado para a implantação local do Console</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">Mantenha o acesso à internet da implantação local do Console e a entrega de AutoSupport quando as configurações de proxy mudarem, atualizando a configuração para corresponder à sua rede.</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">Atualize o tipo de proxy, o endereço do servidor, a porta ou os detalhes de autenticação conforme necessário.</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">Selecione *Salvar* para aplicar as alterações.</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">Configure a implantação local do NetApp Console instalando o software, criando sua organização, configurando as integrações e configurando os serviços de dados.</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">Guia rápido para a configuração da implantação local do NetApp Console</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Os sistemas já presentes na implantação local do Console, além dos sistemas que você migrar, devem estar abaixo do limite para o tamanho da sua implantação: menos de 10 para Pequeno, menos de 40 para Médio e menos de 80 para Grande (Prévia) <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">Certifique-se de que os sistemas já implantados localmente no Console, além dos sistemas que você selecionar para migrar, estejam abaixo do limite para o tamanho da sua implantação: menos de 10 para Pequeno, menos de 40 para Médio e menos de 80 para Grande (Prévia). <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">Na página *Review and validate resources*, revise cada seção e atualize as seleções conforme necessário. Por padrão, o Console local deployment seleciona todos os recursos qualificados. Se os sistemas já no Console local deployment, somados aos sistemas que você selecionar, atingirem o limite do tamanho da sua implantação, a seção *Clusters* mostrará um erro e bloqueará *Validate* e *Next*. Desmarque a caixa de seleção dos clusters até que o total fique abaixo do limite e, em seguida, selecione *Validate*.</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">Para abrir *Inventário*, selecione *Armazenamento &gt; Frotas &gt; Inventário*. Use o filtro *Frota* para exibir uma frota ou todas as frotas.</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">Você também pode abrir *Inventory* em diversas outras áreas da implantação local do Console, incluindo:</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">Selecione *Saúde &gt; Alertas &gt; Visão geral* e, em seguida, selecione a guia *Alertas*.</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">Selecione *Administração &gt; Console &gt; Configuração*.</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">Na página *Configurações do sistema*, selecione *Editar* no bloco *AutoSupport* para abrir a página *Configurar o AutoSupport*.</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">Para desativar as mensagens do AutoSupport, selecione *Excluir* no bloco *AutoSupport* e, em seguida, selecione *Excluir* na confirmação. Isso desativa as mensagens do AutoSupport e exclui a programação semanal.</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">Na página *Configurações do sistema*, selecione *Configurar* no bloco *Servidor de e-mail*.</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">Na página *Configurações do sistema*, selecione *Editar* no bloco *Servidor de e-mail*.</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">Na página *Configurações do sistema*, selecione *Configurar* no bloco *Webhooks*.</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">Na página *Configurações do sistema*, selecione *Configurar* no bloco *Certificado de segurança*.</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">Na página *Configurações do sistema*, selecione *Exibir certificado* no bloco *Certificado de segurança*.</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">Na página *Configurações do sistema*, selecione *Configurar* no bloco *Proxy*.</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">Especifique o proxy de rede e a porta.</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">Selecione *Configurar*.</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">Atualize o tipo de proxy, o proxy de rede, a porta ou os detalhes de autenticação conforme necessário.</block>
 </blocks>

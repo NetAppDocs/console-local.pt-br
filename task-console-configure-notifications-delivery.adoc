@@ -36,9 +36,8 @@ Após configurar os canais de entrega de notificações, você pode configurar a
 Ao configurar um servidor de e-mail, a implantação local do Console envia notificações, alertas e convites de usuários por meio dele. A implantação local do Console é compatível com servidores de e-mail SMTP, que podem ser seu servidor de e-mail corporativo existente ou um serviço de e-mail de terceiro.
 
 .Passos
-. Selecione *Administração > Console*.
-. Selecione *Configuração* para abrir a página de configurações do sistema.
-. Na seção *Servidor de e-mail*, selecione *Configurar*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Servidor de e-mail*.
 . Insira os detalhes de conexão do seu servidor de e-mail:
 +
 ** Adicione um nome de remetente e um endereço de e-mail do remetente.
@@ -64,9 +63,8 @@ Se o teste falhar, verifique novamente as configurações inseridas e certifique
 Você pode atualizar a configuração de um servidor de e-mail existente se desejar usar um servidor de e-mail diferente.
 
 .Passos
-. Selecione *Administração > Console*.
-. Selecione *Configuração* para abrir a página de configurações do sistema.
-. Na seção *Servidor de e-mail*, selecione *Configurar*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Editar* no bloco *Servidor de e-mail*.
 . Selecione *Limpar campos* para limpar a configuração existente.
 . Insira os novos detalhes de conexão para o seu servidor de e-mail.
 . Selecione *E-mail de teste* para enviar um e-mail de teste para um destinatário que você especificar.
@@ -96,13 +94,11 @@ As credenciais de webhook, como cabeçalhos de autenticação e tokens, são arm
 Confirme se a implantação local do Console consegue alcançar o aplicativo receptor pela rede e colete o URL do endpoint, o método HTTP e quaisquer detalhes de autenticação ou certificado exigidos por esse aplicativo.
 
 .Passos
-. Selecione *Administração > Console*.
-. Selecione *Configuração* para abrir a página de configurações do sistema.
-. Na seção *Integração de Webhook*, selecione *Configurar*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Webhooks*.
 . Insira os detalhes necessários para o webhook:
 +
 ** Um nome descritivo para o webhook.
-** *Descrição*: para que serve o webhook, como, por exemplo, para o encaminhamento de notificações ou de logs de auditoria.
 ** A URL do endpoint fornecida pelo aplicativo receptor.
 ** O método HTTP a ser usado.
 ** Opcional: um certificado autoassinado em formato PEM.
@@ -119,8 +115,6 @@ Use JSON para webhooks de uso geral e endpoints REST personalizados. Use OTEL pa
 Após salvar o webhook, ele fica disponível para os usuários selecionarem onde os webhooks são suportados, como nas opções de entrega de alertas. link:task-alert-rules-manage.html["Aprenda como criar regras de alerta e atribuir webhooks para entrega de alertas."]
 
 
-
-Cada webhook configurado exibe o horário da última entrega bem-sucedida, a última falha com um resumo do erro e a taxa de sucesso de entrega nas últimas 24 horas, permitindo que você confirme se um webhook está funcionando sem sair da página Configuration.
 
 
 

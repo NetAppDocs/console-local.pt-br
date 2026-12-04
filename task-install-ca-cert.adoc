@@ -29,8 +29,8 @@ Você pode gerar uma solicitação de assinatura de certificado (CSR) no Console
 Ao gerar uma solicitação de assinatura de certificado (CSR) no Console, o Console armazena o par de chaves na implantação local e recupera a chave privada quando você instala o certificado.
 
 .Passos
-. Selecione *Administração > Console*.
-. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Certificado de segurança*.
 . Na página *Configurar certificado de segurança*, insira o nome do host ou DNS do host de implantação local do Console (seu Nome Comum) e selecione *Gerar CSR*.
 +
 O Console exibe uma solicitação de assinatura de certificado.
@@ -51,8 +51,8 @@ Certifique-se de que o certificado que você instalar esteja no formato X.509 co
 Se você gerou o CSR fora do Console, forneça o certificado e a chave privada armazenada externamente ao instalá-lo.
 
 .Passos
-. Selecione *Administração > Console*.
-. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Certificado de segurança*.
 . Na página *Configurar certificado de segurança*, selecione *Instalar certificado assinado por CA*.
 +
 Certifique-se de que o certificado que você instalar esteja no formato X.509 codificado em Base-64 com Privacy Enhanced Mail (PEM).
@@ -68,8 +68,8 @@ Certifique-se de que o certificado que você instalar esteja no formato X.509 co
 Renove o certificado antes que ele expire para evitar um aviso quando os usuários acessarem a implantação local do NetApp Console.
 
 .Passos
-. Selecione *Administração > Console*.
-. Na página *Configuração*, selecione *Editar* no bloco *Certificado*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Certificado de segurança*.
 +
 Detalhes sobre a exibição do certificado, incluindo a data de validade.
 
@@ -84,8 +84,8 @@ Detalhes sobre a exibição do certificado, incluindo a data de validade.
 Você pode visualizar os detalhes do certificado assinado pela Autoridade Certificadora (CA) para verificar a data de validade e outras informações relevantes.
 
 .Passos
-. Selecione *Administração > Console*.
-. Na página *Configuração*, selecione *Visualizar* no bloco *Certificado*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Exibir certificado* no bloco *Certificado de segurança*.
 +
 Detalhes sobre a exibição do certificado, incluindo a data de validade.
 

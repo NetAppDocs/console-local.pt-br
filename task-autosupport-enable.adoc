@@ -29,9 +29,10 @@ Superadministrador ou administrador de operações do console. link:reference-ia
 
 
 .Passos
-. Selecione *Administração > Console* para visualizar a página de configurações de sistemas.
-. Selecione *Editar* no bloco *mensagens do AutoSupport* para abrir a página de configuração do AutoSupport.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Editar* no bloco *AutoSupport* para abrir a página *Configurar o AutoSupport*.
 . Revise as configurações do AutoSupport.
 . Para alterar as configurações, atualize a caixa de seleção que ativa as mensagens AutoSupport ou o dia e a hora de enviá-las.
 . Selecione *Salvar* para salvar a configuração de AutoSupport.
+. Para desativar as mensagens do AutoSupport, selecione *Excluir* no bloco *AutoSupport* e, em seguida, selecione *Excluir* na confirmação. Isso desativa as mensagens do AutoSupport e exclui a programação semanal.
 

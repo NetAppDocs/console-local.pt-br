@@ -44,13 +44,12 @@ Confirme se o tipo de proxy, o protocolo e o local de hospedagem são compatíve
 Direcione o tráfego de internet de saída da implantação local do Route Console por meio do proxy da sua organização para atender às políticas de rede que exigem acesso por proxy.
 
 .Passos
-. Selecione *Administração > Console*.
-. Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.
+. Selecione *Administração > Console > Configuração*.
+. Na página *Configurações do sistema*, selecione *Configurar* no bloco *Proxy*.
 . Selecione um tipo de proxy. Você pode escolher entre explícito ou transparente. O tipo que você escolher determina as etapas de configuração subsequentes.
 . Se você selecionou proxy explícito como tipo de proxy:
 +
-.. Selecione *Enable Proxy*.
-.. Especifique o servidor proxy HTTP e a porta.
+.. Especifique o proxy de rede e a porta.
 .. Faça o upload de um arquivo de certificado no formato PEM, caso seja exigido pelo servidor proxy.
 .. Especifique um nome de usuário e uma senha se o servidor exigir autenticação básica.
 +
@@ -72,7 +71,7 @@ Por exemplo: netapp%92proxy
 .. Faça o upload de um arquivo de certificado no formato PEM para o servidor proxy transparente.
 
 
-. Selecione *Salvar*.
+. Selecione *Configurar*.
 
 
 
@@ -85,8 +84,8 @@ Mantenha o acesso à internet da implantação local do Console e a entrega de A
 Se a configuração de proxy da sua rede for alterada, sua implementação local do Console poderá perder o acesso à internet e deixar de enviar mensagens do AutoSupport. Por exemplo, alguém pode alterar a senha do servidor proxy ou atualizar o certificado.
 
 .Passos
-. Selecione *Administração > Console*.
+. Selecione *Administração > Console > Configuração*.
 . Na página *Configurações do sistema*, selecione *Editar* no bloco *Proxy*.
-. Atualize o tipo de proxy, o endereço do servidor, a porta ou os detalhes de autenticação conforme necessário.
+. Atualize o tipo de proxy, o proxy de rede, a porta ou os detalhes de autenticação conforme necessário.
 . Selecione *Salvar* para aplicar as alterações.
 
